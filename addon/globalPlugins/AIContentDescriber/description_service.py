@@ -291,6 +291,7 @@ class BaseDescriptionService:
 		for msg in messages:
 			if msg["role"] == "user" and msg.get("image"):
 				# This is a user message with an image attached
+				media_type = detect_image_media_type(msg["image"])
 				formatted_msg = {
 					"role": "user",
 					"content": [
@@ -298,7 +299,7 @@ class BaseDescriptionService:
 						{
 							"type": "image_url",
 							"image_url": {
-								"url": f"data:image/jpeg;base64,{msg['image']}"
+								"url": f"data:{media_type};base64,{msg['image']}"
 							},
 						},
 					],
