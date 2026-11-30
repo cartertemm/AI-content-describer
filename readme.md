@@ -11,7 +11,8 @@ Leveraging the multimodal capabilities of advanced AI models and computer vision
 * Copy an image of the focus object, navigator object, or entire screen to the clipboard, to paste into other apps
 * Indicate whether the user's face is positioned at the center of the frame using computer vision algorithms (does not require paid API access)
 * Use supported models to control the active application with mouse and keyboard actions for potentially inaccessible tasks
-* Supports multiple providers (OpenAI's GPT, Google's Gemini, Mistral Large 4, Anthropic's Claude, xAI's Grok, Moonshot AI's Kimi, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy, and Seer)
+* Free image descriptions after you sign in to OpenRouter, with no API key to copy. You can also use your own API keys for more models
+* Supports multiple providers (OpenRouter with free models, OpenAI's GPT, Google's Gemini, Mistral Large 4, Anthropic's Claude, xAI's Grok, Moonshot AI's Kimi, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy, and Seer)
 * Supports a wide variety of formats including PNG (.png), JPEG (.jpeg and .jpg), WEBP (.webp), and non-animated GIF (.gif)
 * Optionally caches responses to preserve API quota
 * For advanced use, customize the prompt and token count to tailor information to your needs
@@ -38,6 +39,7 @@ Now, the possibilities are almost endless. You might:
 
 ## Models
 
+* [OpenRouter](https://openrouter.ai/models): Offers free and paid models with one account. See [Free descriptions with OpenRouter](#free-descriptions-with-openrouter).
 * [OpenAI GPT models](https://platform.openai.com/docs/models): Requires an OpenAI API key. Includes the GPT-5.4 family (5.4 and 5.4 mini), the GPT-5.5 family (5.5 and 5.5 pro), the GPT-6 family (6 Astra and 6 Luna), and the GPT-6.1 family (6.1 Sol and 6.1 Terra). Computer use is supported by the GPT-5.4, GPT-5.5, GPT-6, and GPT-6.1 families.
 * [Google Gemini](https://deepmind.google/models/gemini/), including 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon, and 4 Carbon models.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), including Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable, and 5.5 (Haiku, Sonnet, Opus). All of these support computer use.
@@ -59,7 +61,28 @@ Download the latest release of the add-on from [this link](https://github.com/ca
 
 The first time NVDA starts with the add-on, it asks to download some extra libraries. See the `Dependencies` section of this document for details.
 
-Follow the instructions below to obtain an API key from a supported provider.
+The quickest way to start is to sign in to OpenRouter, as described in the next section. To use another provider, follow its instructions below to get an API key.
+
+### Free descriptions with OpenRouter
+
+Some free providers may use your images and prompts to train AI, and screenshots can contain private information. Before you describe anything private, check your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy). When we tested a new account on November 30, 2026, training by free model providers was on by default. Defaults can change, so check your own setting. If you turn it off, fewer free models might be available, and requests can fail when those models are busy. To learn more, see [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+
+To sign in:
+
+1. Open NVDA settings, choose the AI Content Describer category, and press Manage models.
+2. Choose OpenRouter, then press Sign in to OpenRouter.
+3. Read the privacy notice and press OK. Your browser opens the OpenRouter website.
+4. Sign in or create an account, then choose Authorize. You can set a spending limit or an expiration date for the key on this page.
+5. Return to NVDA. NVDA says "Signed in to OpenRouter." Your key is saved automatically.
+6. If another model is selected, press NVDA+shift+i, open the Model submenu, and choose OpenRouter.
+
+Free models allow 20 requests per minute and 50 requests per day. If you have bought at least 10 USD of OpenRouter credit, the daily limit is 1000. OpenRouter can change these limits.
+
+By default, OpenRouter chooses a free model for each request. To choose one yourself, press List models in the OpenRouter settings. Free models are at the top of the list. The list also includes paid models, so check the [price on the OpenRouter website](https://openrouter.ai/models) before you choose one. OpenRouter charges your account when you use a paid model.
+
+If you already have an OpenRouter key, paste it into the API key field and press OK. You don't need to sign in.
+
+If a paid request fails because you don't have enough credit, lower Maximum tokens in the OpenRouter settings or add credit to your account.
 
 ### Which model should I use?
 
@@ -69,7 +92,7 @@ The short answer is that most of the state-of-the-art models have gotten to a po
 
 Most people want to strike a balance between accuracy and cost. The [LLM arena leaderboard](https://lmarena.ai/leaderboard) (specifically the vision category) measures correctness, while [LLM pricing calculator](https://www.llm-prices.com/) outlines pricing.
 
-If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above.
+If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above. Computer control is not available through OpenRouter.
 
 ### Obtaining an API key from Open-AI:
 
