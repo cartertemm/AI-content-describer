@@ -500,6 +500,9 @@ class GlobalPlugin(GlobalPlugin):
 		wx.CallAfter(ui.message, _("Retrieving description using {name}...").format(name=service.name))
 		try:
 			message = service.process(file, **ch.config[service.name])
+		except description_service.ReportedError:
+			log.exception("Exception while describing image")
+			message = None
 		except Exception as e:
 			log.exception("Exception while describing image")
 			# translators: message spoken when an error occurs while describing an image

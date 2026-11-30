@@ -11,6 +11,8 @@ try:
 except addonHandler.AddonError:
 	pass
 
+from description_service import ReportedError
+
 # Global variable to hold dialog reference
 _conversation_dialog = None
 
@@ -175,6 +177,8 @@ class MultimodalInput(wx.Dialog):
 				include_original_image=self.include_original_image
 			)
 			wx.CallAfter(self.on_response_received, response)
+		except ReportedError as e:
+			wx.CallAfter(self.show_error, str(e), speak=False)
 		except Exception as e:
 			wx.CallAfter(self.show_error, str(e))
 
@@ -194,10 +198,11 @@ class MultimodalInput(wx.Dialog):
 			self.current_image_path = None
 			self.image_field.SetValue("")
 
-	def show_error(self, error_message):
+	def show_error(self, error_message, speak=True):
 		"""Show error in the output field"""
 		self.text_ctrl.AppendText(_("Error:") + " " + error_message + "\n")
-		ui.message(_("Error:") + " " + error_message)
+		if speak:
+			ui.message(_("Error:") + " " + error_message)
 		self.send_button.Enable(True)
 		self.input_txt.SetFocus()
 

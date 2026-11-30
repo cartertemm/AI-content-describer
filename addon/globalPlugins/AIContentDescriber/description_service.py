@@ -33,6 +33,12 @@ import cache
 from computer_use import ACTION_OK, SYSTEM_PROMPT, format_focus_context
 
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
+# OpenRouter sends this message when the useful text is in metadata.raw.
+GENERIC_PROVIDER_ERROR = "Provider returned error"
+
+
+class ReportedError(IOError):
+	"""A request error that post() has already spoken."""
 
 
 class StepResult:
@@ -118,8 +124,27 @@ def get(*args, **kwargs):
 	return response
 
 
-def _describe_request_error(error):
-	"""Return the error text, plus the API's own error message when the response body has one."""
+def _get_api_error_text(err):
+	"""Return the most useful text from an API error object."""
+	message = err.get("message")
+	if message != GENERIC_PROVIDER_ERROR:
+		return message
+	raw = (err.get("metadata") or {}).get("raw")
+	if not raw or not isinstance(raw, str):
+		return message
+	try:
+		provider_error = json.loads(raw)
+		return (provider_error.get("error") or provider_error).get("message") or raw
+	except (ValueError, AttributeError):
+		return raw
+
+
+def _describe_request_error(error, error_hints=None):
+	"""Return the hint for the HTTP status if there is one. Otherwise, return the error text,
+	plus the API's own error message when the response body has one."""
+	hint = (error_hints or {}).get(getattr(error, "code", None))
+	if hint:
+		return hint
 	detail = str(error)
 	fp = getattr(error, "fp", None)
 	if fp is None:
@@ -133,7 +158,7 @@ def _describe_request_error(error):
 	except Exception:
 		return detail
 	if isinstance(err, dict):
-		err = err.get("message")
+		err = _get_api_error_text(err)
 	if err:
 		detail += ". " + str(err)
 	return detail
@@ -141,7 +166,8 @@ def _describe_request_error(error):
 
 def post(**kwargs):
 	"""Post to a URL and report status information back to NVDA.
-	Keyword arguments are the same as those accepted by urllib.request.Request, except for timeout, which is handled separately.
+	Keyword arguments are the same as those accepted by urllib.request.Request, except for timeout, quiet, and error_hints, which are handled separately.
+	error_hints maps HTTP status codes to messages that replace the API's own message.
 	"""
 	import ui
 	import tones
@@ -151,6 +177,7 @@ def post(**kwargs):
 	# Callers that report errors themselves (the computer-use loop, which may have
 	# already abandoned this request) pass quiet=True so we raise instead of speaking.
 	quiet = kwargs.pop("quiet", False)
+	error_hints = kwargs.pop("error_hints", None)
 	kwargs["method"] = "POST"
 	if "timeout" in kwargs:
 		timeout = kwargs.get("timeout", 10)
@@ -162,7 +189,7 @@ def post(**kwargs):
 		response = urllib.request.urlopen(request, timeout=timeout).read()
 	except IOError as i:
 		if quiet:
-			raise IOError(_describe_request_error(i)) from i
+			raise IOError(_describe_request_error(i, error_hints)) from i
 		tones.beep(150, 200)
 		# translators: message spoken when we can't connect (error with connection)
 		error_connection = _("error making connection")
@@ -172,9 +199,9 @@ def post(**kwargs):
 			# translators: message spoken when the connection is refused by our target
 			ui.message(_("error, connection refused by target"))
 		else:
-			detail = _describe_request_error(i)
+			detail = _describe_request_error(i, error_hints)
 			ui.message(error + ": " + detail)
-			raise IOError(detail) from i
+			raise ReportedError(detail) from i
 		return
 	except Exception as i:
 		if quiet:
@@ -197,6 +224,7 @@ class BaseDescriptionService:
 	configurationPanel = None
 	supports_computer_use = False
 	effort_levels = []
+	error_hints = {}  # HTTP status code: message that replaces the API's own message
 
 	# Conversation management
 	_active_conversation = None
@@ -396,6 +424,7 @@ class BaseDescriptionService:
 			headers=headers,
 			data=json.dumps(payload).encode("utf-8"),
 			timeout=self.timeout,
+			error_hints=self.error_hints,
 		)
 		response_json = json.loads(response.decode("utf-8"))
 		ai_response = self._extract_conversation_response(response_json)
@@ -749,6 +778,7 @@ class BaseGPT(BaseDescriptionService):
 			headers=headers,
 			data=json.dumps(payload).encode("utf-8"),
 			timeout=self.timeout,
+			error_hints=self.error_hints,
 		)
 		response_json = json.loads(response.decode("utf-8"))
 		content = self._extract_conversation_response(response_json)
