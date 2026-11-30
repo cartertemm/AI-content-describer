@@ -1,3 +1,8 @@
+import threading
+import webbrowser
+
+import tones
+import ui
 import wx
 from gui import guiHelper
 from gui import nvdaControls
@@ -12,6 +17,10 @@ except addonHandler.AddonError:
 	log.warning("Couldn't initialise translations. Is this addon running from NVDA's scratchpad directory?")
 
 import description_service
+import openrouter_auth
+
+# Gives NVDA time to report the new focus, which could interrupt a message.
+MESSAGE_DELAY_MS = 500
 
 
 class ModelsDialog(settingsDialogs.MultiCategorySettingsDialog):
@@ -224,6 +233,146 @@ class GPT61TerraConfigurationPanel(OpenAIConfigurationPanel):
 class GPT6LunaConfigurationPanel(OpenAIConfigurationPanel):
 	model = description_service.GPT6Luna()
 	title = model.name
+
+
+class OpenRouterSignInDialog(wx.Dialog):
+	"""Waits while the user signs in to OpenRouter in the browser, then sets either key or error."""
+
+	def __init__(self, parent):
+		# Translators: the title of the dialog shown while the user signs in to OpenRouter in the web browser
+		super().__init__(parent, title=_("Sign in to OpenRouter"))
+		self.key = None
+		self.error = None
+		self._server = None
+		sizer = wx.BoxSizer(wx.VERTICAL)
+		# Translators: shown while the user signs in to OpenRouter in the web browser. Authorize is a button on the OpenRouter website.
+		message = _("Your browser opened OpenRouter. Sign in, then choose Authorize. NVDA will continue when you are done.")
+		sizer.Add(wx.StaticText(self, label=message), flag=wx.ALL, border=10)
+		sizer.Add(self.CreateButtonSizer(wx.CANCEL), flag=wx.ALL | wx.ALIGN_CENTER, border=10)
+		self.SetSizerAndFit(sizer)
+		self.CentreOnParent()
+
+	def open_browser(self):
+		self._verifier, challenge = openrouter_auth.make_pkce_pair()
+		self._server = openrouter_auth.CallbackServer(lambda code: wx.CallAfter(self._on_callback, code))
+		if not webbrowser.open(openrouter_auth.build_auth_url(challenge, self._server.callback_url)):
+			# Translators: error reported when the add-on cannot open the web browser
+			raise RuntimeError(_("The browser could not be opened."))
+
+	def stop_server(self):
+		if self._server:
+			threading.Thread(target=self._server.stop, daemon=True).start()
+
+	def _on_callback(self, code):
+		if code:
+			threading.Thread(target=self._exchange_code, args=(code,), daemon=True).start()
+		else:
+			# Translators: spoken when the user does not authorize the add-on on the OpenRouter website
+			self._finish(error=_("Sign-in was not completed."))
+
+	def _exchange_code(self, code):
+		try:
+			result = {"key": openrouter_auth.exchange_code(code, self._verifier)}
+		except Exception as e:
+			log.error(f"OpenRouter sign-in failed: {e}")
+			result = {"error": str(e)}
+		wx.CallAfter(self._finish, **result)
+
+	def _finish(self, key=None, error=None):
+		if not self or not self.IsModal():
+			return
+		self.key = key
+		self.error = error
+		self.EndModal(wx.ID_OK)
+
+
+class OpenRouterConfigurationPanel(BaseModelSettingsPanel):
+	model = description_service.OpenRouter()
+	title = model.name
+	is_loading_models = False
+
+	def makeSettings(self, settingsSizer):
+		sHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+		self.add_about_button(sHelper)
+		# Translators: the button in the model configuration dialog that signs in to OpenRouter using the web browser
+		self.sign_in_button = sHelper.addItem(wx.Button(self, label=_("Sign in to OpenRouter")))
+		self.add_api_key_field(sHelper)
+		self.add_model_name_field(sHelper)
+		self.add_list_models_button(sHelper)
+		self.add_prompt_field(sHelper)
+		self.add_max_tokens_field(sHelper)
+		self.add_timeout_field(sHelper)
+		super().makeSettings(settingsSizer)
+
+	def bind_events(self):
+		super().bind_events()
+		self.Bind(wx.EVT_BUTTON, self.on_sign_in, self.sign_in_button)
+
+	def on_sign_in(self, event):
+		choice = wx.MessageBox(
+			# Translators: shown before the browser opens so that the user can sign in to OpenRouter
+			message=_("Free providers may use your images to train AI. You can change this in your OpenRouter privacy settings."),
+			# Translators: the title of the privacy notice shown before signing in to OpenRouter
+			caption=_("OpenRouter privacy"),
+			style=wx.OK | wx.CANCEL | wx.ICON_INFORMATION,
+			parent=self,
+		)
+		if choice != wx.OK:
+			return
+		dialog = OpenRouterSignInDialog(self)
+		try:
+			dialog.open_browser()
+			dialog.ShowModal()
+		except Exception as e:
+			log.error(f"OpenRouter sign-in could not start: {e}")
+			dialog.error = str(e)
+		finally:
+			dialog.stop_server()
+			key, error = dialog.key, dialog.error
+			dialog.Destroy()
+		if key:
+			self.model.api_key = key
+			self.model.save_config()
+			self.api_key.SetValue(key)
+			# Translators: spoken after the user signs in to OpenRouter
+			wx.CallLater(MESSAGE_DELAY_MS, ui.message, _("Signed in to OpenRouter."))
+		elif error:
+			tones.beep(150, 200)
+			# Translators: spoken when signing in to OpenRouter fails. {error} is the reason.
+			message = _("Could not sign in to OpenRouter. {error}").format(error=error)
+			wx.CallLater(MESSAGE_DELAY_MS, ui.message, message)
+
+	def on_list_models(self, event):
+		if self.is_loading_models:
+			return
+		self.is_loading_models = True
+		# Translators: spoken while the add-on downloads the list of OpenRouter models
+		ui.message(_("Loading models..."))
+		threading.Thread(target=self._load_models, daemon=True).start()
+
+	def _load_models(self):
+		try:
+			models = self.model.list_model_names()
+		except Exception:
+			log.exception("Could not load the OpenRouter models")
+			models = None
+		wx.CallAfter(self._on_models_loaded, models)
+
+	def _on_models_loaded(self, models):
+		if not self:
+			return
+		self.is_loading_models = False
+		if models is None:
+			tones.beep(150, 200)
+			# Translators: spoken when the list of OpenRouter models cannot be downloaded
+			ui.message(_("The models could not be loaded. Check your internet connection and try again."))
+		elif not models:
+			# Translators: spoken when OpenRouter has no models that can describe images
+			ui.message(_("No models were found."))
+		else:
+			self.models = models
+			ModelListDialog(self).ShowModal()
+			self.chosen_model.SetFocus()
 
 
 class GeminiConfigurationPanel(BaseModelSettingsPanel):
@@ -591,6 +740,7 @@ class DatalabChandra2ConfigurationPanel(BaseModelSettingsPanel):
 		super().onSave()
 
 
+description_service.OpenRouter.configurationPanel = OpenRouterConfigurationPanel
 description_service.GPT54.configurationPanel = GPT54ConfigurationPanel
 description_service.GPT54Mini.configurationPanel = GPT54MiniConfigurationPanel
 description_service.GPT55.configurationPanel = GPT55ConfigurationPanel

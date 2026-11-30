@@ -102,9 +102,12 @@ def describe_ui(plugin, service):
 		# Translators: message spoken when the screen curtain is active and the user attempts to describe the UI
 		ui.message(_("Please disable windows screen curtain before using AI content describer."))
 		return
-	if not service or not service.is_available:
-		# Translators: message spoken when no service is available for UI description
-		ui.message(_("To describe content, you must provide an API key or base URL in the AI image describer category of the NVDA settings dialog. Please consult add-on help for more information"))
+	if not service:
+		# Translators: message spoken when no service is selected
+		ui.message(_("No AI service configured."))
+		return
+	if not service.is_available:
+		ui.message(service.unavailable_message)
 		return
 	snap = ImageGrab.grab()
 	if not snap:

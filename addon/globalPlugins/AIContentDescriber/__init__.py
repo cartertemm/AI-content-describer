@@ -483,8 +483,7 @@ class GlobalPlugin(GlobalPlugin):
 			wx.CallAfter(ui.message, _("No AI service configured."))
 			return
 		if not service.is_available:
-			# Translators: Message spoken when the user attempts to describe something but they haven't yet provided an API key or base URL
-			wx.CallAfter(ui.message, _("To describe content, you must provide an API key or base URL in the AI image describer category of the NVDA settings dialog. Please consult add-on help for more information"))
+			wx.CallAfter(ui.message, service.unavailable_message)
 			return
 		if not service.prompt:
 			# Translators: Message spoken when a user attempts to describe something, but they haven't provided a prompt

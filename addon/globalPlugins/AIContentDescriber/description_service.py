@@ -223,6 +223,7 @@ class BaseDescriptionService:
 	needs_configuration_dialog = True
 	configurationPanel = None
 	supports_computer_use = False
+	always_listed = False  # True shows the service in menus before it is set up
 	effort_levels = []
 	error_hints = {}  # HTTP status code: message that replaces the API's own message
 
@@ -296,6 +297,17 @@ class BaseDescriptionService:
 		):
 			return True
 		return False
+
+	@property
+	def unavailable_message(self):
+		"""Spoken when the user tries to use the service before setting it up."""
+		# Translators: Message spoken when the user attempts to describe something but they haven't yet provided an API key or base URL
+		return _("To describe content, you must provide an API key or base URL in the AI image describer category of the NVDA settings dialog. Please consult add-on help for more information")
+
+	@property
+	def cache_name(self):
+		"""The name of the cache file. Override this if one service's models need separate caches."""
+		return self.name
 
 	def __str__(self):
 		return f"{self.name}: {self.description}"
@@ -491,9 +503,9 @@ def cached_description(func):
 		base64_image = encode_image(image_path)
 		# (optionally) read the cache
 		if is_cache_enabled:
-			cache.read_cache(self.name)
-			description = cache.cache[self.name].get(base64_image)
-			if description is None:
+			cache.read_cache(self.cache_name)
+			description = cache.cache[self.cache_name].get(base64_image)
+			if description is None and self.cache_name == self.name:
 				# TODO: remove fallback cache in later versions
 				cache.read_cache(FALLBACK_CACHE_NAME)
 				description = cache.cache[FALLBACK_CACHE_NAME].get(base64_image)
@@ -509,9 +521,9 @@ def cached_description(func):
 		description = func(self, image_path, **kw)
 		# (optionally) update the cache
 		if is_cache_enabled and description:
-			cache.read_cache(self.name)
-			cache.cache[self.name][base64_image] = description
-			cache.write_cache(self.name)
+			cache.read_cache(self.cache_name)
+			cache.cache[self.cache_name][base64_image] = description
+			cache.write_cache(self.cache_name)
 		return description
 
 	return wrapper
@@ -888,6 +900,70 @@ class GPT6Luna(BaseGPT):
 	internal_model_name = "gpt-6-luna"
 	supports_computer_use = True
 	effort_levels = ['none', 'low', 'medium', 'high', 'xhigh', 'max']
+
+
+class OpenRouter(BaseGPT):
+	name = "OpenRouter"
+	description = _(
+		# translators: the description for OpenRouter in the model configuration dialog
+		"Access to many AI models with one account, including free ones. Sign in to get started, or enter your own API key to use paid models."
+	)
+	about_url = "https://openrouter.ai/models"
+	openai_url = "https://openrouter.ai/api/v1/chat/completions"
+	models_url = "https://openrouter.ai/api/v1/models"
+	FREE_ROUTER = "openrouter/free"
+	always_listed = True
+	error_hints = {
+		# Translators: spoken when OpenRouter rejects the user's API key. Use the same names as the translated settings.
+		401: _("OpenRouter did not accept your API key. Open NVDA settings, AI Content Describer, Manage models, OpenRouter, and press Sign in to OpenRouter."),
+	}
+
+	@property
+	def internal_model_name(self):
+		return self.chosen_model or self.FREE_ROUTER
+
+	@property
+	def unavailable_message(self):
+		# Translators: spoken when the user tries to use OpenRouter before signing in. Use the same names as the translated settings.
+		return _("To use OpenRouter for free, sign in first. Open NVDA settings, AI Content Describer, Manage models, OpenRouter, and press Sign in to OpenRouter.")
+
+	@property
+	def cache_name(self):
+		# Model IDs contain characters that Windows does not allow in filenames.
+		return f"{self.name} {urllib.parse.quote(self.internal_model_name, safe='')}"
+
+	def list_model_names(self):
+		"""Return the IDs of models that turn images into text, with free models first. Raises an exception on failure."""
+		with urllib.request.urlopen(self.models_url, timeout=self.timeout) as response:
+			models = json.loads(response.read().decode("utf-8"))["data"]
+
+		def is_paid(model):
+			pricing = model["pricing"]
+			return float(pricing["prompt"]) != 0 or float(pricing["completion"]) != 0
+
+		vision_models = [
+			model
+			for model in models
+			if "image" in model["architecture"]["input_modalities"]
+			and model["architecture"]["output_modalities"] == ["text"]
+		]
+		vision_models.sort(key=lambda model: (model["id"] != self.FREE_ROUTER, is_paid(model), model["id"]))
+		return [model["id"] for model in vision_models]
+
+	def _extract_conversation_response(self, response_json):
+		# OpenRouter can return an error with HTTP status 200. Show UI does not speak an IOError, so don't raise one.
+		choice = (response_json.get("choices") or [{}])[0]
+		error = response_json.get("error") or choice.get("error")
+		if error:
+			raise RuntimeError(_get_api_error_text(error))
+		content = (choice.get("message") or {}).get("content")
+		if content:
+			return content
+		if choice.get("finish_reason") == "length":
+			# Translators: error reported when a model reaches its token limit before it writes an answer. Use the same name as the translated Maximum tokens setting.
+			raise RuntimeError(_("The model ran out of tokens before it could answer. Increase Maximum tokens or choose another model."))
+		# Translators: error reported when a model's response has no text
+		raise RuntimeError(_("The model returned no text. Try again or choose another model."))
 
 
 class GoogleGemini(BaseDescriptionService):
@@ -2776,6 +2852,8 @@ models = [
 	VivoBlueLMVision(),
 	# Datalab
 	DatalabChandra2(),
+	# Free
+	OpenRouter(),
 	# Local / self-hosted
 	Ollama(),
 	Seer(),
@@ -2785,7 +2863,7 @@ models = [
 
 
 def list_available_models():
-	return [model for model in models if model.is_available]
+	return [model for model in models if model.is_available or model.always_listed]
 
 
 def list_available_model_names():
