@@ -101,7 +101,7 @@ At the bottom of `description_service.py`, add your service to the `models` list
 
 ```python
 models = [
-	PollinationsAI(),
+	MistralLarge4(),
 	GPT4O(),
 	# ... existing models ...
 	YourNewService(),  # Add your service here
@@ -178,7 +178,7 @@ timeout = integer(default=15, min=1)
 
 ### Services Without API Keys
 
-For services that don't require API keys (like Pollinations or local services):
+For services that don't require API keys (like Ollama and other local services):
 
 ```python
 needs_api_key = False
@@ -236,7 +236,7 @@ class VisionAI(BaseGPT):
 
 # Add to models list
 models = [
-	PollinationsAI(),
+	MistralLarge4(),
 	VisionAI(),  # Added here
 	GPT4O(),
 	# ... rest of models

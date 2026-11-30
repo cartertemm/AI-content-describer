@@ -88,9 +88,12 @@ def launch_models_dialog(parent):
 
 def set_model_from_config():
 	global service
-	last_used = ch.config["global"]["last_used_model"]
-	if last_used:
-		service = description_service.get_model_by_name(last_used)
+	settings = ch.config["global"]
+	service = description_service.get_model_by_name(settings["last_used_model"])
+	if service is None:
+		settings.restore_default("last_used_model")
+		ch.config.write()
+		service = description_service.get_model_by_name(settings["last_used_model"])
 
 
 class AIDescriberSettingsPanel(SettingsPanel):

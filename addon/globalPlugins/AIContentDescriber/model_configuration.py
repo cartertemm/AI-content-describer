@@ -226,18 +226,6 @@ class GPT6LunaConfigurationPanel(OpenAIConfigurationPanel):
 	title = model.name
 
 
-class PollinationsAIConfigurationPanel(BaseModelSettingsPanel):
-	model = description_service.PollinationsAI()
-	title = model.name
-	def makeSettings(self, settingsSizer):
-		sHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
-		self.add_about_button(sHelper)
-		self.add_prompt_field(sHelper)
-		self.add_max_tokens_field(sHelper)
-		self.add_timeout_field(sHelper)
-		super().makeSettings(settingsSizer)
-
-
 class GeminiConfigurationPanel(BaseModelSettingsPanel):
 	# This used to reference the now-removed Gemini 1.5 Flash (description_service.Gemini).
 	# Any current GoogleGemini subclass works here since all child panels override model/title.
@@ -603,7 +591,6 @@ class DatalabChandra2ConfigurationPanel(BaseModelSettingsPanel):
 		super().onSave()
 
 
-description_service.PollinationsAI.configurationPanel = PollinationsAIConfigurationPanel
 description_service.GPT54.configurationPanel = GPT54ConfigurationPanel
 description_service.GPT54Mini.configurationPanel = GPT54MiniConfigurationPanel
 description_service.GPT55.configurationPanel = GPT55ConfigurationPanel

@@ -11,8 +11,7 @@ Leveraging the multimodal capabilities of advanced AI models and computer vision
 * Copy an image of the focus object, navigator object, or entire screen to the clipboard, to paste into other apps
 * Indicate whether the user's face is positioned at the center of the frame using computer vision algorithms (does not require paid API access)
 * Use supported models to control the active application with mouse and keyboard actions for potentially inaccessible tasks
-* Free to use by default, optionally add your own API key for more models
-* Supports multiple providers (OpenAI's GPT and the free Pollinations tier, Google's Gemini, Mistral Large 4, Anthropic's Claude, xAI's Grok, Moonshot AI's Kimi, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy, and Seer)
+* Supports multiple providers (OpenAI's GPT, Google's Gemini, Mistral Large 4, Anthropic's Claude, xAI's Grok, Moonshot AI's Kimi, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy, and Seer)
 * Supports a wide variety of formats including PNG (.png), JPEG (.jpeg and .jpg), WEBP (.webp), and non-animated GIF (.gif)
 * Optionally caches responses to preserve API quota
 * For advanced use, customize the prompt and token count to tailor information to your needs
@@ -39,7 +38,6 @@ Now, the possibilities are almost endless. You might:
 
 ## Models
 
-* [Pollinations](https://pollinations.ai/): The team behind Pollinations.AI generously sponsors free GPT4 access for this project, so users do not need to supply their own API key. Note that the service has been observed to be buggy, and we highly recommend using your own keys to realize the full benefits of this project.
 * [OpenAI GPT models](https://platform.openai.com/docs/models): Requires an OpenAI API key. Includes the GPT-5.4 family (5.4 and 5.4 mini), the GPT-5.5 family (5.5 and 5.5 pro), the GPT-6 family (6 Astra and 6 Luna), and the GPT-6.1 family (6.1 Sol and 6.1 Terra). Computer use is supported by the GPT-5.4, GPT-5.5, GPT-6, and GPT-6.1 families.
 * [Google Gemini](https://deepmind.google/models/gemini/), including 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon, and 4 Carbon models.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), including Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable, and 5.5 (Haiku, Sonnet, Opus). All of these support computer use.
@@ -61,10 +59,6 @@ Download the latest release of the add-on from [this link](https://github.com/ca
 
 The first time NVDA starts with the add-on, it asks to download some extra libraries. See the `Dependencies` section of this document for details.
 
-As of version 2025.06.05, usage of GPT4 is free thanks to the generosity of the community behind PollinationsAI.
-
-If you have the resources and interest in exploring additional models, you can always use your own API key and reduce requests to their servers. If you don't, feel free to skip down to the `usage` section of this document.
-
 Follow the instructions below to obtain an API key from a supported provider.
 
 ### Which model should I use?
@@ -75,7 +69,7 @@ The short answer is that most of the state-of-the-art models have gotten to a po
 
 Most people want to strike a balance between accuracy and cost. The [LLM arena leaderboard](https://lmarena.ai/leaderboard) (specifically the vision category) measures correctness, while [LLM pricing calculator](https://www.llm-prices.com/) outlines pricing.
 
-If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above. Free Pollinations access is useful for image descriptions, but it does not support computer use.
+If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above.
 
 ### Obtaining an API key from Open-AI:
 

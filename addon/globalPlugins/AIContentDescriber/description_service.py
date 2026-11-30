@@ -859,17 +859,6 @@ class GPT6Luna(BaseGPT):
 	effort_levels = ['none', 'low', 'medium', 'high', 'xhigh', 'max']
 
 
-class PollinationsAI(BaseGPT):
-	name = "Pollinations (OpenAI)"
-	description = _(
-		# translators: The description for the PollinationsAI model with OpenAI support in the model selection dialog.
-		"Pollinations.AI is an open-source gen AI startup based in Berlin, providing the most easy-to-use, free text and image generation API available. It integrates with state-of-the-art models, no signups or API keys required."
-	)
-	needs_api_key = False
-	openai_url = "https://text.pollinations.ai/openai"
-	internal_model_name = "openai"
-
-
 class GoogleGemini(BaseDescriptionService):
 	supported_formats = [
 		".jpeg",
@@ -2756,8 +2745,6 @@ models = [
 	VivoBlueLMVision(),
 	# Datalab
 	DatalabChandra2(),
-	# Free
-	PollinationsAI(),
 	# Local / self-hosted
 	Ollama(),
 	Seer(),

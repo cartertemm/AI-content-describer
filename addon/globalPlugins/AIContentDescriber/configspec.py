@@ -229,12 +229,6 @@ max_tokens = integer(default=8192)
 cache_descriptions = boolean(default=False)
 timeout = integer(default=30, min=1)
 
-[Pollinations (OpenAI)]
-prompt = string(default="")
-max_tokens = integer(default=1024)
-cache_descriptions = boolean(default=False)
-timeout = integer(default=15, min=1)
-
 [GPT-5.4]
 api_key = string(default="")
 prompt = string(default="")
@@ -387,5 +381,5 @@ timeout = integer(default=60, min=1)
 [global]
 optimize_for_size = boolean(default=False)
 open_in_dialog = boolean(default=True)
-last_used_model = string(default="Pollinations (OpenAI)")
+last_used_model = string(default="")
 """)
