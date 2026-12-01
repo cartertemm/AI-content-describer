@@ -951,7 +951,7 @@ class OpenRouter(BaseGPT):
 		return [model["id"] for model in vision_models]
 
 	def _extract_conversation_response(self, response_json):
-		# OpenRouter can return an error with HTTP status 200. Show UI does not speak an IOError, so don't raise one.
+		# OpenRouter can return an error with HTTP status 200.
 		choice = (response_json.get("choices") or [{}])[0]
 		error = response_json.get("error") or choice.get("error")
 		if error:
