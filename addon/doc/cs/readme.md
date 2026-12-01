@@ -11,8 +11,7 @@ S využitím multimodálních schopností pokročilých modelů umělé intelige
 * Zkopírování obrázku objektu pod fokusem, prohlíženého objektu nebo celé obrazovky do schránky, abyste ho mohli vložit do jiných aplikací
 * Zjištění, zda se tvář uživatele nachází uprostřed záběru, pomocí algoritmů počítačového vidění (nevyžaduje placený přístup k žádnému rozhraní API)
 * Ovládání aktivní aplikace pomocí myši a klávesnice podporovanými modely, například u úkolů, které by jinak mohly být nepřístupné
-* Ve výchozím nastavení zdarma, pro přístup k dalším modelům můžete volitelně přidat vlastní klíč API
-* Podpora více poskytovatelů (GPT od OpenAI a bezplatná úroveň Pollinations, Gemini od Googlu, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision přes NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy a Seer)
+* Podpora více poskytovatelů (GPT od OpenAI, Gemini od Googlu, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision přes NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy a Seer)
 * Podpora široké škály formátů, včetně PNG (.png), JPEG (.jpeg a .jpg), WEBP (.webp) a neanimovaného GIF (.gif)
 * Volitelné ukládání odpovědí do mezipaměti pro úsporu kvóty API
 * Pro pokročilé použití si můžete nastavit pokyn a počet tokenů tak, abyste získané informace přizpůsobili svým potřebám
@@ -39,7 +38,6 @@ Nyní máte možnosti téměř neomezené. Můžete např.:
 
 ## Modely
 
-* [Pollinations](https://pollinations.ai/): Tým, který stojí za Pollinations.AI, velkoryse sponzoruje pro tento projekt bezplatný přístup ke GPT4, takže uživatelé nemusí zadávat vlastní klíč API. Mějte na paměti, že u této služby byly pozorovány chyby, a proto důrazně doporučujeme používat vlastní klíče, abyste z tohoto projektu získali maximum.
 * [Modely GPT od OpenAI](https://platform.openai.com/docs/models): Vyžaduje klíč API od OpenAI. Zahrnuje řadu GPT-5.4 (5.4 a 5.4 mini), řadu GPT-5.5 (5.5 a 5.5 pro), řadu GPT-6 (6 Astra a 6 Luna) a řadu GPT-6.1 (6.1 Sol a 6.1 Terra). Ovládání počítače podporují řady GPT-5.4, GPT-5.5, GPT-6 a GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), včetně modelů 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon a 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), včetně Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable a 5.5 (Haiku, Sonnet, Opus). Všechny tyto modely podporují ovládání počítače.
@@ -61,10 +59,6 @@ Stáhněte si nejnovější verzi doplňku z [tohoto odkazu](https://github.com/
 
 Při prvním spuštění NVDA s tímto doplňkem budete požádáni o stažení několika dalších knihoven. Podrobnosti najdete v části `Závislosti` tohoto dokumentu.
 
-Od verze 2025.06.05 je používání GPT4 zdarma díky velkorysosti komunity kolem PollinationsAI.
-
-Pokud máte prostředky a zájem vyzkoušet další modely, můžete vždy použít vlastní klíč API a snížit tak počet požadavků na jejich servery. Pokud ne, klidně přeskočte na část `Použití` tohoto dokumentu.
-
 Podle níže uvedených pokynů získejte klíč API od některého z podporovaných poskytovatelů.
 
 ### Který model mám použít?
@@ -75,7 +69,7 @@ Stručně řečeno: většina špičkových modelů je dnes dostatečně přesn�
 
 Většina lidí hledá rovnováhu mezi přesností a cenou. [Žebříček LLM arena](https://lmarena.ai/leaderboard) (konkrétně kategorie vision) měří správnost, zatímco [kalkulačka cen LLM](https://www.llm-prices.com/) přehledně uvádí ceny.
 
-Pokud chcete používat ovládání počítače, vyberte některý z podporovaných modelů od OpenAI nebo Anthropic uvedených výše. Bezplatný přístup přes Pollinations je užitečný pro popisy obrázků, ale ovládání počítače nepodporuje.
+Pokud chcete používat ovládání počítače, vyberte některý z podporovaných modelů od OpenAI nebo Anthropic uvedených výše.
 
 ### Jak získat API klíč od OpenAI:
 

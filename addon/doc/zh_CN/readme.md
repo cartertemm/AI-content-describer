@@ -11,8 +11,7 @@
 *   将焦点对象、导航对象或全屏幕的图像复制到剪贴板，以便粘贴到其他应用中。
 *   利用计算机视觉算法判断用户的脸部是否位于取景框中央（此功能无需付费 API）。
 *   使用支持的模型，通过鼠标和键盘操作控制当前应用，以完成可能无法无障碍访问的任务。
-*   默认免费使用，您也可以选择添加自己的 API 密钥以解锁更多模型。
-*   支持多家服务提供商（OpenAI 的 GPT 和免费的 Pollinations 服务、Google 的 Gemini、Mistral Large 4、Anthropic 的 Claude、xAI 的 Grok、Moonshot AI 的 Kimi、通过 NVDA-CN 提供的 vivo BlueLM Vision、Datalab Chandra 2、Ollama、llama.cpp、LiteLLM Proxy 和 Seer）。
+*   支持多家服务提供商（OpenAI 的 GPT、Google 的 Gemini、Mistral Large 4、Anthropic 的 Claude、xAI 的 Grok、Moonshot AI 的 Kimi、通过 NVDA-CN 提供的 vivo BlueLM Vision、Datalab Chandra 2、Ollama、llama.cpp、LiteLLM Proxy 和 Seer）。
 *   支持多种图像格式，包括 PNG (.png)、JPEG (.jpeg 和 .jpg)、WEBP (.webp) 和非动画 GIF (.gif)。
 *   可选择缓存识别结果，以节省 API 调用额度。
 *   对于高级用户，可以自定义提示词和 token 数量，以满足个性化需求。
@@ -39,7 +38,6 @@ NVDA 本身就具备强大的光学字符识别（OCR）功能，这是一项颠
 
 ## 支持的模型
 
-*   [Pollinations](https://pollinations.ai/)：Pollinations.AI 团队慷慨地为本项目免费提供 GPT4 访问权限，因此用户无需提供自己的 API 密钥。请注意，该服务不时会出现问题，我们强烈建议您使用自己的密钥，以充分发挥本插件的全部功能。
 *   [OpenAI GPT 模型](https://platform.openai.com/docs/models)：需要 OpenAI API 密钥。包括 GPT-5.4 系列（5.4 和 5.4 mini）、GPT-5.5 系列（5.5 和 5.5 pro）、GPT-6 系列（6 Astra 和 6 Luna）以及 GPT-6.1 系列（6.1 Sol 和 6.1 Terra）。GPT-5.4、GPT-5.5、GPT-6 和 GPT-6.1 系列均支持计算机控制。
 *   [Google Gemini](https://deepmind.google/models/gemini/)，包括 2.5 Flash、2.5 Flash-Lite、2.5 Pro、3.1 Flash-Lite、3.1 Pro Preview、3.5 Flash、3.5 Flash-Lite、3.6 Flash、3.7 Flash、3.8 Flash、4 Hydrogen、4 Argon 和 4 Carbon 模型。
 *   [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision)，包括 Claude 4.5（Sonnet、Opus）、4.6（Sonnet、Opus）、4.7 Opus、4.8 Opus、5（Sonnet、Opus、Fable）、5.1 Fable、5.2 Fable 和 5.5（Haiku、Sonnet、Opus）。以上模型均支持计算机控制。
@@ -61,10 +59,6 @@ NVDA 本身就具备强大的光学字符识别（OCR）功能，这是一项颠
 
 NVDA 首次加载本插件启动时，会询问是否下载一些额外的库。详情请参阅本文档的`依赖项`部分。
 
-自 2025.06.05 版本起，得益于 PollinationsAI 社区的大力支持，GPT4 模型可以免费使用。
-
-如果您有能力且希望探索其他模型，可以随时使用自己的 API 密钥，这样可以减少对其服务器的请求。如果不需要，请直接跳至本文档的`用法`部分。
-
 请按照以下说明，从支持的提供商处获取 API 密钥。
 
 ### 我应该使用哪个模型？
@@ -75,7 +69,7 @@ NVDA 首次加载本插件启动时，会询问是否下载一些额外的库。
 
 大多数人希望在准确性和成本之间取得平衡。[LLM arena 排行榜](https://lmarena.ai/leaderboard)（特别是其中的视觉类别）衡量模型的准确性，而 [LLM 价格计算器](https://www.llm-prices.com/)列出了各模型的价格。
 
-如果您想使用计算机控制功能，请选择上文列出的受支持的 OpenAI 或 Anthropic 模型。免费的 Pollinations 服务适合用于图像描述，但不支持计算机控制。
+如果您想使用计算机控制功能，请选择上文列出的受支持的 OpenAI 或 Anthropic 模型。
 
 ### 获取 OpenAI 的 API 密钥：
 

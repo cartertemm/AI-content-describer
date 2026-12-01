@@ -11,8 +11,7 @@ En tirant parti des capacités multimodales des modèles IA avancés et des algo
 * Copier une image de l'objet de focus, de l'objet navigateur ou de l'écran entier dans le presse-papiers, pour la coller dans d'autres applications
 * Indiquer si le visage de l'utilisateur est positionné au centre du cadre en utilisant des algorithmes de vision par ordinateur (ne nécessite pas l'accès à une API payante)
 * Utiliser les modèles pris en charge pour contrôler l'application active avec des actions de souris et de clavier, pour des tâches qui pourraient être inaccessibles
-* Gratuit par défaut, avec la possibilité d'ajouter votre propre clé API pour accéder à plus de modèles
-* Prend en charge plusieurs fournisseurs (GPT d'OpenAI et l'offre gratuite de Pollinations, Gemini de Google, Mistral Large 4, Claude d'Anthropic, Grok de xAI, Kimi de Moonshot AI, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy et Seer)
+* Prend en charge plusieurs fournisseurs (GPT d'OpenAI, Gemini de Google, Mistral Large 4, Claude d'Anthropic, Grok de xAI, Kimi de Moonshot AI, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy et Seer)
 * Prend en charge une grande variété de formats incluant PNG (.png), JPEG (.jpeg et .jpg), WEBP (.webp), et GIF non animés (.gif)
 * Cache optionnellement les réponses pour préserver le quota d'API
 * Pour une utilisation avancée, personnaliser l'invite et le nombre de tokens pour adapter l'information à vos besoins
@@ -39,7 +38,6 @@ Maintenant, les possibilités sont presque infinies. Vous pourriez :
 
 ## Modèles
 
-* [Pollinations](https://pollinations.ai/) : l'équipe derrière Pollinations.AI parraine généreusement un accès gratuit à GPT4 pour ce projet, de sorte que les utilisateurs n'ont pas besoin de fournir leur propre clé API. Notez que le service s'est révélé instable, et nous recommandons vivement d'utiliser vos propres clés pour profiter pleinement de ce projet.
 * [Modèles GPT d'OpenAI](https://platform.openai.com/docs/models) : nécessite une clé API OpenAI. Comprend la famille GPT-5.4 (5.4 et 5.4 mini), la famille GPT-5.5 (5.5 et 5.5 pro), la famille GPT-6 (6 Astra et 6 Luna) et la famille GPT-6.1 (6.1 Sol et 6.1 Terra). Le contrôle de l'ordinateur est pris en charge par les familles GPT-5.4, GPT-5.5, GPT-6 et GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), y compris les modèles 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon et 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), y compris Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable et 5.5 (Haiku, Sonnet, Opus). Tous prennent en charge le contrôle de l'ordinateur.
@@ -61,10 +59,6 @@ Téléchargez la dernière version de l'add-on depuis [ce lien](https://github.c
 
 Au premier démarrage de NVDA avec l'add-on, celui-ci propose de télécharger quelques bibliothèques supplémentaires. Consultez la section `Dépendances` de ce document pour plus de détails.
 
-Depuis la version 2025.06.05, l'utilisation de GPT4 est gratuite grâce à la générosité de la communauté derrière PollinationsAI.
-
-Si vous avez les ressources et l'envie d'explorer d'autres modèles, vous pouvez toujours utiliser votre propre clé API et réduire les requêtes vers leurs serveurs. Sinon, n'hésitez pas à passer directement à la section `Utilisation` de ce document.
-
 Suivez les instructions ci-dessous pour obtenir une clé API d'un fournisseur pris en charge.
 
 ### Quel modèle utiliser ?
@@ -75,7 +69,7 @@ En bref, la plupart des modèles de pointe sont désormais suffisamment précis 
 
 La plupart des gens cherchent un équilibre entre précision et coût. Le [classement LLM arena](https://lmarena.ai/leaderboard) (en particulier la catégorie vision) mesure l'exactitude, tandis que le [calculateur de prix LLM](https://www.llm-prices.com/) présente les tarifs.
 
-Si vous souhaitez utiliser le contrôle de l'ordinateur, choisissez l'un des modèles OpenAI ou Anthropic pris en charge listés ci-dessus. L'accès gratuit à Pollinations est utile pour les descriptions d'images, mais il ne prend pas en charge le contrôle de l'ordinateur.
+Si vous souhaitez utiliser le contrôle de l'ordinateur, choisissez l'un des modèles OpenAI ou Anthropic pris en charge listés ci-dessus.
 
 ### Obtenir une clé API d'OpenAI :
 

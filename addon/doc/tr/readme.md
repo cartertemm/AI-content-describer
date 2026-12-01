@@ -11,8 +11,7 @@ Gelişmiş yapay zeka modellerinin çok modlu yeteneklerinden ve bilgisayarlı g
 * Odak nesnesinin, gezgin nesnesinin veya tüm ekranın görüntüsünü başka uygulamalara yapıştırmak üzere panoya kopyalama
 * Bilgisayarlı görü algoritmalarıyla kullanıcının yüzünün kadrajın ortasında olup olmadığını bildirme (ücretli API erişimi gerektirmez)
 * Erişilemeyebilecek görevler için desteklenen modellerle etkin uygulamayı fare ve klavye eylemleriyle kontrol etme
-* Varsayılan olarak ücretsizdir, daha fazla model için isteğe bağlı olarak kendi API anahtarınızı ekleyebilirsiniz
-* Birden çok sağlayıcıyı destekler (OpenAI'nin GPT'si ve ücretsiz Pollinations katmanı, Google'ın Gemini'si, Mistral Large 4, Anthropic'in Claude'u, xAI'nin Grok'u, Moonshot AI'nin Kimi'si, NVDA-CN üzerinden vivo BlueLM Vision, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy ve Seer)
+* Birden çok sağlayıcıyı destekler (OpenAI'nin GPT'si, Google'ın Gemini'si, Mistral Large 4, Anthropic'in Claude'u, xAI'nin Grok'u, Moonshot AI'nin Kimi'si, NVDA-CN üzerinden vivo BlueLM Vision, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy ve Seer)
 * PNG (.png), JPEG (.jpeg ve .jpg), WEBP (.webp) ve animasyonsuz GIF (.gif) dahil çok çeşitli formatları destekler
 * API kotasını korumak için isteğe bağlı olarak yanıtları önbelleğe alır
 * Gelişmiş kullanım için bilgileri ihtiyaçlara göre uyarlamak amacıyla istemi ve jeton sayısını özelleştirebilme
@@ -39,7 +38,6 @@ Yakın zamana kadar, alternatif metin açıklamaları sunan içerik yazarlarına
 
 ## Modeller
 
-* [Pollinations](https://pollinations.ai/): Pollinations.AI ekibi bu proje için cömertçe ücretsiz GPT4 erişimi sağlıyor, bu nedenle kullanıcıların kendi API anahtarlarını girmesi gerekmez. Hizmetin zaman zaman hatalı çalıştığı görülmüştür; bu projeden tam olarak yararlanmak için kendi anahtarlarınızı kullanmanızı önemle tavsiye ederiz.
 * [OpenAI GPT modelleri](https://platform.openai.com/docs/models): Bir OpenAI API anahtarı gerektirir. GPT-5.4 ailesini (5.4 ve 5.4 mini), GPT-5.5 ailesini (5.5 ve 5.5 pro), GPT-6 ailesini (6 Astra ve 6 Luna) ve GPT-6.1 ailesini (6.1 Sol ve 6.1 Terra) içerir. Bilgisayar kontrolü GPT-5.4, GPT-5.5, GPT-6 ve GPT-6.1 aileleri tarafından desteklenir.
 * [Google Gemini](https://deepmind.google/models/gemini/); 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon ve 4 Carbon modelleri dahil.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision); Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable ve 5.5 (Haiku, Sonnet, Opus) dahil. Bunların hepsi bilgisayar kontrolünü destekler.
@@ -61,10 +59,6 @@ Eklentinin en son sürümünü [bu bağlantıdan](https://github.com/cartertemm/
 
 NVDA eklentiyle ilk kez başladığında bazı ek kütüphaneleri indirmek isteyip istemediğinizi sorar. Ayrıntılar için bu belgenin `Bağımlılıklar` bölümüne bakın.
 
-2025.06.05 sürümünden itibaren, PollinationsAI topluluğunun cömertliği sayesinde GPT4 kullanımı ücretsizdir.
-
-Ek modelleri keşfetmek için kaynağınız ve ilginiz varsa, her zaman kendi API anahtarınızı kullanabilir ve onların sunucularına giden istekleri azaltabilirsiniz. Yoksa doğrudan bu belgenin `kullanma` bölümüne geçebilirsiniz.
-
 Desteklenen bir sağlayıcıdan API anahtarı almak için aşağıdaki talimatları izleyin.
 
 ### Hangi modeli kullanmalıyım?
@@ -75,7 +69,7 @@ Kısaca, son teknoloji modellerin çoğu günlük kullanım durumlarının büy�
 
 Çoğu kişi doğruluk ile maliyet arasında bir denge kurmak ister. [LLM arena sıralaması](https://lmarena.ai/leaderboard) (özellikle görü kategorisi) doğruluğu ölçer, [LLM fiyat hesaplayıcısı](https://www.llm-prices.com/) ise fiyatları gösterir.
 
-Bilgisayar kontrolünü kullanmak istiyorsanız yukarıda listelenen desteklenen OpenAI veya Anthropic modellerinden birini seçin. Ücretsiz Pollinations erişimi görsel betimlemeleri için kullanışlıdır, ancak bilgisayar kontrolünü desteklemez.
+Bilgisayar kontrolünü kullanmak istiyorsanız yukarıda listelenen desteklenen OpenAI veya Anthropic modellerinden birini seçin.
 
 ### OpenAI'den API anahtarı alma:
 

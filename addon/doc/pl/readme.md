@@ -11,8 +11,7 @@ Wykorzystując możliwości multimodalne zaawansowanych modeli AI oraz algorytmy
 * Kopiuj obraz sfokusowanego obiektu, obiektu nawigatora lub całego ekranu do schowka, aby wkleić go w innych aplikacjach.
 * Określaj, czy twarz użytkownika znajduje się na środku kadru, wykorzystując algorytmy komputerowego rozpoznawania obrazów (funkcja nie wymaga płatnego dostępu do API).
 * Używaj obsługiwanych modeli do sterowania aktywną aplikacją za pomocą myszy i klawiatury przy zadaniach, które mogą być niedostępne.
-* Domyślnie bezpłatny; opcjonalnie możesz dodać własny klucz API, aby uzyskać dostęp do większej liczby modeli.
-* Obsługuje wielu dostawców (GPT od OpenAI i bezpłatny dostęp przez Pollinations, Gemini od Google, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision przez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer).
+* Obsługuje wielu dostawców (GPT od OpenAI, Gemini od Google, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision przez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer).
 * Obsługuje różne formaty, takie jak PNG (.png), JPEG (.jpeg, .jpg), WEBP (.webp) i nieruchome GIFy (.gif).
 * Opcjonalne buforowanie odpowiedzi w celu oszczędzania limitów API.
 * Zaawansowane funkcje, takie jak dostosowywanie zapytań (promptów) i liczby tokenów, aby dostosować informacje do potrzeb użytkownika.
@@ -39,7 +38,6 @@ Teraz możliwości są niemal nieograniczone. Możesz:
 
 ## Modele
 
-* [Pollinations](https://pollinations.ai/): Zespół Pollinations.AI hojnie sponsoruje bezpłatny dostęp do GPT4 dla tego projektu, więc użytkownicy nie muszą podawać własnego klucza API. Zauważono jednak, że usługa bywa zawodna, dlatego zdecydowanie zalecamy korzystanie z własnych kluczy, aby w pełni wykorzystać możliwości tego projektu.
 * [Modele GPT od OpenAI](https://platform.openai.com/docs/models): Wymagają klucza API OpenAI. Obejmują rodzinę GPT-5.4 (5.4 i 5.4 mini), rodzinę GPT-5.5 (5.5 i 5.5 pro), rodzinę GPT-6 (6 Astra i 6 Luna) oraz rodzinę GPT-6.1 (6.1 Sol i 6.1 Terra). Sterowanie komputerem obsługują rodziny GPT-5.4, GPT-5.5, GPT-6 i GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), w tym modele 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon i 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), w tym Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable i 5.5 (Haiku, Sonnet, Opus). Wszystkie obsługują sterowanie komputerem.
@@ -61,10 +59,6 @@ Pobierz najnowszą wersję dodatku z [tego linku](https://github.com/cartertemm/
 
 Przy pierwszym uruchomieniu NVDA z dodatkiem pojawi się prośba o pobranie dodatkowych bibliotek. Szczegóły znajdziesz w sekcji `Zależności` tego dokumentu.
 
-Od wersji 2025.06.05 korzystanie z GPT4 jest bezpłatne dzięki hojności społeczności skupionej wokół PollinationsAI.
-
-Jeśli masz środki i chcesz wypróbować inne modele, zawsze możesz użyć własnego klucza API i zmniejszyć liczbę zapytań do ich serwerów. Jeśli nie, możesz przejść od razu do sekcji `Jak korzystać z tego dodatku`.
-
 Wykonaj poniższe kroki, aby uzyskać klucz API od obsługiwanego dostawcy.
 
 ### Którego modelu użyć?
@@ -75,7 +69,7 @@ W skrócie: większość najnowszych modeli osiągnęła poziom, na którym są 
 
 Większość osób szuka równowagi między dokładnością a kosztem. [Ranking LLM arena](https://lmarena.ai/leaderboard) (szczególnie kategoria vision) mierzy poprawność, a [kalkulator cen LLM](https://www.llm-prices.com/) przedstawia ceny.
 
-Jeśli chcesz korzystać ze sterowania komputerem, wybierz jeden z obsługiwanych modeli OpenAI lub Anthropic wymienionych powyżej. Bezpłatny dostęp przez Pollinations przydaje się do opisywania obrazów, ale nie obsługuje sterowania komputerem.
+Jeśli chcesz korzystać ze sterowania komputerem, wybierz jeden z obsługiwanych modeli OpenAI lub Anthropic wymienionych powyżej.
 
 ### Jak uzyskać klucz API od OpenAI
 

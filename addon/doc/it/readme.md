@@ -11,8 +11,7 @@ Sfruttando le capacità multimodali di modelli di IA avanzati e di algoritmi di 
 * Copiare negli appunti un'immagine dell'oggetto con il focus, dell'oggetto del navigatore o dell'intero schermo, per incollarla in altre app
 * Indicare se il volto dell'utente è posizionato al centro dell'inquadratura, tramite algoritmi di visione artificiale (non richiede un accesso API a pagamento)
 * Usare i modelli supportati per controllare l'applicazione attiva con azioni del mouse e della tastiera, per attività che potrebbero essere inaccessibili
-* Gratuito per impostazione predefinita, con la possibilità di aggiungere la propria chiave API per avere più modelli
-* Supporta diversi provider (GPT di OpenAI e il livello gratuito di Pollinations, Gemini di Google, Mistral Large 4, Claude di Anthropic, Grok di xAI, Kimi di Moonshot AI, vivo BlueLM Vision tramite NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy e Seer)
+* Supporta diversi provider (GPT di OpenAI, Gemini di Google, Mistral Large 4, Claude di Anthropic, Grok di xAI, Kimi di Moonshot AI, vivo BlueLM Vision tramite NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy e Seer)
 * Supporta un'ampia varietà di formati, tra cui PNG (.png), JPEG (.jpeg e .jpg), WEBP (.webp) e GIF non animate (.gif)
 * Memorizza facoltativamente le risposte nella cache per risparmiare la quota API
 * Per un uso avanzato, è possibile personalizzare il prompt e il numero di token per adattare le informazioni alle proprie esigenze
@@ -39,7 +38,6 @@ Ora le possibilità sono quasi infinite. Potresti:
 
 ## Modelli
 
-* [Pollinations](https://pollinations.ai/): il team di Pollinations.AI offre generosamente l'accesso gratuito a GPT4 per questo progetto, quindi gli utenti non devono fornire una propria chiave API. Tieni presente che il servizio si è rivelato poco affidabile e consigliamo vivamente di usare le tue chiavi per sfruttare appieno questo progetto.
 * [Modelli GPT di OpenAI](https://platform.openai.com/docs/models): richiede una chiave API di OpenAI. Comprende la famiglia GPT-5.4 (5.4 e 5.4 mini), la famiglia GPT-5.5 (5.5 e 5.5 pro), la famiglia GPT-6 (6 Astra e 6 Luna) e la famiglia GPT-6.1 (6.1 Sol e 6.1 Terra). Il controllo del computer è supportato dalle famiglie GPT-5.4, GPT-5.5, GPT-6 e GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), inclusi i modelli 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon e 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), inclusi Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable e 5.5 (Haiku, Sonnet, Opus). Tutti supportano il controllo del computer.
@@ -61,10 +59,6 @@ Scarica l'ultima versione dell'add-on da [questo link](https://github.com/carter
 
 Al primo avvio di NVDA con l'add-on, ti verrà chiesto di scaricare alcune librerie aggiuntive. Consulta la sezione `Dipendenze` di questo documento per i dettagli.
 
-Dalla versione 2025.06.05, l'uso di GPT4 è gratuito grazie alla generosità della comunità di PollinationsAI.
-
-Se hai le risorse e l'interesse per provare altri modelli, puoi sempre usare la tua chiave API e ridurre le richieste ai loro server. In caso contrario, passa pure direttamente alla sezione `Utilizzo` di questo documento.
-
 Segui le istruzioni riportate di seguito per ottenere una chiave API da un provider supportato.
 
 ### Quale modello usare?
@@ -75,7 +69,7 @@ In breve, la maggior parte dei modelli all'avanguardia è ormai abbastanza preci
 
 Quasi tutti cercano un equilibrio tra precisione e costo. La [classifica LLM arena](https://lmarena.ai/leaderboard) (in particolare la categoria vision) misura l'accuratezza, mentre il [calcolatore dei prezzi LLM](https://www.llm-prices.com/) riporta i prezzi.
 
-Se vuoi usare il controllo del computer, scegli uno dei modelli OpenAI o Anthropic supportati elencati sopra. L'accesso gratuito a Pollinations è utile per le descrizioni di immagini, ma non supporta il controllo del computer.
+Se vuoi usare il controllo del computer, scegli uno dei modelli OpenAI o Anthropic supportati elencati sopra.
 
 ### Ottenere una chiave API da OpenAI:
 

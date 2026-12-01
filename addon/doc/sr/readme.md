@@ -11,8 +11,7 @@ Kroz multimodalne sposobnosti naprednih AI modela i algoritama računarskog vida
 * Kopiranje slike fokusiranog objekta, navigacionog objekta ili celog ekrana u privremenu memoriju, kako biste je nalepili u druge aplikacije
 * Određivanje da li je lice korisnika u centru kadra korišćenjem algoritama računarskog vida (nije potreban plaćeni API pristup)
 * Korišćenje podržanih modela za upravljanje aktivnom aplikacijom radnjama miša i tastature, za zadatke koji mogu biti nepristupačni
-* Podrazumevano besplatan, uz mogućnost da dodate sopstveni API ključ za više modela
-* Podrška za više provajdera (GPT od kompanije OpenAI i besplatni Pollinations nivo, Gemini od kompanije Google, Mistral Large 4, Claude od kompanije Anthropic, Grok od kompanije xAI, Kimi od kompanije Moonshot AI, vivo BlueLM Vision preko NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer)
+* Podrška za više provajdera (GPT od kompanije OpenAI, Gemini od kompanije Google, Mistral Large 4, Claude od kompanije Anthropic, Grok od kompanije xAI, Kimi od kompanije Moonshot AI, vivo BlueLM Vision preko NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer)
 * Podrška za širok broj formata uključujući PNG (.png), JPEG (.jpeg i .jpg), WEBP (.webp), i neanimirani GIF (.gif)
 * Opciono pamćenje ili keširanje odgovora kako bi se uštedela API potrošnja
 * Za napredno korišćenje, prilagodite upit i broj tokena kako biste prilagodili informacije vašim potrebama
@@ -39,7 +38,6 @@ Sada, mogućnosti su skoro beskrajne. Možete:
 
 ## Modeli
 
-* [Pollinations](https://pollinations.ai/): Tim koji stoji iza Pollinations.AI velikodušno sponzoriše besplatan GPT4 pristup za ovaj projekat, tako da korisnici ne moraju da unose sopstveni API ključ. Imajte na umu da je primećeno da ova usluga ume da ima greške, i toplo preporučujemo da koristite sopstvene ključeve kako biste u potpunosti iskoristili ovaj projekat.
 * [OpenAI GPT modeli](https://platform.openai.com/docs/models): Zahtevaju OpenAI API ključ. Obuhvataju porodicu GPT-5.4 (5.4 i 5.4 mini), porodicu GPT-5.5 (5.5 i 5.5 pro), porodicu GPT-6 (6 Astra i 6 Luna) i porodicu GPT-6.1 (6.1 Sol i 6.1 Terra). Porodice GPT-5.4, GPT-5.5, GPT-6 i GPT-6.1 podržavaju upravljanje računarom.
 * [Google Gemini](https://deepmind.google/models/gemini/), uključujući modele 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon i 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), uključujući Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable i 5.5 (Haiku, Sonnet, Opus). Svi oni podržavaju upravljanje računarom.
@@ -61,10 +59,6 @@ Preuzmite najnoviju verziju dodatka sa [ovog linka](https://github.com/cartertem
 
 Kada se NVDA prvi put pokrene sa ovim dodatkom, pitaće vas da preuzmete neke dodatne biblioteke. Pogledajte odeljak `Zavisnosti` ovog dokumenta za detalje.
 
-Od verzije 2025.06.05, korišćenje modela GPT4 je besplatno zahvaljujući velikodušnosti zajednice koja stoji iza PollinationsAI.
-
-Ako imate sredstva i želite da isprobate dodatne modele, uvek možete da koristite sopstveni API ključ i smanjite broj zahteva prema njihovim serverima. Ako ne, slobodno pređite na odeljak `Korišćenje` ovog dokumenta.
-
 Pratite uputstva ispod da biste dobili API ključ od podržanog provajdera.
 
 ### Koji model da koristim?
@@ -75,7 +69,7 @@ Ukratko, većina najnovijih modela je dostigla nivo na kom su tačni za većinu 
 
 Većina ljudi želi ravnotežu između tačnosti i cene. [LLM arena rang lista](https://lmarena.ai/leaderboard) (posebno kategorija vision) meri tačnost, dok [LLM kalkulator cena](https://www.llm-prices.com/) prikazuje cene.
 
-Ako želite da koristite upravljanje računarom, izaberite jedan od podržanih OpenAI ili Anthropic modela navedenih iznad. Besplatan Pollinations pristup je koristan za opise slika, ali ne podržava upravljanje računarom.
+Ako želite da koristite upravljanje računarom, izaberite jedan od podržanih OpenAI ili Anthropic modela navedenih iznad.
 
 ### Dobijanje API ključa od kompanije OpenAI:
 

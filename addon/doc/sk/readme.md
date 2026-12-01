@@ -11,8 +11,7 @@ S využitím multimodálnych schopností pokročilých modelov umelej inteligenc
 * Skopírovanie obrázka objektu pod fokusom, prezeraného objektu alebo celej obrazovky do schránky, aby ste ho mohli vložiť do iných aplikácií
 * Zistenie, či sa tvár používateľa nachádza uprostred záberu, pomocou algoritmov počítačového videnia (nevyžaduje platený prístup k žiadnemu rozhraniu API)
 * Ovládanie aktívnej aplikácie pomocou myši a klávesnice podporovanými modelmi, napríklad pri úlohách, ktoré by inak mohli byť neprístupné
-* Štandardne zadarmo, pre prístup k ďalším modelom môžete voliteľne pridať vlastný kľúč API
-* Podpora viacerých poskytovateľov (GPT od OpenAI a bezplatná úroveň Pollinations, Gemini od Googlu, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision cez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy a Seer)
+* Podpora viacerých poskytovateľov (GPT od OpenAI, Gemini od Googlu, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision cez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy a Seer)
 * Podpora širokej škály formátov, vrátane PNG (.png), JPEG (.jpeg a .jpg), WEBP (.webp) a neanimovaného GIF (.gif)
 * Voliteľné ukladanie odpovedí do medzipamäte pre úsporu kvóty API
 * Pre pokročilé použitie si môžete nastaviť pokyn a počet tokenov tak, aby ste získané informácie prispôsobili svojim potrebám
@@ -39,7 +38,6 @@ Teraz máte možnosti takmer neobmedzené. Môžete napr.:
 
 ## Modely
 
-* [Pollinations](https://pollinations.ai/): Tím, ktorý stojí za Pollinations.AI, veľkoryso sponzoruje pre tento projekt bezplatný prístup ku GPT4, takže používatelia nemusia zadávať vlastný kľúč API. Majte na pamäti, že pri tejto službe boli pozorované chyby, a preto dôrazne odporúčame používať vlastné kľúče, aby ste z tohto projektu získali maximum.
 * [Modely GPT od OpenAI](https://platform.openai.com/docs/models): Vyžaduje kľúč API od OpenAI. Zahŕňa rad GPT-5.4 (5.4 a 5.4 mini), rad GPT-5.5 (5.5 a 5.5 pro), rad GPT-6 (6 Astra a 6 Luna) a rad GPT-6.1 (6.1 Sol a 6.1 Terra). Ovládanie počítača podporujú rady GPT-5.4, GPT-5.5, GPT-6 a GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), vrátane modelov 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon a 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), vrátane Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable a 5.5 (Haiku, Sonnet, Opus). Všetky tieto modely podporujú ovládanie počítača.
@@ -61,10 +59,6 @@ Stiahnite si najnovšiu verziu doplnku z [tohto odkazu](https://github.com/carte
 
 Pri prvom spustení NVDA s týmto doplnkom budete požiadaní o stiahnutie niekoľkých ďalších knižníc. Podrobnosti nájdete v časti `Závislosti` tohto dokumentu.
 
-Od verzie 2025.06.05 je používanie GPT4 zadarmo vďaka veľkorysosti komunity okolo PollinationsAI.
-
-Ak máte prostriedky a záujem vyskúšať ďalšie modely, môžete vždy použiť vlastný kľúč API a znížiť tak počet požiadaviek na ich servery. Ak nie, pokojne preskočte na časť `Použitie` tohto dokumentu.
-
 Podľa nižšie uvedených pokynov získajte kľúč API od niektorého z podporovaných poskytovateľov.
 
 ### Ktorý model mám použiť?
@@ -75,7 +69,7 @@ Stručne povedané: väčšina špičkových modelov je dnes dostatočne presná
 
 Väčšina ľudí hľadá rovnováhu medzi presnosťou a cenou. [Rebríček LLM arena](https://lmarena.ai/leaderboard) (konkrétne kategória vision) meria správnosť, zatiaľ čo [kalkulačka cien LLM](https://www.llm-prices.com/) prehľadne uvádza ceny.
 
-Ak chcete používať ovládanie počítača, vyberte niektorý z podporovaných modelov od OpenAI alebo Anthropic uvedených vyššie. Bezplatný prístup cez Pollinations je užitočný na popisy obrázkov, ale ovládanie počítača nepodporuje.
+Ak chcete používať ovládanie počítača, vyberte niektorý z podporovaných modelov od OpenAI alebo Anthropic uvedených vyššie.
 
 ### Ako získať API kľúč od OpenAI:
 
