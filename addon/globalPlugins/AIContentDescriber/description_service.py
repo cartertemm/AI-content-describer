@@ -140,11 +140,15 @@ def _get_api_error_text(err):
 
 
 def _describe_request_error(error, error_hints=None):
-	"""Return the hint for the HTTP status if there is one. Otherwise, return the error text,
-	plus the API's own error message when the response body has one."""
+	"""Return the hint for the HTTP status if there is one. Otherwise, return the error details.
+	If the hint contains {error}, it is replaced with the error details."""
+	detail = _get_request_error_detail(error)
 	hint = (error_hints or {}).get(getattr(error, "code", None))
-	if hint:
-		return hint
+	return hint.format(error=detail) if hint else detail
+
+
+def _get_request_error_detail(error):
+	"""Return the error text, plus the API's own error message when the response body has one."""
 	detail = str(error)
 	fp = getattr(error, "fp", None)
 	if fp is None:
@@ -167,7 +171,7 @@ def _describe_request_error(error, error_hints=None):
 def post(**kwargs):
 	"""Post to a URL and report status information back to NVDA.
 	Keyword arguments are the same as those accepted by urllib.request.Request, except for timeout, quiet, and error_hints, which are handled separately.
-	error_hints maps HTTP status codes to messages that replace the API's own message.
+	error_hints maps HTTP status codes to messages that replace the error details. Use {error} in a message to include them.
 	"""
 	import ui
 	import tones
@@ -225,7 +229,7 @@ class BaseDescriptionService:
 	supports_computer_use = False
 	always_listed = False  # True shows the service in menus before it is set up
 	effort_levels = []
-	error_hints = {}  # HTTP status code: message that replaces the API's own message
+	error_hints = {}  # HTTP status code: message that replaces the error details, or includes them with {error}
 
 	# Conversation management
 	_active_conversation = None
@@ -913,14 +917,21 @@ class OpenRouter(BaseGPT):
 	models_url = "https://openrouter.ai/api/v1/models"
 	FREE_ROUTER = "openrouter/free"
 	always_listed = True
-	error_hints = {
-		# Translators: spoken when OpenRouter rejects the user's API key. Use the same names as the translated settings.
-		401: _("OpenRouter did not accept your API key. Open NVDA settings, AI Content Describer, Manage models, OpenRouter, and press Sign in to OpenRouter."),
-	}
 
 	@property
 	def internal_model_name(self):
 		return self.chosen_model or self.FREE_ROUTER
+
+	@property
+	def error_hints(self):
+		hints = {
+			# Translators: spoken when OpenRouter rejects the user's API key. Use the same names as the translated settings.
+			401: _("OpenRouter did not accept your API key. Open NVDA settings, AI Content Describer, Manage models, OpenRouter, and press Sign in to OpenRouter."),
+		}
+		if self.internal_model_name == self.FREE_ROUTER or self.internal_model_name.endswith(":free"):
+			# Translators: spoken when there are too many requests to a free OpenRouter model. {error} is the error from OpenRouter. The text in quotes is the name of a setting on the OpenRouter website.
+			hints[429] = _('{error}. If "Allow free endpoints that train on request data" is off in your OpenRouter privacy settings, turning it on may make more free models available. Free providers could then use your images and prompts to train AI.')
+		return hints
 
 	@property
 	def unavailable_message(self):

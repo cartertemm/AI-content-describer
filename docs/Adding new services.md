@@ -204,7 +204,7 @@ Override these in your service class if you need to:
 - `always_listed`: Set this to `True` to show the service in menus before the user sets it up. The default is `False`.
 - `unavailable_message`: A property that returns the message NVDA speaks when the user tries to use the service before setting it up.
 - `cache_name`: A property that returns the name of the cache file. Include the model ID if the user can switch models, so that each model has its own cache. Use only characters that Windows allows in filenames. If `cache_name` differs from `name`, the service does not read the old shared `images` cache.
-- `error_hints`: A dictionary of HTTP status codes and translatable messages. Each message replaces the API's message for that status. `BaseGPT.process()` and the default `add_to_conversation()` pass it to `post()`. If you override either method, pass `error_hints=self.error_hints` yourself.
+- `error_hints`: A dictionary of HTTP status codes and translatable messages. Each message replaces the error details for that status. To include the details, put `{error}` in the message. `BaseGPT.process()` and the default `add_to_conversation()` pass it to `post()`. If you override either method, pass `error_hints=self.error_hints` yourself.
 
 ### Custom API Formats
 
