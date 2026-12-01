@@ -833,19 +833,6 @@ msgstr ""
 "найважливіша ціна. Підтримує введення зображень та контекстне вікно розміром"
 " 1 млн токенів."
 
-#. translators: The description for the PollinationsAI model with OpenAI
-#. support in the model selection dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:866
-msgid ""
-"Pollinations.AI is an open-source gen AI startup based in Berlin, providing "
-"the most easy-to-use, free text and image generation API available. It "
-"integrates with state-of-the-art models, no signups or API keys required."
-msgstr ""
-"Pollinations.AI — стартап у сфері генеративного ШІ з відкритим вихідним "
-"кодом із Берліна, який надає найпростіший у використанні безкоштовний API "
-"для генерації тексту та зображень. Він працює з найсучаснішими моделями, "
-"реєстрація та ключі API не потрібні."
-
 #: addon/globalPlugins/AIContentDescriber/description_service.py:916
 #, python-brace-format
 msgid "Gemini encountered an error: {code}, {msg}"
@@ -1838,16 +1825,17 @@ msgstr "Помилка опису інтерфейсу"
 #. Translators: Long description to be shown for this add-on on add-on
 #. information from add-ons manager
 #: buildVars.py:26
+#, fuzzy
 msgid ""
 "This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.\n"
 "Content descriptions may not always be completely accurate or reflect real-world information.\n"
 "Press NVDA+shift+i to pop up a menu for choosing what to describe, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.\n"
-"By default, usage is free through PollinationsAI with no sign-up or API key required. To use other models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
+"For free descriptions, sign in to OpenRouter from the add-on's settings. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
 msgstr ""
 "Цей додаток дозволяє описувати елемент у фокусі, об'єкт навігатора або весь екран за допомогою популярних моделей штучного інтелекту для обробки зображень, зокрема OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, локальних варіантів, таких як Ollama/llama.cpp/LiteLLM, та інших. Він також підтримує додаткові питання щодо будь-якого опису, знімки з камери, зображення з буфера обміну та визначення положення обличчя за допомогою підключеної камери.\n"
 "Описи вмісту не завжди можуть бути абсолютно точними або відображати реальну інформацію.\n"
 "Натисніть NVDA+shift+i, щоб викликати меню вибору того, що описати, NVDA+shift+u, щоб описати об'єкт навігатора, NVDA+shift+y для зображення в буфері обміну або NVDA+alt+c, щоб поставити додаткові питання про останній опис. Інші комбінації клавіш доступні в діалозі жестів вводу.\n"
-"Типово додаток можна використовувати безкоштовно через PollinationsAI без реєстрації та ключа API. Щоб використовувати інші моделі, отримайте ключ API на сайті постачальника, а потім введіть його в категорії \"Описувач вмісту за допомогою ШІ\" в діалозі налаштувань NVDA. Докладніше дивіться в документації додатка."
+"Щоб використовувати інші моделі, отримайте ключ API на сайті постачальника, а потім введіть його в категорії \"Описувач вмісту за допомогою ШІ\" в діалозі налаштувань NVDA. Докладніше дивіться в документації додатка."
 
 #~ msgid ""
 #~ "The GPT4 model from OpenAI, previewed with vision capabilities. As of April "

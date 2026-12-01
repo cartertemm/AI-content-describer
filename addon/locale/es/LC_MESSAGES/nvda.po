@@ -846,19 +846,6 @@ msgstr ""
 " el precio es lo más importante. Admite entrada de imágenes y una ventana de"
 " contexto de 1M de tokens."
 
-#. translators: The description for the PollinationsAI model with OpenAI
-#. support in the model selection dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:866
-msgid ""
-"Pollinations.AI is an open-source gen AI startup based in Berlin, providing "
-"the most easy-to-use, free text and image generation API available. It "
-"integrates with state-of-the-art models, no signups or API keys required."
-msgstr ""
-"Pollinations.AI es una startup de IA generativa de código abierto con sede "
-"en Berlín que ofrece la API de generación de texto e imágenes gratuita más "
-"fácil de usar. Se integra con modelos de última generación, sin necesidad de"
-" registro ni claves de API."
-
 #: addon/globalPlugins/AIContentDescriber/description_service.py:916
 #, python-brace-format
 msgid "Gemini encountered an error: {code}, {msg}"
@@ -1854,16 +1841,17 @@ msgstr "Error al describir la interfaz"
 #. Translators: Long description to be shown for this add-on on add-on
 #. information from add-ons manager
 #: buildVars.py:26
+#, fuzzy
 msgid ""
 "This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.\n"
 "Content descriptions may not always be completely accurate or reflect real-world information.\n"
 "Press NVDA+shift+i to pop up a menu for choosing what to describe, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.\n"
-"By default, usage is free through PollinationsAI with no sign-up or API key required. To use other models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
+"For free descriptions, sign in to OpenRouter from the add-on's settings. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
 msgstr ""
 "Este complemento permite describir el control enfocado, el objeto del navegador o la pantalla completa usando populares modelos de IA con visión, como OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, opciones locales como Ollama/llama.cpp/LiteLLM, y más. También admite preguntas de seguimiento sobre cualquier descripción, fotos de la cámara, imágenes del portapapeles y el posicionamiento facial mediante una cámara conectada.\n"
 "Puede que las descripciones de contenido no siempre sean completamente precisas o reflejen información del mundo real.\n"
 "Presione NVDA+shift+i para mostrar un menú en el que elegir qué describir, NVDA+shift+u para describir el objeto del navegador, NVDA+shift+y para una imagen del portapapeles, o NVDA+alt+c para hacer preguntas de seguimiento sobre la última descripción. Hay otras combinaciones de teclas disponibles en el diálogo de gestos de entrada.\n"
-"De forma predeterminada, el uso es gratuito a través de PollinationsAI, sin necesidad de registro ni clave de API. Para usar otros modelos, visite el sitio web del proveedor para obtener una clave de API e ingrésela en la categoría Descriptor de Contenido con IA del diálogo de configuración de NVDA. Consulte la documentación del complemento para obtener más información."
+"Para usar otros modelos, visite el sitio web del proveedor para obtener una clave de API e ingrésela en la categoría Descriptor de Contenido con IA del diálogo de configuración de NVDA. Consulte la documentación del complemento para obtener más información."
 
 #~ msgid ""
 #~ "The next generation of the original GPT4 vision preview, with enhanced "

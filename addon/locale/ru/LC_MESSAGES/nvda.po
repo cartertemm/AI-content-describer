@@ -834,19 +834,6 @@ msgstr ""
 " цена важнее всего. Поддерживает ввод изображений и контекстное окно в 1 млн"
 " токенов."
 
-#. translators: The description for the PollinationsAI model with OpenAI
-#. support in the model selection dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:866
-msgid ""
-"Pollinations.AI is an open-source gen AI startup based in Berlin, providing "
-"the most easy-to-use, free text and image generation API available. It "
-"integrates with state-of-the-art models, no signups or API keys required."
-msgstr ""
-"Pollinations.AI — это стартап в области генеративного ИИ с открытым исходным"
-" кодом из Берлина, предоставляющий самый простой в использовании бесплатный "
-"API для генерации текста и изображений. Он работает с самыми современными "
-"моделями, регистрация и ключи API не требуются."
-
 #: addon/globalPlugins/AIContentDescriber/description_service.py:916
 #, python-brace-format
 msgid "Gemini encountered an error: {code}, {msg}"
@@ -1840,16 +1827,17 @@ msgstr "Ошибка при описании интерфейса"
 #. Translators: Long description to be shown for this add-on on add-on
 #. information from add-ons manager
 #: buildVars.py:26
+#, fuzzy
 msgid ""
 "This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.\n"
 "Content descriptions may not always be completely accurate or reflect real-world information.\n"
 "Press NVDA+shift+i to pop up a menu for choosing what to describe, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.\n"
-"By default, usage is free through PollinationsAI with no sign-up or API key required. To use other models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
+"For free descriptions, sign in to OpenRouter from the add-on's settings. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
 msgstr ""
 "Это дополнение позволяет описывать элемент в фокусе, объект навигатора или весь экран с помощью популярных моделей ИИ с поддержкой зрения, включая OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, локальные варианты, такие как Ollama/llama.cpp/LiteLLM, и другие. Оно также поддерживает дополнительные вопросы по любому описанию, снимки с камеры, изображения из буфера обмена и определение положения лица с помощью подключённой камеры.\n"
 "Описания контента не всегда могут быть полностью точными или отражать информацию из реального мира.\n"
 "Нажмите NVDA+shift+i, чтобы открыть меню выбора того, что описать, NVDA+shift+u, чтобы описать объект навигатора, NVDA+shift+y для изображения в буфере обмена или NVDA+alt+c, чтобы задать дополнительные вопросы о последнем описании. Другие сочетания клавиш доступны в диалоге жестов ввода.\n"
-"По умолчанию дополнение можно использовать бесплатно через PollinationsAI без регистрации и ключа API. Чтобы использовать другие модели, получите ключ API на сайте поставщика, а затем введите его в категории AI Content Describer в диалоге настроек NVDA. Подробнее читайте в документации к дополнению."
+"Чтобы использовать другие модели, получите ключ API на сайте поставщика, а затем введите его в категории AI Content Describer в диалоге настроек NVDA. Подробнее читайте в документации к дополнению."
 
 #~ msgid "Google's Gemini 1.5 flash model with vision capabilities."
 #~ msgstr "Модель Gemini 1.5 flash от Google с возможностями восприятия образов."

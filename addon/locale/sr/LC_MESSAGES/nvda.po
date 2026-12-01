@@ -838,19 +838,6 @@ msgstr ""
 "Najjeftiniji OpenAI GPT-6 model, za rad velikog obima gde je cena "
 "najvažnija. Podržava slike kao ulaz i kontekstni prozor od milion tokena."
 
-#. translators: The description for the PollinationsAI model with OpenAI
-#. support in the model selection dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:866
-msgid ""
-"Pollinations.AI is an open-source gen AI startup based in Berlin, providing "
-"the most easy-to-use, free text and image generation API available. It "
-"integrates with state-of-the-art models, no signups or API keys required."
-msgstr ""
-"Pollinations.AI je startap otvorenog koda iz Berlina koji se bavi "
-"generativnom veštačkom inteligencijom i pruža najjednostavniji besplatan API"
-" za generisanje teksta i slika. Integriše se sa najsavremenijim modelima, "
-"bez registracije ili API ključeva."
-
 #: addon/globalPlugins/AIContentDescriber/description_service.py:916
 #, python-brace-format
 msgid "Gemini encountered an error: {code}, {msg}"
@@ -1832,16 +1819,17 @@ msgstr "Greška pri opisivanju korisničkog interfejsa"
 #. Translators: Long description to be shown for this add-on on add-on
 #. information from add-ons manager
 #: buildVars.py:26
+#, fuzzy
 msgid ""
 "This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.\n"
 "Content descriptions may not always be completely accurate or reflect real-world information.\n"
 "Press NVDA+shift+i to pop up a menu for choosing what to describe, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.\n"
-"By default, usage is free through PollinationsAI with no sign-up or API key required. To use other models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
+"For free descriptions, sign in to OpenRouter from the add-on's settings. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
 msgstr ""
 "Ovaj dodatak omogućava opisivanje fokusirane kontrole, navigacionog objekta ili celog ekrana korišćenjem popularnih AI modela za analizu slika, uključujući OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, lokalne opcije kao što su Ollama/llama.cpp/LiteLLM i druge. Takođe podržava dodatna pitanja o svakom opisu, slike sa kamere, slike iz privremene memorije i određivanje položaja lica pomoću povezane kamere.\n"
 "Opisi sadržaja ne moraju uvek biti potpuno tačni niti odražavati stvarne informacije.\n"
 "Pritisnite NVDA+shift+i da otvorite meni za izbor onoga što želite da opišete, NVDA+shift+u da opišete navigacioni objekat, NVDA+shift+y za sliku u privremenoj memoriji ili NVDA+alt+c da postavite dodatna pitanja o poslednjem opisu. Ostale prečice su dostupne u dijalogu ulaznih komandi.\n"
-"Podrazumevano, korišćenje je besplatno preko usluge PollinationsAI, bez registracije i bez API ključa. Da biste koristili druge modele, posetite veb sajt dobavljača da biste dobili API ključ, a zatim ga unesite u kategoriji AI opisivač sadržaja dijaloga NVDA podešavanja. Pogledajte dokumentaciju dodatka za više informacija."
+"Da biste koristili druge modele, posetite veb sajt dobavljača da biste dobili API ključ, a zatim ga unesite u kategoriji AI opisivač sadržaja dijaloga NVDA podešavanja. Pogledajte dokumentaciju dodatka za više informacija."
 
 #~ msgid ""
 #~ "This add-on makes it possible to describe the focus object, navigator object, or screen using the popular GPT4 vision artificial intelligence LLM.\n"

@@ -833,19 +833,6 @@ msgstr ""
 "maliyetli GPT-6 modeli. Görüntü girişini ve 1M token bağlam penceresini "
 "destekler."
 
-#. translators: The description for the PollinationsAI model with OpenAI
-#. support in the model selection dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:866
-msgid ""
-"Pollinations.AI is an open-source gen AI startup based in Berlin, providing "
-"the most easy-to-use, free text and image generation API available. It "
-"integrates with state-of-the-art models, no signups or API keys required."
-msgstr ""
-"Pollinations.AI, Berlin merkezli, açık kaynaklı bir üretken yapay zeka "
-"girişimidir ve mevcut en kolay kullanılan, ücretsiz metin ve görüntü "
-"oluşturma API'sini sunar. En gelişmiş modellerle entegre çalışır, kayıt veya"
-" API anahtarı gerekmez."
-
 #: addon/globalPlugins/AIContentDescriber/description_service.py:916
 #, python-brace-format
 msgid "Gemini encountered an error: {code}, {msg}"
@@ -1830,16 +1817,17 @@ msgstr "Arayüz betimlenirken hata oluştu"
 #. Translators: Long description to be shown for this add-on on add-on
 #. information from add-ons manager
 #: buildVars.py:26
+#, fuzzy
 msgid ""
 "This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.\n"
 "Content descriptions may not always be completely accurate or reflect real-world information.\n"
 "Press NVDA+shift+i to pop up a menu for choosing what to describe, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.\n"
-"By default, usage is free through PollinationsAI with no sign-up or API key required. To use other models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
+"For free descriptions, sign in to OpenRouter from the add-on's settings. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."
 msgstr ""
 "Bu eklenti, OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, Ollama/llama.cpp/LiteLLM gibi yerel seçenekler ve daha fazlası dahil olmak üzere popüler görme özellikli yapay zeka modellerini kullanarak odaklanılan kontrolü, gezgin nesnesini veya tüm ekranı betimlemeyi mümkün kılar. Ayrıca herhangi bir betimleme hakkında takip sorularını, kamera görüntülerini, panodaki görüntüleri ve bağlı bir kamera aracılığıyla yüz konumlandırmayı destekler.\n"
 "İçerik betimlemeleri her zaman tamamen doğru olmayabilir veya gerçek dünya bilgilerini yansıtmayabilir.\n"
 "Neyin betimleneceğini seçmek için bir menü açmak üzere NVDA+shift+i, gezgin nesnesini betimlemek için NVDA+shift+u, panodaki bir görüntü için NVDA+shift+y veya son betimleme hakkında takip soruları sormak için NVDA+alt+c tuşlarına basın. Diğer tuş vuruşları girdi hareketleri iletişim kutusunda mevcuttur.\n"
-"Varsayılan olarak kullanım, PollinationsAI aracılığıyla ücretsizdir; kayıt veya API anahtarı gerekmez. Diğer modelleri kullanmak için bir API anahtarı almak üzere sağlayıcının web sitesini ziyaret edin, ardından anahtarı NVDA'nın ayarlar iletişim kutusundaki Yapay Zeka İçerik Betimleyici kategorisine girin. Daha fazla bilgi için eklenti belgelerine bakın."
+"Diğer modelleri kullanmak için bir API anahtarı almak üzere sağlayıcının web sitesini ziyaret edin, ardından anahtarı NVDA'nın ayarlar iletişim kutusundaki Yapay Zeka İçerik Betimleyici kategorisine girin. Daha fazla bilgi için eklenti belgelerine bakın."
 
 #~ msgid ""
 #~ "The popular GPT4 model from OpenAI, with vision capabilities. This is the "
