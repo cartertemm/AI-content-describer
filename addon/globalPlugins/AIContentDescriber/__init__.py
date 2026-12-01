@@ -25,38 +25,40 @@ except addonHandler.AddonError:
 	log.warning("Couldn't initialise translations. Is this addon running from NVDA's scratchpad directory?")
 
 import wx
+import globalPluginHandler
 import globalVars
 import gui
 from gui import guiHelper
 from gui.settingsDialogs import SettingsPanel
 import tones
 import ui
-from globalPluginHandler import GlobalPlugin
 
 
-# third party (packaged) modules
-module_path = os.path.abspath(os.path.dirname(__file__))
-sys.path.append(module_path)
-import config_handler as ch
-import description_service
-import model_configuration
-from multimodal_input import launch_conversation_dialog, offer_image_attachment
-from computer_use import ComputerUseSession, get_active_session
-from computer_use_dialogs import show_computer_use_approval
-import dependency_checker
-import ui_viewer
+# These imports also start the dependency check, so they must not run on secure screens.
+if not globalVars.appArgs.secure:
+	# third party (packaged) modules
+	module_path = os.path.abspath(os.path.dirname(__file__))
+	sys.path.append(module_path)
+	import config_handler as ch
+	import description_service
+	import model_configuration
+	from multimodal_input import launch_conversation_dialog, offer_image_attachment
+	from computer_use import ComputerUseSession, get_active_session
+	from computer_use_dialogs import show_computer_use_approval
+	import dependency_checker
+	import ui_viewer
 
-third_party_path = dependency_checker.expand_path()
-# stdlib additions to import markdown
-import html
-html.__path__.append(os.path.join(third_party_path, "html"))
-import xml
-xml.__path__.append(os.path.join(third_party_path, "xml"))
-import markdown
-from markdown.extensions import fenced_code, nl2br, tables, sane_lists
-html.__path__.pop()
-xml.__path__.pop()
-from PIL import ImageGrab
+	third_party_path = dependency_checker.expand_path()
+	# stdlib additions to import markdown
+	import html
+	html.__path__.append(os.path.join(third_party_path, "html"))
+	import xml
+	xml.__path__.append(os.path.join(third_party_path, "xml"))
+	import markdown
+	from markdown.extensions import fenced_code, nl2br, tables, sane_lists
+	html.__path__.pop()
+	xml.__path__.pop()
+	from PIL import ImageGrab
 
 
 # ugly hack: since OpenCV takes time to initialize on some machines, do it in a thread as to prevent intermittent lag elsewhere
@@ -75,7 +77,8 @@ def threaded_imports():
 	finally:
 		sys.path.remove(module_path)
 		dependency_checker.collapse_path()
-threading.Thread(target=threaded_imports).start()
+if not globalVars.appArgs.secure:
+	threading.Thread(target=threaded_imports).start()
 
 
 service = None
@@ -287,14 +290,20 @@ def show_config_error(parse_error, backup_path):
 	gui.mainFrame.postPopup()
 
 
-class GlobalPlugin(GlobalPlugin):
+def disable_in_secure_mode(plugin_class):
+	if globalVars.appArgs.secure:
+		return globalPluginHandler.GlobalPlugin
+	return plugin_class
+
+
+@disable_in_secure_mode
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	scriptCategory = _("AI Content Describer")
 
 	def __init__(self, *args, **kwargs):
 		global service
 		super(GlobalPlugin, self).__init__(*args, **kwargs)
-		if not globalVars.appArgs.secure:
-			gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(AIDescriberSettingsPanel)
+		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(AIDescriberSettingsPanel)
 		config_failure = ch.load_config()
 		if config_failure:
 			wx.CallAfter(show_config_error, *config_failure)
@@ -308,8 +317,7 @@ class GlobalPlugin(GlobalPlugin):
 
 	def terminate(self):
 		super().terminate()
-		if not globalVars.appArgs.secure:
-			gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(AIDescriberSettingsPanel)
+		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(AIDescriberSettingsPanel)
 
 	def describe_navigator_object(self):
 		return self.describe_object(focus=False)
