@@ -38,10 +38,8 @@ def find_executable(custom_path):
 			return os.path.abspath(custom_path)
 		raise ClaudeCLIError(
 			# Translators: spoken when the Claude Code path in the settings is wrong. {path} is the path.
-			_(
-				"Claude Code wasn't found at {path}. "
-				"Correct the Claude Code path in the settings, or leave it empty."
-			).format(path=custom_path)
+			_("Claude Code wasn't found at {path}. "
+				"Correct the Claude Code path in the settings, or leave it empty.").format(path=custom_path)
 		)
 	# shutil.which() can search the current folder on Windows, which could hold an untrusted claude.exe.
 	folders = [folder.strip('"') for folder in os.environ.get("PATH", "").split(os.pathsep)]
@@ -163,10 +161,8 @@ def run(executable, content, model, system_prompt, effort, timeout):
 			process.communicate()
 			raise ClaudeCLIError(
 				# Translators: spoken when Claude Code doesn't answer in time. {seconds} is the timeout setting.
-				_(
-					"Claude Code didn't respond within {seconds} seconds. "
-					"Try again, or increase the timeout in the settings."
-				).format(seconds=timeout)
+				_("Claude Code didn't respond within {seconds} seconds. "
+					"Try again, or increase the timeout in the settings.").format(seconds=timeout)
 			)
 	finally:
 		shutil.rmtree(work_dir, ignore_errors=True)
