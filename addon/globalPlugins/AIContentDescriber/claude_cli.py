@@ -116,8 +116,6 @@ def parse_output(stdout, stderr, returncode):
 			api_error = event
 		elif event.get("type") == "result":
 			result = event
-	if api_error is not None:
-		raise ClaudeCLIError(_describe_api_error(api_error))
 	if UNKNOWN_OPTION_TEXT in stderr:
 		raise ClaudeCLIError(
 			# Translators: spoken when the installed Claude Code is too old. "claude update" is a command, don't translate it.
@@ -125,6 +123,8 @@ def parse_output(stdout, stderr, returncode):
 		)
 	text = (result or {}).get("result")
 	if result is None or result.get("is_error") or returncode:
+		if api_error is not None:
+			raise ClaudeCLIError(_describe_api_error(api_error))
 		detail = (text if isinstance(text, str) and text.strip() else stderr.strip()) or str(returncode)
 		raise ClaudeCLIError(
 			# Translators: spoken when Claude Code reports an error. {error} is Claude Code's English message.
