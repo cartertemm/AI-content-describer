@@ -2993,9 +2993,9 @@ models = [
 	GPT55(),
 	GPT55Pro(),
 	GPT6Astra(),
+	GPT6Luna(),
 	GPT61Sol(),
 	GPT61Terra(),
-	GPT6Luna(),
 	# Anthropic
 	Claude5_5Haiku(),
 	Claude4_5Sonnet(),
@@ -3035,8 +3035,8 @@ models = [
 	# Mistral
 	MistralLarge4(),
 	# Moonshot AI (Kimi)
-	KimiK3(),
 	KimiK2_6(),
+	KimiK3(),
 	# vivo (NVDA-CN)
 	VivoBlueLMVision(),
 	# Datalab
