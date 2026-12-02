@@ -66,7 +66,7 @@ The quickest way to start is to sign in to OpenRouter, as described in the next 
 
 ### Free descriptions with OpenRouter
 
-Some free providers may use your images and prompts to train AI, and screenshots can contain private information. Before you describe anything private, check your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy). When we tested a new account on November 30, 2026, training by free model providers was on by default. Defaults can change, so check your own setting. If you turn it off, fewer free models might be available, and requests can fail when those models are busy. To learn more, see [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+Some free providers may use your images and prompts to train AI, and screenshots can contain private information. Before you describe anything private, check your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy). As of the time of writing (November 30, 2026), training by free model providers is on by default. Obviously these defaults can change, so make sure to check your own setting. If you turn it off, fewer free models might be available and requests might fail when those models are busy. To learn more, see [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
 
 To sign in:
 
@@ -79,7 +79,7 @@ To sign in:
 
 Free models allow 20 requests per minute and 50 requests per day. If you have bought at least 10 USD of OpenRouter credit, the daily limit is 1000. OpenRouter can change these limits.
 
-By default, OpenRouter chooses a free model for each request. To choose one yourself, press List models in the OpenRouter settings. Free models are at the top of the list. The list also includes paid models, so check the [price on the OpenRouter website](https://openrouter.ai/models) before you choose one. OpenRouter charges your account when you use a paid model.
+By default, OpenRouter chooses a free model for each request. To choose one yourself, press List models in the OpenRouter settings. Free models are at the top of the list. The list also includes paid models. You can always check the [price on the OpenRouter website](https://openrouter.ai/models) before you choose one. OpenRouter charges your account when you use a paid model.
 
 If you already have an OpenRouter key, paste it into the API key field and press OK. You don't need to sign in.
 
@@ -89,7 +89,7 @@ If a paid request fails because you don't have enough credit, lower Maximum toke
 
 If Claude Code is installed on your computer, the add-on can use it to describe images with the Claude login that you already use in Claude Code. You don't need an API key.
 
-Images and messages are sent online to the AI service that's set up in Claude Code. Usage counts against your Claude plan's limits. If `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or a variable that selects another provider (such as `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX`) is set in the environment, Claude Code uses it instead of your plan, which may result in charges to another account. In that case, the add-on asks before it sends the first request, and asks again if these variables change. It can't detect other paid sign-in methods that are set up in Claude Code's own settings.
+Images and messages are sent online to the AI service that's set up in Claude Code. Usage counts against your Claude plan's limits. If `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or a variable that selects another provider (such as `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX`) is set in the environment, Claude Code uses it instead of your plan, which may result in charges to another account. In that case, the add-on asks before it sends the first request, and asks again if these variables change.
 
 The add-on never reads or stores your Claude login details.
 
@@ -110,7 +110,7 @@ The short answer is that most of the state-of-the-art models have gotten to a po
 
 Most people want to strike a balance between accuracy and cost. The [LLM arena leaderboard](https://lmarena.ai/leaderboard) (specifically the vision category) measures correctness, while [LLM pricing calculator](https://www.llm-prices.com/) outlines pricing.
 
-If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above. Computer control is not available through OpenRouter.
+If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above, or Sonnet or Opus through your Claude Code login. Computer control is not available through OpenRouter.
 
 ### Obtaining an API key from Open-AI:
 
@@ -290,7 +290,7 @@ To add an additional image, just keep the conversation window open and use the a
 
 Computer use lets AI Content Describer control the active application with the mouse and keyboard after you describe a task. This can help with tasks that are difficult or inaccessible to complete manually.
 
-Because this gives an AI model control of your computer, use it carefully. The add-on asks for consent before starting, reports actions as they happen, and asks before potentially risky actions. You are responsible for what it does, so monitor the session and avoid using it for sensitive or hard-to-reverse work.
+Because this gives an AI model control of your computer, use it carefully. The add-on asks for consent before starting, reports actions as they happen, and asks before potentially risky actions. You are responsible for what it does, so please monitor the session and avoid using it for sensitive or hard-to-reverse work.
 
 You can pause or resume computer control at any time with `NVDA+Control+Shift+P`. While paused, the add-on will not continue with the next action until you resume it.
 
@@ -300,7 +300,9 @@ While a control session is active, the model will announce what it is about to d
 
 If the model is unsure how to complete an action, needs more information, or otherwise yields the turn back to you, the session pauses and the Computer Use dialog comes to the foreground. Type a follow-up message there to continue the conversation, or close the dialog to stop the session.
 
-This feature only works with models that provide a computer-use tool: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet, and Claude 5.5 Opus. Other models can describe images, but they do not provide the structured mouse and keyboard actions needed for computer control.
+This feature only works with models that provide a computer-use tool: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet, and Claude 5.5 Opus, or Sonnet and Opus through your Claude Code login (see below). Other models can describe images, but they do not provide the structured mouse and keyboard actions needed for computer control.
+
+When using computer control through your Claude Code login, Haiku can't be used due to accuracy issues.
 
 To use computer control:
 

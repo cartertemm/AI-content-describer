@@ -41,6 +41,8 @@ if not globalVars.appArgs.secure:
 	sys.path.append(module_path)
 	import config_handler as ch
 	import description_service
+	# description_service imports this lazily, after module_path has left sys.path.
+	import claude_cli_computer  # noqa: F401
 	import model_configuration
 	from multimodal_input import launch_conversation_dialog, offer_image_attachment
 	from computer_use import ComputerUseSession, get_active_session
@@ -316,6 +318,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.prev_navigator = None
 
 	def terminate(self):
+		session = get_active_session()
+		if session:
+			session.cancel()
 		super().terminate()
 		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(AIDescriberSettingsPanel)
 
