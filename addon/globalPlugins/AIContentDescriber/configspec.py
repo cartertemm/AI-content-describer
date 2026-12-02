@@ -229,6 +229,14 @@ max_tokens = integer(default=8192)
 cache_descriptions = boolean(default=False)
 timeout = integer(default=30, min=1)
 
+[Local Claude CLI (uses your own login)]
+chosen_model = option("haiku", "sonnet", "opus", default="sonnet")
+executable_path = string(default="")
+prompt = string(default="")
+api_key_approved = boolean(default=False)
+cache_descriptions = boolean(default=False)
+timeout = integer(default=60, min=1)
+
 [OpenRouter]
 api_key = string(default="")
 chosen_model = string(default="openrouter/free")

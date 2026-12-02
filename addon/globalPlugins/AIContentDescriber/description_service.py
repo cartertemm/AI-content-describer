@@ -30,11 +30,21 @@ except addonHandler.AddonError:
 
 import config_handler as ch
 import cache
+import claude_cli
 from computer_use import ACTION_OK, SYSTEM_PROMPT, format_focus_context
 
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
 # OpenRouter sends this message when the useful text is in metadata.raw.
 GENERIC_PROVIDER_ERROR = "Provider returned error"
+# Claude Code model aliases and their display names, in the order shown in the settings.
+CLAUDE_CLI_MODELS = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
+CLAUDE_CLI_EFFORT_MODELS = ("sonnet", "opus")
+CLAUDE_CLI_EFFORT = "low"
+CLAUDE_CLI_SYSTEM_PROMPT = "You describe images and answer questions about them for a blind or low-vision user."
+# The model reads these labels, so they stay in English.
+CLAUDE_CLI_EARLIER_USER_LABEL = "Earlier user message:"
+CLAUDE_CLI_EARLIER_ASSISTANT_LABEL = "Earlier assistant reply:"
+CLAUDE_CLI_CURRENT_LABEL = "Current user message. Answer this one:"
 
 
 class ReportedError(IOError):
@@ -432,6 +442,13 @@ class BaseDescriptionService:
 					new_message["image"] = msg["image"]
 					break
 		messages.append(new_message)
+		ai_response = self._request_conversation(messages)
+		messages.append({"role": "assistant", "content": ai_response})
+		self._conversations[self._active_conversation] = messages
+		return ai_response
+
+	def _request_conversation(self, messages):
+		"""Send the conversation and return the assistant's reply. Override for services that don't use HTTP."""
 		payload = self.build_conversation_payload(messages)
 		headers = self._get_conversation_headers()
 		url = self._get_conversation_url()
@@ -443,10 +460,7 @@ class BaseDescriptionService:
 			error_hints=self.error_hints,
 		)
 		response_json = json.loads(response.decode("utf-8"))
-		ai_response = self._extract_conversation_response(response_json)
-		messages.append({"role": "assistant", "content": ai_response})
-		self._conversations[self._active_conversation] = messages
-		return ai_response
+		return self._extract_conversation_response(response_json)
 
 	def has_conversation(self):
 		"""Check if there's an active conversation for follow-ups"""
@@ -1777,6 +1791,130 @@ class Claude5_5Opus(Anthropic):
 	_capture_max_visual_tokens = ANTHROPIC_HIGH_RES_MAX_VISUAL_TOKENS
 
 
+def _claude_image_block(base64_image):
+	return {
+		"type": "image",
+		"source": {"type": "base64", "media_type": detect_image_media_type(base64_image), "data": base64_image},
+	}
+
+
+def build_claude_cli_content(messages):
+	"""Turn a stored conversation into one user message for Claude Code. Each distinct image is sent once."""
+	content = []
+	sent_images = set()
+	for index, message in enumerate(messages):
+		if index == len(messages) - 1:
+			label = CLAUDE_CLI_CURRENT_LABEL
+		elif message["role"] == "user":
+			label = CLAUDE_CLI_EARLIER_USER_LABEL
+		else:
+			label = CLAUDE_CLI_EARLIER_ASSISTANT_LABEL
+		content.append({"type": "text", "text": label})
+		image = message.get("image")
+		if image and image not in sent_images:
+			sent_images.add(image)
+			content.append(_claude_image_block(image))
+		content.append({"type": "text", "text": message["content"]})
+	return content
+
+
+class ClaudeCodeCLI(BaseDescriptionService):
+	name = "Local Claude CLI (uses your own login)"
+	description = _(
+		# translators: the description for the Local Claude CLI service in the model configuration dialog
+		"Uses Claude Code that's installed on this computer and the Claude login you already use in it, "
+		"with no API key. Images and messages are sent online to the AI service set up in Claude Code, "
+		"and your Claude plan's usage limits apply. "
+		"The add-on never reads or stores your Claude login details."
+	)
+	about_url = "https://code.claude.com/docs/en/overview"
+	supported_formats = [".jpeg", ".jpg", ".png", ".gif", ".webp"]
+	needs_api_key = False
+	always_listed = True
+
+	@property
+	def executable_path(self):
+		return ch.config[self.name]["executable_path"]
+
+	@executable_path.setter
+	def executable_path(self, value):
+		ch.config[self.name]["executable_path"] = value
+
+	@property
+	def api_key_approved(self):
+		return ch.config[self.name]["api_key_approved"]
+
+	@api_key_approved.setter
+	def api_key_approved(self, value):
+		ch.config[self.name]["api_key_approved"] = value
+
+	@property
+	def cache_name(self):
+		return f"{self.name} {self.chosen_model}"
+
+	def _confirm_api_key_use(self):
+		"""Ask on the main thread whether to continue while ANTHROPIC_API_KEY is set. Called from a worker thread."""
+		import threading
+		import gui
+		import wx
+
+		answer = []
+		answered = threading.Event()
+
+		def ask():
+			try:
+				answer.append(gui.messageBox(
+					# Translators: asks whether to continue when Claude Code would use an API key. Don't translate ANTHROPIC_API_KEY.
+					_(
+						"The ANTHROPIC_API_KEY environment variable is set. "
+						"Claude Code will use this API key instead of your Claude plan, "
+						"which may result in charges to your Anthropic account. Do you want to continue?"
+					),
+					# Translators: the title of the message that warns about possible API charges
+					_("Possible API charges"),
+					wx.YES_NO | wx.ICON_WARNING,
+				) == wx.YES)
+			finally:
+				answered.set()
+
+		wx.CallAfter(ask)
+		answered.wait()
+		return bool(answer and answer[0])
+
+	def _run(self, content):
+		import tones
+		import ui
+
+		if os.environ.get("ANTHROPIC_API_KEY") and not self.api_key_approved:
+			if not self._confirm_api_key_use():
+				# Translators: spoken when the user chooses not to continue after the API charges warning
+				message = _("Request canceled.")
+				ui.message(message)
+				raise ReportedError(message)
+			self.api_key_approved = True
+			self.save_config()
+		model = self.chosen_model
+		effort = CLAUDE_CLI_EFFORT if model in CLAUDE_CLI_EFFORT_MODELS else None
+		try:
+			executable = claude_cli.find_executable(self.executable_path)
+			return claude_cli.run(executable, content, model, CLAUDE_CLI_SYSTEM_PROMPT, effort, self.timeout)
+		except claude_cli.ClaudeCLIError as error:
+			tones.beep(150, 200)
+			ui.message(str(error))
+			raise ReportedError(str(error)) from error
+
+	@cached_description
+	def process(self, image_path, **kw):
+		base64_image = encode_image(image_path)
+		prompt = kw.get("prompt") or self.prompt
+		description = self._run([_claude_image_block(base64_image), {"type": "text", "text": prompt}])
+		self.start_conversation(image_path, prompt, description)
+		return description
+
+	def _request_conversation(self, messages):
+		return self._run(build_claude_cli_content(messages))
+
+
 class MistralAI(BaseDescriptionService):
 	supported_formats = [".png", ".jpg", ".jpeg", ".webp", ".gif"]
 	needs_api_key = True
@@ -2834,6 +2972,7 @@ models = [
 	Claude5Fable(),
 	Claude5_1Fable(),
 	Claude5_2Fable(),
+	ClaudeCodeCLI(),
 	# Google
 	Gemini2_5Flash(),
 	Gemini2_5FlashLite(),
