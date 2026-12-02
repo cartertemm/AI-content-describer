@@ -95,7 +95,7 @@ The add-on never reads or stores your Claude login details.
 
 To set it up:
 
-1. [Install Claude Code](https://code.claude.com/docs/en/setup).
+1. [Install Claude Code](https://code.claude.com/docs/en/setup) with the native installer. The add-on runs `claude.exe`, which npm installations might not include.
 2. Open a terminal, run `claude`, and sign in. You only need to do this once.
 3. Open NVDA settings, choose the AI Content Describer category, and press Manage models.
 4. Choose Local Claude CLI (uses your own login), then choose Haiku, Sonnet, or Opus. Sonnet is the default.
