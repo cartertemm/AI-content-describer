@@ -233,7 +233,7 @@ timeout = integer(default=30, min=1)
 chosen_model = option("haiku", "sonnet", "opus", default="sonnet")
 executable_path = string(default="")
 prompt = string(default="")
-approved_api_key_hash = string(default="")
+approved_billing_hash = string(default="")
 cache_descriptions = boolean(default=False)
 timeout = integer(default=60, min=1)
 
