@@ -4,6 +4,7 @@
 # For more details see: https://www.gnu.org/licenses/gpl-2.0.html
 
 import collections
+import itertools
 import json
 import queue
 import shutil
@@ -58,6 +59,8 @@ class ClaudeCodeComputerSession:
 		self._service = service
 		self._task = task
 		self._lock = threading.Lock()
+		self._generations = itertools.count(1)
+		self._generation = 0
 		self._events = queue.Queue()
 		self._stderr = collections.deque(maxlen=STDERR_LINES_KEPT)
 		self._bridge = None
@@ -74,7 +77,12 @@ class ClaudeCodeComputerSession:
 		self._start_lock = threading.Lock()
 
 	def step(self, screenshot_b64, capture_w, capture_h, tool_results, injected_text, focus=None):
+		generation = next(self._generations)
+		self._generation = generation
 		with self._lock:
+			if generation != self._generation:
+				# The loop abandoned this call and discards its result. Returning None needs no user-visible error text.
+				return None
 			try:
 				if not self._delivered:
 					self._deliver(screenshot_b64, tool_results, injected_text, focus)
