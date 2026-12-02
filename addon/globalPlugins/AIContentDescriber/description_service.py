@@ -41,7 +41,7 @@ CLAUDE_CLI_MODELS = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
 CLAUDE_CLI_EFFORT_MODELS = ("sonnet", "opus")
 CLAUDE_CLI_EFFORT = "low"
 CLAUDE_CLI_SYSTEM_PROMPT = "You describe images and answer questions about them for a blind or low-vision user."
-# The model reads these labels, so they stay in English.
+# The model reads these labels, they must stay in English.
 CLAUDE_CLI_EARLIER_USER_LABEL = "Earlier user message:"
 CLAUDE_CLI_EARLIER_ASSISTANT_LABEL = "Earlier assistant reply:"
 CLAUDE_CLI_CURRENT_LABEL = "Current user message. Answer this one:"
@@ -1822,7 +1822,7 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	name = "Local Claude CLI (uses your own login)"
 	description = _(
 		# translators: the description for the Local Claude CLI service in the model configuration dialog
-		"Uses Claude Code that's installed on this computer and the Claude login you already use in it, "
+		"Uses Claude Code installed on this computer with an existing Claude login, "
 		"with no API key. Images and messages are sent online to the AI service set up in Claude Code, "
 		"and your Claude plan's usage limits apply. "
 		"The add-on never reads or stores your Claude login details."
@@ -1857,7 +1857,6 @@ class ClaudeCodeCLI(BaseDescriptionService):
 		import threading
 		import gui
 		import wx
-
 		answer = []
 		answered = threading.Event()
 
@@ -1882,7 +1881,6 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	def _run(self, content):
 		import tones
 		import ui
-
 		if os.environ.get("ANTHROPIC_API_KEY") and not self.api_key_approved:
 			if not self._confirm_api_key_use():
 				# Translators: spoken when the user chooses not to continue after the API charges warning
