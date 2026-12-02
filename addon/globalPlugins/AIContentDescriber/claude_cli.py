@@ -25,6 +25,7 @@ NOT_SIGNED_IN_TEXT = "Not logged in"
 USAGE_LIMIT_TEXT = "You've hit your"
 UNKNOWN_OPTION_TEXT = "unknown option"
 MAX_ERROR_DETAIL_CHARS = 500
+KILL_WAIT_SECONDS = 5
 
 
 class ClaudeCLIError(Exception):
@@ -141,6 +142,23 @@ def parse_output(stdout, stderr, returncode):
 	return text
 
 
+def _kill_tree(process):
+	"""Stop Claude Code and every process it started, so none of them keeps the output pipes open."""
+	taskkill = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "taskkill.exe")
+	try:
+		subprocess.run(
+			[taskkill, "/F", "/T", "/PID", str(process.pid)],
+			stdin=subprocess.DEVNULL,
+			stdout=subprocess.DEVNULL,
+			stderr=subprocess.DEVNULL,
+			creationflags=subprocess.CREATE_NO_WINDOW,
+			timeout=KILL_WAIT_SECONDS,
+		)
+	except (OSError, subprocess.TimeoutExpired):
+		log.warning("Couldn't stop Claude Code's process tree", exc_info=True)
+	process.kill()
+
+
 def run(executable, content, model, system_prompt, effort, timeout):
 	"""Send one user message made of Anthropic content blocks to Claude Code and return the response text."""
 	# Redundant: the add-on is disabled on secure screens. This also protects against starting
@@ -168,8 +186,11 @@ def run(executable, content, model, system_prompt, effort, timeout):
 		try:
 			stdout, stderr = process.communicate(message.encode("utf-8"), timeout=timeout)
 		except subprocess.TimeoutExpired:
-			process.kill()
-			process.communicate()
+			_kill_tree(process)
+			try:
+				process.communicate(timeout=KILL_WAIT_SECONDS)
+			except subprocess.TimeoutExpired:
+				log.warning("Claude Code's output pipes stayed open after it was stopped")
 			raise ClaudeCLIError(
 				# Translators: spoken when Claude Code doesn't answer in time. {seconds} is the timeout setting.
 				_("Claude Code didn't respond within {seconds} seconds. "
