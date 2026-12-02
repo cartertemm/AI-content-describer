@@ -318,6 +318,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.prev_navigator = None
 
 	def terminate(self):
+		session = get_active_session()
+		if session:
+			session.cancel()
 		super().terminate()
 		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(AIDescriberSettingsPanel)
 
