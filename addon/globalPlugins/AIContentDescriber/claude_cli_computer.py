@@ -234,6 +234,7 @@ class ClaudeCodeComputerSession:
 				return StepResult("\n".join(text_parts), [], True, None)
 			elif kind == "exit":
 				raise claude_cli.ClaudeCLIError(self._stopped_message())
+			# Any other kind is activity. Reaching the end of the loop restarts the timeout.
 
 	def _read_stdout(self):
 		api_error = None
@@ -244,6 +245,7 @@ class ClaudeCodeComputerSession:
 				continue
 			if not isinstance(event, dict):
 				continue
+			self._events.put(("activity", None))
 			if event.get("type") == "assistant" and event.get("is_api_error_message"):
 				api_error = event
 			elif event.get("type") == "assistant":
