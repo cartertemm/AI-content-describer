@@ -40,6 +40,7 @@ Now, the possibilities are almost endless. You might:
 ## Models
 
 * [OpenRouter](https://openrouter.ai/models): Offers free and paid models with one account. See [Free descriptions with OpenRouter](#free-descriptions-with-openrouter).
+* [Claude Code](https://code.claude.com/docs/en/overview): Uses the Claude login from Claude Code on your computer, with no API key. Includes Haiku, Sonnet, and Opus. See [Using your Claude Code login](#using-your-claude-code-login).
 * [OpenAI GPT models](https://platform.openai.com/docs/models): Requires an OpenAI API key. Includes the GPT-5.4 family (5.4 and 5.4 mini), the GPT-5.5 family (5.5 and 5.5 pro), the GPT-6 family (6 Astra and 6 Luna), and the GPT-6.1 family (6.1 Sol and 6.1 Terra). Computer use is supported by the GPT-5.4, GPT-5.5, GPT-6, and GPT-6.1 families.
 * [Google Gemini](https://deepmind.google/models/gemini/), including 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon, and 4 Carbon models.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), including Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable, and 5.5 (Haiku, Sonnet, Opus). All of these support computer use.
@@ -61,7 +62,7 @@ Download the latest release of the add-on from [this link](https://github.com/ca
 
 The first time NVDA starts with the add-on, it asks to download some extra libraries. See the `Dependencies` section of this document for details.
 
-The quickest way to start is to sign in to OpenRouter, as described in the next section. To use another provider, follow its instructions below to get an API key.
+The quickest way to start is to sign in to OpenRouter, as described in the next section. If you already use Claude Code, you can use your Claude login instead. See [Using your Claude Code login](#using-your-claude-code-login). To use another provider, follow its instructions below to get an API key.
 
 ### Free descriptions with OpenRouter
 
@@ -83,6 +84,23 @@ By default, OpenRouter chooses a free model for each request. To choose one your
 If you already have an OpenRouter key, paste it into the API key field and press OK. You don't need to sign in.
 
 If a paid request fails because you don't have enough credit, lower Maximum tokens in the OpenRouter settings or add credit to your account.
+
+### Using your Claude Code login
+
+If Claude Code is installed on your computer, the add-on can use it to describe images with the Claude login that you already use in Claude Code. You don't need an API key.
+
+Images and messages are sent online to the AI service that's set up in Claude Code. Usage counts against your Claude plan's limits. If the `ANTHROPIC_API_KEY` environment variable is set, Claude Code uses that API key instead, which may result in charges to your Anthropic account. In that case, the add-on asks before it sends the first request. It can't detect other paid sign-in methods that are set up in Claude Code's own settings.
+
+The add-on never reads or stores your Claude login details.
+
+To set it up:
+
+1. [Install Claude Code](https://code.claude.com/docs/en/setup).
+2. Open a terminal, run `claude`, and sign in. You only need to do this once.
+3. Open NVDA settings, choose the AI Content Describer category, and press Manage models.
+4. Choose Local Claude CLI (uses your own login), then choose Haiku, Sonnet, or Opus. Sonnet is the default.
+5. If the add-on can't find Claude Code, enter the full path to `claude.exe` in the Claude Code path field. Otherwise, leave it empty.
+6. Press OK. Then press NVDA+shift+i, open the Model submenu, and choose Local Claude CLI (uses your own login).
 
 ### Which model should I use?
 
