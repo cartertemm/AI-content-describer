@@ -118,7 +118,11 @@ def start_computer_process(executable, model, system_prompt, effort, mcp_config,
 			stdout=subprocess.PIPE,
 			stderr=subprocess.PIPE,
 			cwd=work_dir,
-			env=dict(os.environ, MCP_TOOL_TIMEOUT=str(COMPUTER_TOOL_TIMEOUT_MS)),
+			env=dict(
+				os.environ,
+				MCP_TOOL_TIMEOUT=str(COMPUTER_TOOL_TIMEOUT_MS),
+				CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT=str(COMPUTER_TOOL_TIMEOUT_MS),
+			),
 			creationflags=subprocess.CREATE_NO_WINDOW,
 		)
 	except OSError as error:
