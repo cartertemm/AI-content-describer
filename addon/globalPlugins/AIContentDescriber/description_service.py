@@ -40,6 +40,8 @@ GENERIC_PROVIDER_ERROR = "Provider returned error"
 # Claude Code model aliases and their display names, in the order shown in the settings.
 CLAUDE_CLI_MODELS = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
 CLAUDE_CLI_EFFORT_MODELS = ("sonnet", "opus")
+# Haiku sent clicks before it looked at the screen in testing, so it isn't offered for computer control.
+CLAUDE_CLI_COMPUTER_USE_MODELS = ("sonnet", "opus")
 CLAUDE_CLI_SYSTEM_PROMPT = "You describe images and answer questions about them for a blind or low-vision user."
 # The model reads these labels, they must stay in English.
 CLAUDE_CLI_EARLIER_USER_LABEL = "Earlier user message:"
@@ -1844,6 +1846,8 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	always_listed = True
 	effort_levels = ['low', 'medium', 'high', 'xhigh', 'max']
 	_approval_lock = threading.Lock()
+	_capture_max_long_edge = 1568
+	_capture_max_pixels = 1_150_000
 
 	@property
 	def executable_path(self):
@@ -1864,6 +1868,14 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	@property
 	def cache_name(self):
 		return f"{self.name} {self.chosen_model}"
+
+	@property
+	def supports_computer_use(self):
+		return self.chosen_model in CLAUDE_CLI_COMPUTER_USE_MODELS
+
+	@property
+	def cli_effort(self):
+		return self.effort if self.chosen_model in CLAUDE_CLI_EFFORT_MODELS else None
 
 	def _confirm_billing_variables(self, names):
 		"""Ask on the main thread whether to continue while billing variables are set. Called from a worker thread."""
@@ -1895,8 +1907,9 @@ class ClaudeCodeCLI(BaseDescriptionService):
 		answered.wait()
 		return bool(answer and answer[0])
 
-	def _run(self, content):
-		import tones
+	def confirm_billing(self):
+		"""Ask before Claude Code bills outside the Claude plan. Call from a worker thread.
+		Raises ReportedError if the user says no."""
 		import ui
 		billing = {name: os.environ[name] for name in CLAUDE_CLI_BILLING_VARIABLES if os.environ.get(name)}
 		billing_hash = hashlib.sha256(json.dumps(billing, sort_keys=True).encode("utf-8")).hexdigest() if billing else ""
@@ -1910,11 +1923,16 @@ class ClaudeCodeCLI(BaseDescriptionService):
 						raise ReportedError(message)
 					self.approved_billing_hash = billing_hash
 					self.save_config()
-		model = self.chosen_model
-		effort = self.effort if model in CLAUDE_CLI_EFFORT_MODELS else None
+
+	def _run(self, content):
+		import tones
+		import ui
+		self.confirm_billing()
 		try:
 			executable = claude_cli.find_executable(self.executable_path)
-			return claude_cli.run(executable, content, model, CLAUDE_CLI_SYSTEM_PROMPT, effort, self.timeout)
+			return claude_cli.run(
+				executable, content, self.chosen_model, CLAUDE_CLI_SYSTEM_PROMPT, self.cli_effort, self.timeout
+			)
 		except claude_cli.ClaudeCLIError as error:
 			tones.beep(150, 200)
 			ui.message(str(error))
@@ -1930,6 +1948,10 @@ class ClaudeCodeCLI(BaseDescriptionService):
 
 	def _request_conversation(self, messages):
 		return self._run(build_claude_cli_content(messages))
+
+	def create_computer_session(self, task):
+		import claude_cli_computer
+		return claude_cli_computer.ClaudeCodeComputerSession(self, task)
 
 
 class MistralAI(BaseDescriptionService):

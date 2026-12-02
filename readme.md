@@ -110,7 +110,7 @@ The short answer is that most of the state-of-the-art models have gotten to a po
 
 Most people want to strike a balance between accuracy and cost. The [LLM arena leaderboard](https://lmarena.ai/leaderboard) (specifically the vision category) measures correctness, while [LLM pricing calculator](https://www.llm-prices.com/) outlines pricing.
 
-If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above. Computer control is not available through OpenRouter.
+If you want to use computer control, choose one of the supported OpenAI or Anthropic models listed above, or Sonnet or Opus through your Claude Code login. Computer control is not available through OpenRouter.
 
 ### Obtaining an API key from Open-AI:
 
@@ -301,6 +301,8 @@ While a control session is active, the model will announce what it is about to d
 If the model is unsure how to complete an action, needs more information, or otherwise yields the turn back to you, the session pauses and the Computer Use dialog comes to the foreground. Type a follow-up message there to continue the conversation, or close the dialog to stop the session.
 
 This feature only works with models that provide a computer-use tool: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet, and Claude 5.5 Opus. Other models can describe images, but they do not provide the structured mouse and keyboard actions needed for computer control.
+
+Computer control also works with Sonnet and Opus through your Claude Code login. Claude Code doesn't give the model Anthropic's computer-use tool, so the add-on gives it a similar tool of its own. Clicks can be less accurate than with the Anthropic models listed above. Each step sends a screenshot, which uses your Claude plan's limits quickly.
 
 To use computer control:
 
