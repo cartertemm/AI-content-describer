@@ -40,7 +40,6 @@ GENERIC_PROVIDER_ERROR = "Provider returned error"
 # Claude Code model aliases and their display names, in the order shown in the settings.
 CLAUDE_CLI_MODELS = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
 CLAUDE_CLI_EFFORT_MODELS = ("sonnet", "opus")
-CLAUDE_CLI_EFFORT = "low"
 CLAUDE_CLI_SYSTEM_PROMPT = "You describe images and answer questions about them for a blind or low-vision user."
 # The model reads these labels, they must stay in English.
 CLAUDE_CLI_EARLIER_USER_LABEL = "Earlier user message:"
@@ -1843,6 +1842,7 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	supported_formats = [".jpeg", ".jpg", ".png", ".gif", ".webp"]
 	needs_api_key = False
 	always_listed = True
+	effort_levels = ['low', 'medium', 'high', 'xhigh', 'max']
 	_approval_lock = threading.Lock()
 
 	@property
@@ -1911,7 +1911,7 @@ class ClaudeCodeCLI(BaseDescriptionService):
 					self.approved_billing_hash = billing_hash
 					self.save_config()
 		model = self.chosen_model
-		effort = CLAUDE_CLI_EFFORT if model in CLAUDE_CLI_EFFORT_MODELS else None
+		effort = self.effort if model in CLAUDE_CLI_EFFORT_MODELS else None
 		try:
 			executable = claude_cli.find_executable(self.executable_path)
 			return claude_cli.run(executable, content, model, CLAUDE_CLI_SYSTEM_PROMPT, effort, self.timeout)

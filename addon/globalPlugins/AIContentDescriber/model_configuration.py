@@ -639,13 +639,20 @@ class ClaudeCodeCLIConfigurationPanel(BaseModelSettingsPanel):
 			_("Claude Code path (leave empty to find it automatically)"), wx.TextCtrl
 		)
 		self.add_prompt_field(sHelper)
+		self.add_effort_field(sHelper)
 		self.add_timeout_field(sHelper)
+		self.cli_model.Bind(wx.EVT_CHOICE, lambda event: self.update_effort_field())
 		super().makeSettings(settingsSizer)
+
+	def update_effort_field(self):
+		model = list(description_service.CLAUDE_CLI_MODELS)[self.cli_model.GetSelection()]
+		self.effort.Enable(model in description_service.CLAUDE_CLI_EFFORT_MODELS)
 
 	def populate_values(self):
 		super().populate_values()
 		self.cli_model.SetSelection(list(description_service.CLAUDE_CLI_MODELS).index(self.model.chosen_model))
 		self.executable_path.SetValue(self.model.executable_path)
+		self.update_effort_field()
 
 	def onSave(self):
 		self.model.chosen_model = list(description_service.CLAUDE_CLI_MODELS)[self.cli_model.GetSelection()]

@@ -98,7 +98,7 @@ To set it up:
 1. [Install Claude Code](https://code.claude.com/docs/en/setup) with the native installer. The add-on runs `claude.exe`, which npm installations might not include.
 2. Open a terminal, run `claude`, and sign in. You only need to do this once.
 3. Open NVDA settings, choose the AI Content Describer category, and press Manage models.
-4. Choose Local Claude CLI (uses your own login), then choose Haiku, Sonnet, or Opus. Sonnet is the default.
+4. Choose Local Claude CLI (uses your own login), then choose Haiku, Sonnet, or Opus. Sonnet is the default. For Sonnet and Opus, you can also choose an effort level. Higher effort gives more thorough answers, but they take longer and use more of your plan's limits. Haiku doesn't support effort.
 5. If the add-on can't find Claude Code, enter the full path to `claude.exe` in the Claude Code path field. Otherwise, leave it empty.
 6. Press OK. Then press NVDA+shift+i, open the Model submenu, and choose Local Claude CLI (uses your own login).
 

@@ -232,6 +232,7 @@ timeout = integer(default=30, min=1)
 [Local Claude CLI (uses your own login)]
 chosen_model = option("haiku", "sonnet", "opus", default="sonnet")
 executable_path = string(default="")
+effort = option("low", "medium", "high", "xhigh", "max", default="low")
 prompt = string(default="")
 approved_billing_hash = string(default="")
 cache_descriptions = boolean(default=False)
