@@ -54,10 +54,12 @@ if not globalVars.appArgs.secure:
 	html.__path__.append(os.path.join(third_party_path, "html"))
 	import xml
 	xml.__path__.append(os.path.join(third_party_path, "xml"))
-	import markdown
-	from markdown.extensions import fenced_code, nl2br, tables, sane_lists
-	html.__path__.pop()
-	xml.__path__.pop()
+	try:
+		import markdown
+		from markdown.extensions import fenced_code, nl2br, tables, sane_lists
+	finally:
+		html.__path__.pop()
+		xml.__path__.pop()
 	from PIL import ImageGrab
 
 
