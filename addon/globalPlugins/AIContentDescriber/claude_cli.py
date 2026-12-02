@@ -78,12 +78,16 @@ def build_command(executable, model, system_prompt, effort):
 
 
 def _api_error_text(event):
-	blocks = (event.get("message") or {}).get("content") or []
-	return " ".join(block.get("text", "") for block in blocks if block.get("type") == "text").strip()
+	content = (event.get("message") or {}).get("content") or []
+	if isinstance(content, str):
+		return content.strip()
+	return " ".join(
+		block.get("text", "") for block in content if isinstance(block, dict) and block.get("type") == "text"
+	).strip()
 
 
 def _describe_api_error(event):
-	text = _api_error_text(event)
+	text = _api_error_text(event)[:MAX_ERROR_DETAIL_CHARS]
 	if event.get("error") == "authentication_failed" or text.startswith(NOT_SIGNED_IN_TEXT):
 		# Translators: spoken when Claude Code is not signed in. "claude" is a command, don't translate it.
 		return _("Claude Code is not signed in. Open a terminal, run claude, and sign in. Then try again.")
@@ -91,8 +95,10 @@ def _describe_api_error(event):
 		# Translators: spoken when the Claude plan's usage limit is reached.
 		# {details} is Claude Code's English message, which names the limit and when it resets.
 		return _("Claude usage limit reached. {details}").format(details=text)
+	# Translators: spoken after "Claude Code reported an error:" when Claude Code gives no details
+	detail = text or str(event.get("error") or _("no details were given"))
 	# Translators: spoken when Claude Code reports an error. {error} is Claude Code's English message.
-	return _("Claude Code reported an error: {error}").format(error=text)
+	return _("Claude Code reported an error: {error}").format(error=detail)
 
 
 def parse_output(stdout, stderr, returncode):
