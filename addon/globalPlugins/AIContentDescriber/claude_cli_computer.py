@@ -30,8 +30,8 @@ COMPUTER_SYSTEM_PROMPT = SYSTEM_PROMPT + (
 	"several actions in one call. Each call returns a screenshot taken after its actions."
 )
 PAUSED_TEXT = (
-	"Not run: the user paused computer control before this call ran. "
-	"The screenshot shows the screen now."
+	"Not run: the user paused computer control before this call ran, and the screen may have changed. "
+	"Continue the task. Choose your next actions from this screenshot."
 )
 FOLLOW_UP_TEXT = (
 	"The user sent a new message. Don't call the computer tool now. "
@@ -69,7 +69,9 @@ class ClaudeCodeComputerSession:
 		self._outcome = None
 		self._carry_text = None
 		self._interrupt_message = None
+		self._sent_injected = None
 		self._closed = False
+		self._start_lock = threading.Lock()
 
 	def step(self, screenshot_b64, capture_w, capture_h, tool_results, injected_text, focus=None):
 		with self._lock:
@@ -81,7 +83,7 @@ class ClaudeCodeComputerSession:
 				elif isinstance(self._outcome, StepResult) and self._outcome.actions:
 					self._replace_stale_call(screenshot_b64, injected_text, focus)
 				elif injected_text:
-					self._carry_text = self._join_user_text(injected_text)
+					self._carry_text = self._new_user_text(injected_text)
 			except Exception as error:
 				self._outcome = error
 			outcome = self._outcome
@@ -93,13 +95,17 @@ class ClaudeCodeComputerSession:
 		with self._lock:
 			self._delivered = False
 			self._outcome = None
+			self._sent_injected = None
 
 	def close(self):
-		self._closed = True
-		if self._process is not None and self._process.poll() is None:
-			claude_cli.kill_tree(self._process)
-		if self._bridge is not None:
-			self._bridge.close()
+		with self._start_lock:
+			self._closed = True
+			process = self._process
+			bridge = self._bridge
+		if process is not None and process.poll() is None:
+			claude_cli.kill_tree(process)
+		if bridge is not None:
+			bridge.close()
 		if self._work_dir is not None:
 			shutil.rmtree(self._work_dir, ignore_errors=True)
 
@@ -109,11 +115,21 @@ class ClaudeCodeComputerSession:
 		self._carry_text = None
 		return text
 
+	def _new_user_text(self, injected_text):
+		"""Return the carried text and the part of injected_text that an abandoned step did not send yet.
+		A retry after a pause passes the earlier injected text again, followed by the new text."""
+		new_text = injected_text
+		sent = self._sent_injected
+		if injected_text and sent and injected_text.startswith(sent):
+			new_text = injected_text[len(sent):].strip()
+		if injected_text:
+			self._sent_injected = injected_text
+		return self._join_user_text(new_text)
+
 	def _deliver(self, screenshot_b64, tool_results, injected_text, focus):
-		if self._closed:
-			# Translators: shown when computer control is used after its session has ended
-			raise claude_cli.ClaudeCLIError(_("Computer control has ended."))
+		self._raise_if_closed()
 		user_text = self._join_user_text(injected_text)
+		self._sent_injected = injected_text
 		focus_text = format_focus_context(focus) if focus else ""
 		if self._process is None:
 			self._start()
@@ -129,7 +145,7 @@ class ClaudeCodeComputerSession:
 		"""Answer the stored tool call without running it, because the model chose it from the
 		screenshot taken before a pause. Then read the outcome the model gives for the new screenshot."""
 		focus_text = format_focus_context(focus) if focus else ""
-		self._answer_call([PAUSED_TEXT], focus_text, screenshot_b64, True, self._join_user_text(injected_text))
+		self._answer_call([PAUSED_TEXT], focus_text, screenshot_b64, True, self._new_user_text(injected_text))
 		self._outcome = self._read_outcome()
 
 	def _answer_call(self, lines, focus_text, screenshot_b64, is_error, user_text):
@@ -142,18 +158,29 @@ class ClaudeCodeComputerSession:
 		self._pending_call.answer(text, screenshot_b64, is_error)
 		self._pending_call = None
 
+	def _raise_if_closed(self):
+		if self._closed:
+			# Translators: shown when computer control is used after its session has ended
+			raise claude_cli.ClaudeCLIError(_("Computer control has ended."))
+
 	def _start(self):
 		self._service.confirm_billing()
 		executable = claude_cli.find_executable(self._service.executable_path)
-		self._bridge = mcp_bridge.Bridge(lambda call: self._events.put(("call", call)))
-		self._process, self._work_dir = claude_cli.start_computer_process(
-			executable,
-			self._service.chosen_model,
-			COMPUTER_SYSTEM_PROMPT,
-			self._service.cli_effort,
-			self._bridge.mcp_config(),
-			mcp_bridge.QUALIFIED_TOOL_NAME,
-		)
+		with self._start_lock:
+			self._raise_if_closed()
+			self._bridge = mcp_bridge.Bridge(lambda call: self._events.put(("call", call)))
+			try:
+				self._process, self._work_dir = claude_cli.start_computer_process(
+					executable,
+					self._service.chosen_model,
+					COMPUTER_SYSTEM_PROMPT,
+					self._service.cli_effort,
+					self._bridge.mcp_config(),
+					mcp_bridge.QUALIFIED_TOOL_NAME,
+				)
+			except claude_cli.ClaudeCLIError:
+				self._bridge.close()
+				raise
 		threading.Thread(target=self._read_stdout, daemon=True).start()
 		threading.Thread(target=self._read_stderr, daemon=True).start()
 
