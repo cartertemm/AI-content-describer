@@ -34,7 +34,7 @@ class ClaudeCLIError(Exception):
 def find_executable(custom_path):
 	"""Return the path to claude.exe. This is the custom path if one is set, then PATH, then the native installer's folder."""
 	if custom_path:
-		if custom_path.lower().endswith(".exe") and os.path.isfile(custom_path):
+		if os.path.isabs(custom_path) and custom_path.lower().endswith(".exe") and os.path.isfile(custom_path):
 			return os.path.abspath(custom_path)
 		raise ClaudeCLIError(
 			# Translators: spoken when the Claude Code path in the settings is wrong. {path} is the path.
