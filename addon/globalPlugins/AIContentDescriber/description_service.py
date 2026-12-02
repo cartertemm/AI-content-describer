@@ -13,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import hashlib
+import threading
 import uuid
 import vivo_auth
 import logHandler
@@ -1831,6 +1832,7 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	supported_formats = [".jpeg", ".jpg", ".png", ".gif", ".webp"]
 	needs_api_key = False
 	always_listed = True
+	_approval_lock = threading.Lock()
 
 	@property
 	def executable_path(self):
@@ -1854,7 +1856,8 @@ class ClaudeCodeCLI(BaseDescriptionService):
 
 	def _confirm_api_key_use(self):
 		"""Ask on the main thread whether to continue while ANTHROPIC_API_KEY is set. Called from a worker thread."""
-		import threading
+		if threading.current_thread() is threading.main_thread():
+			raise RuntimeError("The API charges warning must be requested from a worker thread")
 		import gui
 		import wx
 		answer = []
@@ -1884,13 +1887,15 @@ class ClaudeCodeCLI(BaseDescriptionService):
 		api_key = os.environ.get("ANTHROPIC_API_KEY")
 		api_key_hash = hashlib.sha256(api_key.encode("utf-8")).hexdigest() if api_key else ""
 		if api_key and api_key_hash != self.approved_api_key_hash:
-			if not self._confirm_api_key_use():
-				# Translators: spoken when the user chooses not to continue after the API charges warning
-				message = _("Request canceled.")
-				ui.message(message)
-				raise ReportedError(message)
-			self.approved_api_key_hash = api_key_hash
-			self.save_config()
+			with self._approval_lock:
+				if api_key_hash != self.approved_api_key_hash:
+					if not self._confirm_api_key_use():
+						# Translators: spoken when the user chooses not to continue after the API charges warning
+						message = _("Request canceled.")
+						ui.message(message)
+						raise ReportedError(message)
+					self.approved_api_key_hash = api_key_hash
+					self.save_config()
 		model = self.chosen_model
 		effort = CLAUDE_CLI_EFFORT if model in CLAUDE_CLI_EFFORT_MODELS else None
 		try:
