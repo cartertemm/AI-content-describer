@@ -713,7 +713,10 @@ class ComputerUseSession:
 		finally:
 			close = getattr(self._provider_session, "close", None)
 			if close is not None:
-				close()
+				try:
+					close()
+				except Exception:
+					log.error("computer use: closing the provider session failed", exc_info=True)
 			self._surface_dialog()
 			self._dialog.session_ended()
 			_clear_active_session(self)
