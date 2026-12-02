@@ -1,0 +1,173 @@
+# Runs the user's installed Claude Code for the AI Content Describer NVDA add-on
+# Copyright (C) 2023 - 2026, Carter Temm
+# This add-on is free software, licensed under the terms of the GNU General Public License (version 2).
+# For more details see: https://www.gnu.org/licenses/gpl-2.0.html
+
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+
+import addonHandler
+import globalVars
+import logHandler
+
+log = logHandler.log
+
+try:
+	addonHandler.initTranslation()
+except addonHandler.AddonError:
+	log.warning("Couldn't initialise translations. Is this addon running from NVDA's scratchpad directory?")
+
+EXECUTABLE_NAME = "claude.exe"
+NOT_SIGNED_IN_TEXT = "Not logged in"
+USAGE_LIMIT_TEXT = "You've hit your"
+UNKNOWN_OPTION_TEXT = "unknown option"
+MAX_ERROR_DETAIL_CHARS = 500
+
+
+class ClaudeCLIError(Exception):
+	"""A Claude Code failure. The message is ready to speak to the user."""
+
+
+def find_executable(custom_path):
+	"""Return the path to claude.exe: the custom path if one is set, then PATH, then the native installer's folder."""
+	if custom_path:
+		if custom_path.lower().endswith(".exe") and os.path.isfile(custom_path):
+			return os.path.abspath(custom_path)
+		raise ClaudeCLIError(
+			# Translators: spoken when the Claude Code path in the settings is wrong. {path} is the path.
+			_(
+				"Claude Code wasn't found at {path}. "
+				"Correct the Claude Code path in the settings, or leave it empty."
+			).format(path=custom_path)
+		)
+	# shutil.which() can search the current folder on Windows, which could hold an untrusted claude.exe.
+	folders = [folder.strip('"') for folder in os.environ.get("PATH", "").split(os.pathsep)]
+	# Python 3.7 reads HOME before USERPROFILE in expanduser().
+	folders.append(os.path.join(os.environ.get("USERPROFILE", ""), ".local", "bin"))
+	for folder in folders:
+		if not folder or not os.path.isabs(folder):
+			continue
+		candidate = os.path.join(folder, EXECUTABLE_NAME)
+		if os.path.isfile(candidate):
+			return candidate
+	raise ClaudeCLIError(
+		# Translators: spoken when Claude Code can't be found on the computer
+		_("Claude Code wasn't found. Install Claude Code, or set the Claude Code path in the settings.")
+	)
+
+
+def build_command(executable, model, system_prompt, effort):
+	command = [
+		executable,
+		"-p",
+		"--input-format", "stream-json",
+		"--output-format", "stream-json",
+		"--verbose",
+		"--model", model,
+		"--system-prompt", system_prompt,
+		"--tools", "",
+		"--no-session-persistence",
+		"--safe-mode",
+		"--strict-mcp-config",
+		"--disable-slash-commands",
+	]
+	if effort:
+		command += ["--effort", effort]
+	return command
+
+
+def _api_error_text(event):
+	blocks = (event.get("message") or {}).get("content") or []
+	return " ".join(block.get("text", "") for block in blocks if block.get("type") == "text").strip()
+
+
+def _describe_api_error(event):
+	text = _api_error_text(event)
+	if event.get("error") == "authentication_failed" or text.startswith(NOT_SIGNED_IN_TEXT):
+		# Translators: spoken when Claude Code is not signed in. "claude" is a command, don't translate it.
+		return _("Claude Code is not signed in. Open a terminal, run claude, and sign in. Then try again.")
+	if event.get("api_error") == "usage_limit_reached" or text.startswith(USAGE_LIMIT_TEXT):
+		# Translators: spoken when the Claude plan's usage limit is reached.
+		# {details} is Claude Code's English message, which names the limit and when it resets.
+		return _("Claude usage limit reached. {details}").format(details=text)
+	# Translators: spoken when Claude Code reports an error. {error} is Claude Code's English message.
+	return _("Claude Code reported an error: {error}").format(error=text)
+
+
+def parse_output(stdout, stderr, returncode):
+	"""Return the response text from Claude Code's stream-json output, or raise ClaudeCLIError."""
+	api_error = None
+	result = None
+	for line in stdout.splitlines():
+		try:
+			event = json.loads(line)
+		except ValueError:
+			continue
+		if not isinstance(event, dict):
+			continue
+		if event.get("type") == "assistant" and event.get("is_api_error_message"):
+			api_error = event
+		elif event.get("type") == "result":
+			result = event
+	if api_error is not None:
+		raise ClaudeCLIError(_describe_api_error(api_error))
+	if UNKNOWN_OPTION_TEXT in stderr:
+		raise ClaudeCLIError(
+			# Translators: spoken when the installed Claude Code is too old. "claude update" is a command, don't translate it.
+			_("This version of Claude Code is too old. Open a terminal, run claude update, and try again.")
+		)
+	text = (result or {}).get("result")
+	if result is None or result.get("is_error") or returncode:
+		detail = (text if isinstance(text, str) and text.strip() else stderr.strip()) or str(returncode)
+		raise ClaudeCLIError(
+			# Translators: spoken when Claude Code reports an error. {error} is Claude Code's English message.
+			_("Claude Code reported an error: {error}").format(error=detail[:MAX_ERROR_DETAIL_CHARS])
+		)
+	if not isinstance(text, str) or not text.strip():
+		# Translators: spoken when Claude Code's response has no text
+		raise ClaudeCLIError(_("Claude Code returned no text. Try again."))
+	return text
+
+
+def run(executable, content, model, system_prompt, effort, timeout):
+	"""Send one user message made of Anthropic content blocks to Claude Code and return the response text."""
+	# Redundant: the add-on is disabled on secure screens. This also protects against starting
+	# an external program there, where NVDA runs with system privileges.
+	if globalVars.appArgs.secure:
+		# Translators: error when something tries to run Claude Code on a Windows secure screen
+		raise ClaudeCLIError(_("Claude Code can't be used on secure screens."))
+	message = json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n"
+	work_dir = tempfile.mkdtemp(prefix="aicd-claude-")
+	try:
+		try:
+			process = subprocess.Popen(
+				build_command(executable, model, system_prompt, effort),
+				stdin=subprocess.PIPE,
+				stdout=subprocess.PIPE,
+				stderr=subprocess.PIPE,
+				cwd=work_dir,
+				creationflags=subprocess.CREATE_NO_WINDOW,
+			)
+		except OSError as error:
+			raise ClaudeCLIError(
+				# Translators: spoken when Claude Code can't be started. {error} is the system's error message.
+				_("Claude Code couldn't start: {error}").format(error=error)
+			) from error
+		try:
+			stdout, stderr = process.communicate(message.encode("utf-8"), timeout=timeout)
+		except subprocess.TimeoutExpired:
+			process.kill()
+			process.communicate()
+			raise ClaudeCLIError(
+				# Translators: spoken when Claude Code doesn't answer in time. {seconds} is the timeout setting.
+				_(
+					"Claude Code didn't respond within {seconds} seconds. "
+					"Try again, or increase the timeout in the settings."
+				).format(seconds=timeout)
+			)
+	finally:
+		shutil.rmtree(work_dir, ignore_errors=True)
+	return parse_output(stdout.decode("utf-8", "replace"), stderr.decode("utf-8", "replace"), process.returncode)
