@@ -1841,12 +1841,12 @@ class ClaudeCodeCLI(BaseDescriptionService):
 		ch.config[self.name]["executable_path"] = value
 
 	@property
-	def api_key_approved(self):
-		return ch.config[self.name]["api_key_approved"]
+	def approved_api_key_hash(self):
+		return ch.config[self.name]["approved_api_key_hash"]
 
-	@api_key_approved.setter
-	def api_key_approved(self, value):
-		ch.config[self.name]["api_key_approved"] = value
+	@approved_api_key_hash.setter
+	def approved_api_key_hash(self, value):
+		ch.config[self.name]["approved_api_key_hash"] = value
 
 	@property
 	def cache_name(self):
@@ -1881,13 +1881,15 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	def _run(self, content):
 		import tones
 		import ui
-		if os.environ.get("ANTHROPIC_API_KEY") and not self.api_key_approved:
+		api_key = os.environ.get("ANTHROPIC_API_KEY")
+		api_key_hash = hashlib.sha256(api_key.encode("utf-8")).hexdigest() if api_key else ""
+		if api_key and api_key_hash != self.approved_api_key_hash:
 			if not self._confirm_api_key_use():
 				# Translators: spoken when the user chooses not to continue after the API charges warning
 				message = _("Request canceled.")
 				ui.message(message)
 				raise ReportedError(message)
-			self.api_key_approved = True
+			self.approved_api_key_hash = api_key_hash
 			self.save_config()
 		model = self.chosen_model
 		effort = CLAUDE_CLI_EFFORT if model in CLAUDE_CLI_EFFORT_MODELS else None

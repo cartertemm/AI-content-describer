@@ -89,7 +89,7 @@ If a paid request fails because you don't have enough credit, lower Maximum toke
 
 If Claude Code is installed on your computer, the add-on can use it to describe images with the Claude login that you already use in Claude Code. You don't need an API key.
 
-Images and messages are sent online to the AI service that's set up in Claude Code. Usage counts against your Claude plan's limits. If the `ANTHROPIC_API_KEY` environment variable is set, Claude Code uses that API key instead, which may result in charges to your Anthropic account. In that case, the add-on asks before it sends the first request. It can't detect other paid sign-in methods that are set up in Claude Code's own settings.
+Images and messages are sent online to the AI service that's set up in Claude Code. Usage counts against your Claude plan's limits. If the `ANTHROPIC_API_KEY` environment variable is set, Claude Code uses that API key instead, which may result in charges to your Anthropic account. In that case, the add-on asks before it sends the first request, and asks again if the key changes. It can't detect other paid sign-in methods that are set up in Claude Code's own settings.
 
 The add-on never reads or stores your Claude login details.
 
