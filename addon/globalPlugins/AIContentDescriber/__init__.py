@@ -77,8 +77,6 @@ def threaded_imports():
 	finally:
 		sys.path.remove(module_path)
 		dependency_checker.collapse_path()
-if not globalVars.appArgs.secure:
-	threading.Thread(target=threaded_imports).start()
 
 
 service = None
@@ -708,3 +706,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		"kb:alt+NVDA+c": "show_conversation",
 		"kb:NVDA+control+shift+p": "pause_resume_computer_use",
 	}
+
+
+if not globalVars.appArgs.secure:
+	threading.Thread(target=threaded_imports).start()
