@@ -66,7 +66,7 @@ The quickest way to start is to sign in to OpenRouter, as described in the next 
 
 ### Free descriptions with OpenRouter
 
-Some free providers may use your images and prompts to train AI, and screenshots can contain private information. Before you describe anything private, check your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy). As of the time of writing (November 30, 2026) training by free model providers is on by default. Obviously these defaults can change, so make sure to check your own setting. If you turn it off, fewer free models might be available and requests might fail when those models are busy. To learn more, see [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+Some free providers may use your images and prompts to train AI, and screenshots can contain private information. Before you describe anything private, check your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy). As of the time of writing (November 30, 2026), training by free model providers is on by default. Obviously these defaults can change, so make sure to check your own setting. If you turn it off, fewer free models might be available and requests might fail when those models are busy. To learn more, see [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
 
 To sign in:
 
@@ -302,7 +302,7 @@ If the model is unsure how to complete an action, needs more information, or oth
 
 This feature only works with models that provide a computer-use tool: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet, and Claude 5.5 Opus, or Sonnet and Opus through your Claude Code login (see below). Other models can describe images, but they do not provide the structured mouse and keyboard actions needed for computer control.
 
-When using computer control through your Claude Code login, it is only possible to use sonnet and opus models due to accuracy issues with Haiku.
+When using computer control through your Claude Code login, Haiku can't be used due to accuracy issues.
 
 To use computer control:
 
