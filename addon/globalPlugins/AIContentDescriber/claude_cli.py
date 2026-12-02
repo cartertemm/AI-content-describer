@@ -125,7 +125,12 @@ def parse_output(stdout, stderr, returncode):
 				# Translators: spoken when the installed Claude Code is too old. "claude update" is a command, don't translate it.
 				_("This version of Claude Code is too old. Open a terminal, run claude update, and try again.")
 			)
-		detail = (text if isinstance(text, str) and text.strip() else stderr.strip()) or str(returncode)
+		detail = (text if isinstance(text, str) and text.strip() else stderr.strip())
+		if not detail:
+			raise ClaudeCLIError(
+				# Translators: spoken when Claude Code stops without a message. {code} is its exit code.
+				_("Claude Code stopped with exit code {code} and gave no details. Try again.").format(code=returncode)
+			)
 		raise ClaudeCLIError(
 			# Translators: spoken when Claude Code reports an error. {error} is Claude Code's English message.
 			_("Claude Code reported an error: {error}").format(error=detail[:MAX_ERROR_DETAIL_CHARS])
