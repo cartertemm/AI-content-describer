@@ -46,6 +46,17 @@ CLAUDE_CLI_SYSTEM_PROMPT = "You describe images and answer questions about them 
 CLAUDE_CLI_EARLIER_USER_LABEL = "Earlier user message:"
 CLAUDE_CLI_EARLIER_ASSISTANT_LABEL = "Earlier assistant reply:"
 CLAUDE_CLI_CURRENT_LABEL = "Current user message. Answer this one:"
+# Claude Code bills these outside the Claude plan.
+CLAUDE_CLI_BILLING_VARIABLES = (
+	"ANTHROPIC_API_KEY",
+	"ANTHROPIC_AUTH_TOKEN",
+	"CLAUDE_CODE_USE_BEDROCK",
+	"CLAUDE_CODE_USE_VERTEX",
+	"CLAUDE_CODE_USE_FOUNDRY",
+	"CLAUDE_CODE_USE_ANTHROPIC_AWS",
+	"CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD",
+	"CLAUDE_CODE_USE_MANTLE",
+)
 
 
 class ReportedError(IOError):
@@ -1843,21 +1854,21 @@ class ClaudeCodeCLI(BaseDescriptionService):
 		ch.config[self.name]["executable_path"] = value
 
 	@property
-	def approved_api_key_hash(self):
-		return ch.config[self.name]["approved_api_key_hash"]
+	def approved_billing_hash(self):
+		return ch.config[self.name]["approved_billing_hash"]
 
-	@approved_api_key_hash.setter
-	def approved_api_key_hash(self, value):
-		ch.config[self.name]["approved_api_key_hash"] = value
+	@approved_billing_hash.setter
+	def approved_billing_hash(self, value):
+		ch.config[self.name]["approved_billing_hash"] = value
 
 	@property
 	def cache_name(self):
 		return f"{self.name} {self.chosen_model}"
 
-	def _confirm_api_key_use(self):
-		"""Ask on the main thread whether to continue while ANTHROPIC_API_KEY is set. Called from a worker thread."""
+	def _confirm_billing_variables(self, names):
+		"""Ask on the main thread whether to continue while billing variables are set. Called from a worker thread."""
 		if threading.current_thread() is threading.main_thread():
-			raise RuntimeError("The API charges warning must be requested from a worker thread")
+			raise RuntimeError("The charges warning must be requested from a worker thread")
 		import gui
 		import wx
 		answer = []
@@ -1866,12 +1877,15 @@ class ClaudeCodeCLI(BaseDescriptionService):
 		def ask():
 			try:
 				answer.append(gui.messageBox(
-					# Translators: asks whether to continue when Claude Code would use an API key. Don't translate ANTHROPIC_API_KEY.
-					_("The ANTHROPIC_API_KEY environment variable is set. "
-						"Claude Code will use this API key instead of your Claude plan, "
-						"which may result in charges to your Anthropic account. Do you want to continue?"),
-					# Translators: the title of the message that warns about possible API charges
-					_("Possible API charges"),
+					# Translators: asks whether to continue when Claude Code would bill outside the Claude plan.
+					# {names} is a list of environment variable names, don't translate them.
+					_("These environment variables are set: {names}. "
+						"Claude Code will use them instead of your Claude plan, "
+						"which may result in charges to another account. Do you want to continue?").format(
+						names=", ".join(names)
+					),
+					# Translators: the title of the message that warns about possible charges
+					_("Possible charges"),
 					wx.YES_NO | wx.ICON_WARNING,
 				) == wx.YES)
 			finally:
@@ -1884,17 +1898,17 @@ class ClaudeCodeCLI(BaseDescriptionService):
 	def _run(self, content):
 		import tones
 		import ui
-		api_key = os.environ.get("ANTHROPIC_API_KEY")
-		api_key_hash = hashlib.sha256(api_key.encode("utf-8")).hexdigest() if api_key else ""
-		if api_key and api_key_hash != self.approved_api_key_hash:
+		billing = {name: os.environ[name] for name in CLAUDE_CLI_BILLING_VARIABLES if os.environ.get(name)}
+		billing_hash = hashlib.sha256(json.dumps(billing, sort_keys=True).encode("utf-8")).hexdigest() if billing else ""
+		if billing and billing_hash != self.approved_billing_hash:
 			with self._approval_lock:
-				if api_key_hash != self.approved_api_key_hash:
-					if not self._confirm_api_key_use():
-						# Translators: spoken when the user chooses not to continue after the API charges warning
+				if billing_hash != self.approved_billing_hash:
+					if not self._confirm_billing_variables(list(billing)):
+						# Translators: spoken when the user chooses not to continue after the charges warning
 						message = _("Request canceled.")
 						ui.message(message)
 						raise ReportedError(message)
-					self.approved_api_key_hash = api_key_hash
+					self.approved_billing_hash = billing_hash
 					self.save_config()
 		model = self.chosen_model
 		effort = CLAUDE_CLI_EFFORT if model in CLAUDE_CLI_EFFORT_MODELS else None
