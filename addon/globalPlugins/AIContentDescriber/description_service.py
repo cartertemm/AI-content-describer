@@ -40,7 +40,7 @@ GENERIC_PROVIDER_ERROR = "Provider returned error"
 # Claude Code model aliases and their display names, in the order shown in the settings.
 CLAUDE_CLI_MODELS = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
 CLAUDE_CLI_EFFORT_MODELS = ("sonnet", "opus")
-# Haiku sent clicks before it looked at the screen in testing, so it isn't offered for computer control.
+# Haiku is not offered for computer control. In testing, it sent clicks before it looked at the screen.
 CLAUDE_CLI_COMPUTER_USE_MODELS = ("sonnet", "opus")
 CLAUDE_CLI_SYSTEM_PROMPT = "You describe images and answer questions about them for a blind or low-vision user."
 # The model reads these labels, they must stay in English.
