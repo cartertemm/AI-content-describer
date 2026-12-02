@@ -630,12 +630,12 @@ class ClaudeCodeCLIConfigurationPanel(BaseModelSettingsPanel):
 	def makeSettings(self, settingsSizer):
 		sHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
 		self.add_about_button(sHelper)
-		# Translators: the label for the Claude model chooser in the Local Claude CLI settings
 		self.cli_model = sHelper.addLabeledControl(
+			# Translators: the label for the Claude model chooser in the Local Claude CLI settings
 			_("Model"), wx.Choice, choices=list(description_service.CLAUDE_CLI_MODELS.values())
 		)
-		# Translators: the label for the Claude Code path field in the Local Claude CLI settings
 		self.executable_path = sHelper.addLabeledControl(
+			# Translators: the label for the Claude Code path field in the Local Claude CLI settings
 			_("Claude Code path (leave empty to find it automatically)"), wx.TextCtrl
 		)
 		self.add_prompt_field(sHelper)

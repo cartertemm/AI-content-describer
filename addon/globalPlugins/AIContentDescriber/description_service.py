@@ -1865,11 +1865,9 @@ class ClaudeCodeCLI(BaseDescriptionService):
 			try:
 				answer.append(gui.messageBox(
 					# Translators: asks whether to continue when Claude Code would use an API key. Don't translate ANTHROPIC_API_KEY.
-					_(
-						"The ANTHROPIC_API_KEY environment variable is set. "
+					_("The ANTHROPIC_API_KEY environment variable is set. "
 						"Claude Code will use this API key instead of your Claude plan, "
-						"which may result in charges to your Anthropic account. Do you want to continue?"
-					),
+						"which may result in charges to your Anthropic account. Do you want to continue?"),
 					# Translators: the title of the message that warns about possible API charges
 					_("Possible API charges"),
 					wx.YES_NO | wx.ICON_WARNING,
