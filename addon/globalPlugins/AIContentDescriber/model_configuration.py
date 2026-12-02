@@ -623,6 +623,36 @@ class Claude5_5OpusConfigurationPanel(ClaudeConfigurationPanel):
 	title = model.name
 
 
+class ClaudeCodeCLIConfigurationPanel(BaseModelSettingsPanel):
+	model = description_service.ClaudeCodeCLI()
+	title = model.name
+
+	def makeSettings(self, settingsSizer):
+		sHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+		self.add_about_button(sHelper)
+		# Translators: the label for the Claude model chooser in the Local Claude CLI settings
+		self.cli_model = sHelper.addLabeledControl(
+			_("Model"), wx.Choice, choices=list(description_service.CLAUDE_CLI_MODELS.values())
+		)
+		# Translators: the label for the Claude Code path field in the Local Claude CLI settings
+		self.executable_path = sHelper.addLabeledControl(
+			_("Claude Code path (leave empty to find it automatically)"), wx.TextCtrl
+		)
+		self.add_prompt_field(sHelper)
+		self.add_timeout_field(sHelper)
+		super().makeSettings(settingsSizer)
+
+	def populate_values(self):
+		super().populate_values()
+		self.cli_model.SetSelection(list(description_service.CLAUDE_CLI_MODELS).index(self.model.chosen_model))
+		self.executable_path.SetValue(self.model.executable_path)
+
+	def onSave(self):
+		self.model.chosen_model = list(description_service.CLAUDE_CLI_MODELS)[self.cli_model.GetSelection()]
+		self.model.executable_path = self.executable_path.GetValue().strip().strip('"')
+		super().onSave()
+
+
 class GrokConfigurationPanel(BaseModelSettingsPanel):
 	def makeSettings(self, settingsSizer):
 		sHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
@@ -780,6 +810,7 @@ description_service.Claude5_2Fable.configurationPanel = Claude5_2FableConfigurat
 description_service.Claude5_5Haiku.configurationPanel = Claude5_5HaikuConfigurationPanel
 description_service.Claude5_5Sonnet.configurationPanel = Claude5_5SonnetConfigurationPanel
 description_service.Claude5_5Opus.configurationPanel = Claude5_5OpusConfigurationPanel
+description_service.ClaudeCodeCLI.configurationPanel = ClaudeCodeCLIConfigurationPanel
 description_service.Grok4_20NonReasoning.configurationPanel = Grok4_20NonReasoningConfigurationPanel
 description_service.Grok4_3.configurationPanel = Grok4_3ConfigurationPanel
 description_service.Grok4_5.configurationPanel = Grok4_5ConfigurationPanel
