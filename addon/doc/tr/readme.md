@@ -11,7 +11,8 @@ Gelişmiş yapay zeka modellerinin çok modlu yeteneklerinden ve bilgisayarlı g
 * Odak nesnesinin, gezgin nesnesinin veya tüm ekranın görüntüsünü başka uygulamalara yapıştırmak üzere panoya kopyalama
 * Bilgisayarlı görü algoritmalarıyla kullanıcının yüzünün kadrajın ortasında olup olmadığını bildirme (ücretli API erişimi gerektirmez)
 * Erişilemeyebilecek görevler için desteklenen modellerle etkin uygulamayı fare ve klavye eylemleriyle kontrol etme
-* Birden çok sağlayıcıyı destekler (OpenAI'nin GPT'si, Google'ın Gemini'si, Mistral Large 4, Anthropic'in Claude'u, xAI'nin Grok'u, Moonshot AI'nin Kimi'si, NVDA-CN üzerinden vivo BlueLM Vision, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy ve Seer)
+* OpenRouter'da oturum açtıktan sonra, kopyalanacak bir API anahtarı gerekmeden ücretsiz görsel betimleme. Daha fazla model için kendi API anahtarlarınızı da kullanabilirsiniz
+* Birden çok sağlayıcıyı destekler (ücretsiz modelleriyle OpenRouter, OpenAI'nin GPT'si, Google'ın Gemini'si, Mistral Large 4, Anthropic'in Claude'u, xAI'nin Grok'u, Moonshot AI'nin Kimi'si, NVDA-CN üzerinden vivo BlueLM Vision, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy ve Seer)
 * PNG (.png), JPEG (.jpeg ve .jpg), WEBP (.webp) ve animasyonsuz GIF (.gif) dahil çok çeşitli formatları destekler
 * API kotasını korumak için isteğe bağlı olarak yanıtları önbelleğe alır
 * Gelişmiş kullanım için bilgileri ihtiyaçlara göre uyarlamak amacıyla istemi ve jeton sayısını özelleştirebilme
@@ -38,6 +39,8 @@ Yakın zamana kadar, alternatif metin açıklamaları sunan içerik yazarlarına
 
 ## Modeller
 
+* [OpenRouter](https://openrouter.ai/models): Tek bir hesapla ücretsiz ve ücretli modeller sunar. [OpenRouter ile ücretsiz betimlemeler](#openrouter-ile-ücretsiz-betimlemeler) bölümüne bakın.
+* [Claude Code](https://code.claude.com/docs/en/overview): Bilgisayarınızdaki Claude Code'un Claude oturumunu, API anahtarı olmadan kullanır. Haiku, Sonnet ve Opus'u içerir. [Claude Code oturumunuzu kullanma](#claude-code-oturumunuzu-kullanma) bölümüne bakın.
 * [OpenAI GPT modelleri](https://platform.openai.com/docs/models): Bir OpenAI API anahtarı gerektirir. GPT-5.4 ailesini (5.4 ve 5.4 mini), GPT-5.5 ailesini (5.5 ve 5.5 pro), GPT-6 ailesini (6 Astra ve 6 Luna) ve GPT-6.1 ailesini (6.1 Sol ve 6.1 Terra) içerir. Bilgisayar kontrolü GPT-5.4, GPT-5.5, GPT-6 ve GPT-6.1 aileleri tarafından desteklenir.
 * [Google Gemini](https://deepmind.google/models/gemini/); 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon ve 4 Carbon modelleri dahil.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision); Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable ve 5.5 (Haiku, Sonnet, Opus) dahil. Bunların hepsi bilgisayar kontrolünü destekler.
@@ -59,7 +62,45 @@ Eklentinin en son sürümünü [bu bağlantıdan](https://github.com/cartertemm/
 
 NVDA eklentiyle ilk kez başladığında bazı ek kütüphaneleri indirmek isteyip istemediğinizi sorar. Ayrıntılar için bu belgenin `Bağımlılıklar` bölümüne bakın.
 
-Desteklenen bir sağlayıcıdan API anahtarı almak için aşağıdaki talimatları izleyin.
+Başlamanın en hızlı yolu, bir sonraki bölümde açıklandığı gibi OpenRouter'da oturum açmaktır. Claude Code'u zaten kullanıyorsanız bunun yerine Claude oturumunuzu kullanabilirsiniz. [Claude Code oturumunuzu kullanma](#claude-code-oturumunuzu-kullanma) bölümüne bakın. Başka bir sağlayıcı kullanmak için API anahtarı almak üzere aşağıdaki ilgili talimatları izleyin.
+
+### OpenRouter ile ücretsiz betimlemeler
+
+Bazı ücretsiz sağlayıcılar, yapay zeka eğitmek için görüntülerinizi ve istemlerinizi kullanabilir. Ekran görüntüleri de özel bilgiler içerebilir. Özel bir şeyi betimletmeden önce [OpenRouter gizlilik ayarlarınızı](https://openrouter.ai/settings/privacy) kontrol edin. Bu yazının yazıldığı tarihte (30 Kasım 2026), ücretsiz model sağlayıcılarının eğitim amaçlı kullanımı varsayılan olarak açıktır. Bu varsayılanlar değişebileceğinden kendi ayarınızı mutlaka kontrol edin. Bu ayarı kapatırsanız daha az ücretsiz model kullanılabilir olabilir ve bu modeller meşgulken istekler başarısız olabilir. Daha fazla bilgi için [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging) sayfasına bakın.
+
+Oturum açmak için:
+
+1. NVDA ayarlarını açın, Yapay Zeka İçerik Betimleyici kategorisini seçin ve Modelleri yönet düğmesine basın.
+2. OpenRouter'ı seçin, ardından OpenRouter'da oturum aç düğmesine basın.
+3. Gizlilik bildirimini okuyun ve Tamam'a basın. Tarayıcınızda OpenRouter web sitesi açılır.
+4. Oturum açın veya bir hesap oluşturun, ardından Authorize düğmesini seçin. Bu sayfada anahtar için bir harcama sınırı veya son kullanma tarihi belirleyebilirsiniz.
+5. NVDA'ya dönün. NVDA "OpenRouter'da oturum açıldı." der. Anahtarınız otomatik olarak kaydedilir.
+6. Başka bir model seçiliyse NVDA+shift+i tuşlarına basın, Model alt menüsünü açın ve OpenRouter'ı seçin.
+
+Ücretsiz modeller dakikada 20, günde 50 isteğe izin verir. En az 10 USD değerinde OpenRouter kredisi satın aldıysanız günlük sınır 1000 olur. OpenRouter bu sınırları değiştirebilir.
+
+Varsayılan olarak OpenRouter her istek için ücretsiz bir model seçer. Modeli kendiniz seçmek için OpenRouter ayarlarında Model Listesi düğmesine basın. Ücretsiz modeller listenin başındadır. Listede ücretli modeller de vardır. Bir model seçmeden önce [OpenRouter web sitesinden fiyatını](https://openrouter.ai/models) her zaman kontrol edebilirsiniz. Ücretli bir model kullandığınızda OpenRouter hesabınızdan ücret alır.
+
+Zaten bir OpenRouter anahtarınız varsa API anahtarı alanına yapıştırın ve Tamam'a basın. Oturum açmanız gerekmez.
+
+Ücretli bir istek yetersiz kredi nedeniyle başarısız olursa OpenRouter ayarlarında Maksimum jeton sayısını düşürün veya hesabınıza kredi ekleyin.
+
+### Claude Code oturumunuzu kullanma
+
+Bilgisayarınızda Claude Code yüklüyse eklenti, Claude Code'da zaten kullandığınız Claude oturumuyla görselleri betimlemek için onu kullanabilir. API anahtarına ihtiyacınız yoktur.
+
+Görüntüler ve mesajlar, Claude Code'da ayarlanan yapay zeka hizmetine çevrim içi olarak gönderilir. Kullanım, Claude planınızın sınırlarından düşülür. Ortamda `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` veya başka bir sağlayıcıyı seçen bir değişken (örneğin `CLAUDE_CODE_USE_BEDROCK` ya da `CLAUDE_CODE_USE_VERTEX`) ayarlıysa Claude Code planınız yerine bunu kullanır ve bu, başka bir hesaptan ücret alınmasına neden olabilir. Bu durumda eklenti ilk isteği göndermeden önce size sorar ve bu değişkenler değişirse yeniden sorar.
+
+Eklenti, Claude oturum bilgilerinizi hiçbir zaman okumaz veya saklamaz.
+
+Kurmak için:
+
+1. [Claude Code'u](https://code.claude.com/docs/en/setup) yerel (native) yükleyiciyle kurun. Eklenti `claude.exe` dosyasını çalıştırır ve npm ile yapılan kurulumlarda bu dosya bulunmayabilir.
+2. Bir terminal açın, `claude` komutunu çalıştırın ve oturum açın. Bunu yalnızca bir kez yapmanız gerekir.
+3. NVDA ayarlarını açın, Yapay Zeka İçerik Betimleyici kategorisini seçin ve Modelleri yönet düğmesine basın.
+4. Local Claude CLI (uses your own login) seçeneğini, ardından Haiku, Sonnet veya Opus'u seçin. Varsayılan Sonnet'tir. Sonnet ve Opus için bir çaba düzeyi de seçebilirsiniz. Daha yüksek çaba daha kapsamlı yanıtlar verir, ancak bu yanıtlar daha uzun sürer ve planınızın sınırlarından daha fazla kullanır. Haiku çaba ayarını desteklemez.
+5. Eklenti Claude Code'u bulamazsa Claude Code yolu alanına `claude.exe` dosyasının tam yolunu girin. Aksi halde alanı boş bırakın.
+6. Tamam'a basın. Ardından NVDA+shift+i tuşlarına basın, Model alt menüsünü açın ve Local Claude CLI (uses your own login) seçeneğini seçin.
 
 ### Hangi modeli kullanmalıyım?
 
@@ -69,7 +110,7 @@ Kısaca, son teknoloji modellerin çoğu günlük kullanım durumlarının büy�
 
 Çoğu kişi doğruluk ile maliyet arasında bir denge kurmak ister. [LLM arena sıralaması](https://lmarena.ai/leaderboard) (özellikle görü kategorisi) doğruluğu ölçer, [LLM fiyat hesaplayıcısı](https://www.llm-prices.com/) ise fiyatları gösterir.
 
-Bilgisayar kontrolünü kullanmak istiyorsanız yukarıda listelenen desteklenen OpenAI veya Anthropic modellerinden birini seçin.
+Bilgisayar kontrolünü kullanmak istiyorsanız yukarıda listelenen desteklenen OpenAI veya Anthropic modellerinden birini ya da Claude Code oturumunuz üzerinden Sonnet veya Opus'u seçin. Bilgisayar kontrolü OpenRouter üzerinden kullanılamaz.
 
 ### OpenAI'den API anahtarı alma:
 
@@ -259,7 +300,9 @@ Bir kontrol oturumu etkinken model, girdi göndermeden önce ne yapacağını du
 
 Model bir eylemi nasıl tamamlayacağından emin değilse, daha fazla bilgiye ihtiyaç duyuyorsa veya sırayı başka bir nedenle size geri verirse oturum duraklatılır ve Bilgisayar Kontrolü iletişim kutusu ön plana gelir. Sohbeti sürdürmek için oraya bir ek mesaj yazın veya oturumu durdurmak için iletişim kutusunu kapatın.
 
-Bu özellik yalnızca bilgisayar kontrolü aracı sunan modellerle çalışır: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet ve Claude 5.5 Opus. Diğer modeller görselleri betimleyebilir, ancak bilgisayar kontrolü için gereken yapılandırılmış fare ve klavye eylemlerini sağlamaz.
+Bu özellik yalnızca bilgisayar kontrolü aracı sunan modellerle çalışır: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet ve Claude 5.5 Opus. Claude Code oturumunuz üzerinden Sonnet ve Opus da desteklenir (aşağıya bakın). Diğer modeller görselleri betimleyebilir, ancak bilgisayar kontrolü için gereken yapılandırılmış fare ve klavye eylemlerini sağlamaz.
+
+Bilgisayar kontrolünü Claude Code oturumunuz üzerinden kullanırken, doğruluk sorunları nedeniyle Haiku kullanılamaz.
 
 Bilgisayar kontrolünü kullanmak için:
 
