@@ -11,7 +11,8 @@ S využitím multimodálnych schopností pokročilých modelov umelej inteligenc
 * Skopírovanie obrázka objektu pod fokusom, prezeraného objektu alebo celej obrazovky do schránky, aby ste ho mohli vložiť do iných aplikácií
 * Zistenie, či sa tvár používateľa nachádza uprostred záberu, pomocou algoritmov počítačového videnia (nevyžaduje platený prístup k žiadnemu rozhraniu API)
 * Ovládanie aktívnej aplikácie pomocou myši a klávesnice podporovanými modelmi, napríklad pri úlohách, ktoré by inak mohli byť neprístupné
-* Podpora viacerých poskytovateľov (GPT od OpenAI, Gemini od Googlu, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision cez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy a Seer)
+* Bezplatné popisy obrázkov po prihlásení do OpenRouter, bez kopírovania API kľúča. Pre ďalšie modely môžete použiť aj vlastné API kľúče
+* Podpora viacerých poskytovateľov (OpenRouter s bezplatnými modelmi, GPT od OpenAI, Gemini od Googlu, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision cez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy a Seer)
 * Podpora širokej škály formátov, vrátane PNG (.png), JPEG (.jpeg a .jpg), WEBP (.webp) a neanimovaného GIF (.gif)
 * Voliteľné ukladanie odpovedí do medzipamäte pre úsporu kvóty API
 * Pre pokročilé použitie si môžete nastaviť pokyn a počet tokenov tak, aby ste získané informácie prispôsobili svojim potrebám
@@ -38,6 +39,8 @@ Teraz máte možnosti takmer neobmedzené. Môžete napr.:
 
 ## Modely
 
+* [OpenRouter](https://openrouter.ai/models): Ponúka bezplatné aj platené modely v rámci jedného účtu. Pozrite si časť [Bezplatné popisy cez OpenRouter](#bezplatné-popisy-cez-openrouter).
+* [Claude Code](https://code.claude.com/docs/en/overview): Používa prihlásenie do Claude z Claude Code vo vašom počítači, bez API kľúča. Zahŕňa modely Haiku, Sonnet a Opus. Pozrite si časť [Používanie prihlásenia z Claude Code](#používanie-prihlásenia-z-claude-code).
 * [Modely GPT od OpenAI](https://platform.openai.com/docs/models): Vyžaduje kľúč API od OpenAI. Zahŕňa rad GPT-5.4 (5.4 a 5.4 mini), rad GPT-5.5 (5.5 a 5.5 pro), rad GPT-6 (6 Astra a 6 Luna) a rad GPT-6.1 (6.1 Sol a 6.1 Terra). Ovládanie počítača podporujú rady GPT-5.4, GPT-5.5, GPT-6 a GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), vrátane modelov 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon a 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), vrátane Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable a 5.5 (Haiku, Sonnet, Opus). Všetky tieto modely podporujú ovládanie počítača.
@@ -59,7 +62,45 @@ Stiahnite si najnovšiu verziu doplnku z [tohto odkazu](https://github.com/carte
 
 Pri prvom spustení NVDA s týmto doplnkom budete požiadaní o stiahnutie niekoľkých ďalších knižníc. Podrobnosti nájdete v časti `Závislosti` tohto dokumentu.
 
-Podľa nižšie uvedených pokynov získajte kľúč API od niektorého z podporovaných poskytovateľov.
+Najrýchlejšie začnete prihlásením do OpenRouter, ako je popísané v nasledujúcej časti. Ak už používate Claude Code, môžete namiesto toho použiť svoje prihlásenie do Claude. Pozrite si časť [Používanie prihlásenia z Claude Code](#používanie-prihlásenia-z-claude-code). Ak chcete použiť iného poskytovateľa, získajte od neho API kľúč podľa pokynov nižšie.
+
+### Bezplatné popisy cez OpenRouter
+
+Niektorí bezplatní poskytovatelia môžu vaše obrázky a pokyny použiť na trénovanie AI a snímky obrazovky môžu obsahovať súkromné informácie. Skôr než necháte popísať niečo súkromné, skontrolujte svoje [nastavenia súkromia v OpenRouter](https://openrouter.ai/settings/privacy). V čase písania tohto dokumentu (30. novembra 2026) je trénovanie bezplatnými poskytovateľmi modelov predvolene zapnuté. Predvolené nastavenia sa samozrejme môžu zmeniť, preto si nezabudnite skontrolovať svoje vlastné nastavenie. Ak ho vypnete, môže byť k dispozícii menej bezplatných modelov a požiadavky môžu zlyhávať, keď sú tieto modely vyťažené. Viac informácií nájdete v časti [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+
+Postup prihlásenia:
+
+1. Otvorte Nastavenia NVDA, vyberte kategóriu Popis obsahu pomocou AI a stlačte Spravovať modely.
+2. Vyberte OpenRouter a stlačte Prihlásiť sa do OpenRouter.
+3. Prečítajte si upozornenie o ochrane súkromia a stlačte OK. V prehliadači sa otvorí webová stránka OpenRouter.
+4. Prihláste sa alebo si vytvorte účet a potom zvoľte Authorize. Na tejto stránke môžete pre kľúč nastaviť limit výdavkov alebo dátum vypršania platnosti.
+5. Vráťte sa do NVDA. NVDA oznámi „Prihlásenie do OpenRouter bolo úspešné.“ Váš kľúč sa uloží automaticky.
+6. Ak je vybraný iný model, stlačte NVDA+shift+i, otvorte podponuku Model a vyberte OpenRouter.
+
+Bezplatné modely umožňujú 20 požiadaviek za minútu a 50 požiadaviek za deň. Ak ste si v OpenRouter kúpili kredit aspoň za 10 USD, denný limit je 1000. OpenRouter môže tieto limity zmeniť.
+
+OpenRouter predvolene vyberá bezplatný model pre každú požiadavku. Ak si ho chcete vybrať sami, stlačte v nastaveniach OpenRouter tlačidlo Zobraziť modely. Bezplatné modely sú na začiatku zoznamu. Zoznam obsahuje aj platené modely. Pred výberom si vždy môžete overiť [cenu na webovej stránke OpenRouter](https://openrouter.ai/models). Keď použijete platený model, OpenRouter vám ho naúčtuje.
+
+Ak už kľúč pre OpenRouter máte, vložte ho do políčka API kľúč a stlačte OK. Prihlasovať sa nemusíte.
+
+Ak platená požiadavka zlyhá pre nedostatok kreditu, znížte v nastaveniach OpenRouter Maximálny počet tokenov alebo si na účet doplňte kredit.
+
+### Používanie prihlásenia z Claude Code
+
+Ak máte v počítači nainštalovaný Claude Code, doplnok ho môže použiť na popisovanie obrázkov s prihlásením do Claude, ktoré už v Claude Code používate. API kľúč nepotrebujete.
+
+Obrázky a správy sa odosielajú online do služby AI nastavenej v Claude Code. Využitie sa započítava do limitov vášho plánu Claude. Ak je v prostredí nastavená premenná `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` alebo premenná, ktorá vyberá iného poskytovateľa (napríklad `CLAUDE_CODE_USE_BEDROCK` alebo `CLAUDE_CODE_USE_VERTEX`), Claude Code ju použije namiesto vášho plánu, čo môže viesť k poplatkom na inom účte. V takom prípade sa doplnok opýta pred odoslaním prvej požiadavky a opýta sa znova, ak sa tieto premenné zmenia.
+
+Doplnok nikdy nečíta ani neukladá vaše prihlasovacie údaje do Claude.
+
+Postup nastavenia:
+
+1. [Nainštalujte Claude Code](https://code.claude.com/docs/en/setup) pomocou natívneho inštalátora. Doplnok spúšťa `claude.exe`, ktorý inštalácie cez npm nemusia obsahovať.
+2. Otvorte terminál, spustite `claude` a prihláste sa. Stačí to urobiť raz.
+3. Otvorte Nastavenia NVDA, vyberte kategóriu Popis obsahu pomocou AI a stlačte Spravovať modely.
+4. Vyberte Local Claude CLI (uses your own login) a potom zvoľte Haiku, Sonnet alebo Opus. Predvolený je Sonnet. Pri modeloch Sonnet a Opus môžete zvoliť aj úroveň úsilia. Vyššie úsilie prináša dôkladnejšie odpovede, ale trvajú dlhšie a čerpajú viac z limitov vášho plánu. Haiku úroveň úsilia nepodporuje.
+5. Ak doplnok nevie Claude Code nájsť, zadajte do políčka Cesta ku Claude Code úplnú cestu k `claude.exe`. Inak políčko nechajte prázdne.
+6. Stlačte OK. Potom stlačte NVDA+shift+i, otvorte podponuku Model a vyberte Local Claude CLI (uses your own login).
 
 ### Ktorý model mám použiť?
 
@@ -69,7 +110,7 @@ Stručne povedané: väčšina špičkových modelov je dnes dostatočne presná
 
 Väčšina ľudí hľadá rovnováhu medzi presnosťou a cenou. [Rebríček LLM arena](https://lmarena.ai/leaderboard) (konkrétne kategória vision) meria správnosť, zatiaľ čo [kalkulačka cien LLM](https://www.llm-prices.com/) prehľadne uvádza ceny.
 
-Ak chcete používať ovládanie počítača, vyberte niektorý z podporovaných modelov od OpenAI alebo Anthropic uvedených vyššie.
+Ak chcete používať ovládanie počítača, vyberte niektorý z podporovaných modelov od OpenAI alebo Anthropic uvedených vyššie, prípadne Sonnet alebo Opus cez prihlásenie z Claude Code. Cez OpenRouter ovládanie počítača nie je k dispozícii.
 
 ### Ako získať API kľúč od OpenAI:
 
@@ -259,7 +300,9 @@ Počas prebiehajúcej relácie ovládania model pred odoslaním vstupu oznámi, 
 
 Ak si model nie je istý, ako akciu dokončiť, potrebuje viac informácií alebo vám inak odovzdá slovo, relácia sa pozastaví a do popredia sa prenesie dialóg Ovládanie počítača. Napíšte doň doplňujúcu správu a pokračujte v konverzácii, alebo dialóg zatvorte a reláciu ukončite.
 
-Táto funkcia funguje iba s modelmi, ktoré poskytujú nástroj na ovládanie počítača: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet a Claude 5.5 Opus. Ostatné modely vedia popisovať obrázky, ale neposkytujú štruktúrované akcie myši a klávesnice potrebné na ovládanie počítača.
+Táto funkcia funguje iba s modelmi, ktoré poskytujú nástroj na ovládanie počítača: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet a Claude 5.5 Opus, alebo s modelmi Sonnet a Opus cez prihlásenie z Claude Code (pozrite nižšie). Ostatné modely vedia popisovať obrázky, ale neposkytujú štruktúrované akcie myši a klávesnice potrebné na ovládanie počítača.
+
+Pri ovládaní počítača cez prihlásenie z Claude Code nie je možné použiť Haiku z dôvodu problémov s presnosťou.
 
 Ako používať ovládanie počítača:
 
