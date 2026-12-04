@@ -11,7 +11,8 @@ Wykorzystując możliwości multimodalne zaawansowanych modeli AI oraz algorytmy
 * Kopiuj obraz sfokusowanego obiektu, obiektu nawigatora lub całego ekranu do schowka, aby wkleić go w innych aplikacjach.
 * Określaj, czy twarz użytkownika znajduje się na środku kadru, wykorzystując algorytmy komputerowego rozpoznawania obrazów (funkcja nie wymaga płatnego dostępu do API).
 * Używaj obsługiwanych modeli do sterowania aktywną aplikacją za pomocą myszy i klawiatury przy zadaniach, które mogą być niedostępne.
-* Obsługuje wielu dostawców (GPT od OpenAI, Gemini od Google, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision przez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer).
+* Darmowe opisy obrazów po zalogowaniu się do OpenRouter, bez kopiowania klucza API. Możesz też używać własnych kluczy API, aby mieć dostęp do większej liczby modeli.
+* Obsługuje wielu dostawców (OpenRouter z darmowymi modelami, GPT od OpenAI, Gemini od Google, Mistral Large 4, Claude od Anthropic, Grok od xAI, Kimi od Moonshot AI, vivo BlueLM Vision przez NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer).
 * Obsługuje różne formaty, takie jak PNG (.png), JPEG (.jpeg, .jpg), WEBP (.webp) i nieruchome GIFy (.gif).
 * Opcjonalne buforowanie odpowiedzi w celu oszczędzania limitów API.
 * Zaawansowane funkcje, takie jak dostosowywanie zapytań (promptów) i liczby tokenów, aby dostosować informacje do potrzeb użytkownika.
@@ -38,6 +39,8 @@ Teraz możliwości są niemal nieograniczone. Możesz:
 
 ## Modele
 
+* [OpenRouter](https://openrouter.ai/models): Oferuje darmowe i płatne modele w ramach jednego konta. Zobacz [Darmowe opisy z OpenRouter](#darmowe-opisy-z-openrouter).
+* [Claude Code](https://code.claude.com/docs/en/overview): Używa logowania do Claude z Claude Code na Twoim komputerze, bez klucza API. Obejmuje Haiku, Sonnet i Opus. Zobacz [Korzystanie z logowania Claude Code](#korzystanie-z-logowania-claude-code).
 * [Modele GPT od OpenAI](https://platform.openai.com/docs/models): Wymagają klucza API OpenAI. Obejmują rodzinę GPT-5.4 (5.4 i 5.4 mini), rodzinę GPT-5.5 (5.5 i 5.5 pro), rodzinę GPT-6 (6 Astra i 6 Luna) oraz rodzinę GPT-6.1 (6.1 Sol i 6.1 Terra). Sterowanie komputerem obsługują rodziny GPT-5.4, GPT-5.5, GPT-6 i GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), w tym modele 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon i 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), w tym Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable i 5.5 (Haiku, Sonnet, Opus). Wszystkie obsługują sterowanie komputerem.
@@ -59,7 +62,45 @@ Pobierz najnowszą wersję dodatku z [tego linku](https://github.com/cartertemm/
 
 Przy pierwszym uruchomieniu NVDA z dodatkiem pojawi się prośba o pobranie dodatkowych bibliotek. Szczegóły znajdziesz w sekcji `Zależności` tego dokumentu.
 
-Wykonaj poniższe kroki, aby uzyskać klucz API od obsługiwanego dostawcy.
+Najszybciej zaczniesz, logując się do OpenRouter, jak opisano w następnej sekcji. Jeśli już korzystasz z Claude Code, możesz zamiast tego użyć swojego logowania do Claude. Zobacz [Korzystanie z logowania Claude Code](#korzystanie-z-logowania-claude-code). Aby użyć innego dostawcy, wykonaj poniższe instrukcje uzyskania klucza API.
+
+### Darmowe opisy z OpenRouter
+
+Niektórzy darmowi dostawcy mogą używać Twoich obrazów i zapytań do trenowania AI, a zrzuty ekranu mogą zawierać prywatne informacje. Zanim opiszesz cokolwiek prywatnego, sprawdź [ustawienia prywatności OpenRouter](https://openrouter.ai/settings/privacy). W chwili pisania tego tekstu (30 listopada 2026) trenowanie przez dostawców darmowych modeli jest domyślnie włączone. Te ustawienia domyślne mogą się zmienić, więc sprawdź własne ustawienie. Jeśli je wyłączysz, dostępnych może być mniej darmowych modeli, a zapytania mogą się nie udawać, gdy te modele są zajęte. Więcej informacji znajdziesz na stronie [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+
+Aby się zalogować:
+
+1. Otwórz ustawienia NVDA, wybierz kategorię „Opis treści za pomocą AI” i naciśnij „Zarządzaj modelami”.
+2. Wybierz OpenRouter, a następnie naciśnij „Zaloguj się do OpenRouter”.
+3. Przeczytaj informację o prywatności i naciśnij OK. Przeglądarka otworzy stronę OpenRouter.
+4. Zaloguj się lub utwórz konto, a następnie wybierz Authorize. Na tej stronie możesz ustawić limit wydatków lub datę wygaśnięcia klucza.
+5. Wróć do NVDA. NVDA powie „Zalogowano do OpenRouter.” Klucz zostanie zapisany automatycznie.
+6. Jeśli wybrany jest inny model, naciśnij NVDA+shift+i, otwórz podmenu Model i wybierz OpenRouter.
+
+Darmowe modele pozwalają na 20 zapytań na minutę i 50 zapytań dziennie. Jeśli kupisz co najmniej 10 USD kredytów OpenRouter, dzienny limit wynosi 1000. OpenRouter może zmienić te limity.
+
+Domyślnie OpenRouter wybiera darmowy model dla każdego zapytania. Aby wybrać model samodzielnie, naciśnij „Lista modeli” w ustawieniach OpenRouter. Darmowe modele są na początku listy. Lista zawiera też modele płatne. Przed wyborem zawsze możesz sprawdzić [cenę na stronie OpenRouter](https://openrouter.ai/models). OpenRouter obciąża Twoje konto, gdy używasz płatnego modelu.
+
+Jeśli masz już klucz OpenRouter, wklej go w polu klucza API i naciśnij OK. Nie musisz się logować.
+
+Jeśli płatne zapytanie się nie powiedzie z powodu braku wystarczających kredytów, zmniejsz maksymalną liczbę tokenów w ustawieniach OpenRouter lub doładuj konto.
+
+### Korzystanie z logowania Claude Code
+
+Jeśli na Twoim komputerze jest zainstalowany Claude Code, dodatek może go używać do opisywania obrazów z logowaniem do Claude, którego już używasz w Claude Code. Klucz API nie jest potrzebny.
+
+Obrazy i wiadomości są wysyłane przez internet do usługi AI skonfigurowanej w Claude Code. Użycie wlicza się do limitów Twojego planu Claude. Jeśli w środowisku ustawiona jest zmienna `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` lub zmienna wybierająca innego dostawcę (na przykład `CLAUDE_CODE_USE_BEDROCK` lub `CLAUDE_CODE_USE_VERTEX`), Claude Code używa jej zamiast Twojego planu, co może spowodować naliczenie opłat na innym koncie. W takim przypadku dodatek pyta o zgodę przed wysłaniem pierwszego zapytania i pyta ponownie, jeśli te zmienne się zmienią.
+
+Dodatek nigdy nie odczytuje ani nie przechowuje Twoich danych logowania do Claude.
+
+Aby to skonfigurować:
+
+1. [Zainstaluj Claude Code](https://code.claude.com/docs/en/setup) za pomocą natywnego instalatora. Dodatek uruchamia `claude.exe`, którego instalacje przez npm mogą nie zawierać.
+2. Otwórz terminal, uruchom `claude` i zaloguj się. Wystarczy to zrobić raz.
+3. Otwórz ustawienia NVDA, wybierz kategorię „Opis treści za pomocą AI” i naciśnij „Zarządzaj modelami”.
+4. Wybierz Local Claude CLI (uses your own login), a następnie Haiku, Sonnet lub Opus. Domyślnie wybrany jest Sonnet. Dla Sonnet i Opus możesz też wybrać poziom wysiłku. Wyższy poziom daje dokładniejsze odpowiedzi, ale ich przygotowanie trwa dłużej i zużywa więcej limitów Twojego planu. Haiku nie obsługuje poziomu wysiłku.
+5. Jeśli dodatek nie może znaleźć Claude Code, wpisz pełną ścieżkę do `claude.exe` w polu ścieżki do Claude Code. W przeciwnym razie pozostaw je puste.
+6. Naciśnij OK. Następnie naciśnij NVDA+shift+i, otwórz podmenu Model i wybierz Local Claude CLI (uses your own login).
 
 ### Którego modelu użyć?
 
@@ -69,7 +110,7 @@ W skrócie: większość najnowszych modeli osiągnęła poziom, na którym są 
 
 Większość osób szuka równowagi między dokładnością a kosztem. [Ranking LLM arena](https://lmarena.ai/leaderboard) (szczególnie kategoria vision) mierzy poprawność, a [kalkulator cen LLM](https://www.llm-prices.com/) przedstawia ceny.
 
-Jeśli chcesz korzystać ze sterowania komputerem, wybierz jeden z obsługiwanych modeli OpenAI lub Anthropic wymienionych powyżej.
+Jeśli chcesz korzystać ze sterowania komputerem, wybierz jeden z obsługiwanych modeli OpenAI lub Anthropic wymienionych powyżej albo Sonnet lub Opus przez logowanie Claude Code. Sterowanie komputerem nie jest dostępne przez OpenRouter.
 
 ### Jak uzyskać klucz API od OpenAI
 
@@ -259,7 +300,9 @@ W trakcie aktywnej sesji model zapowiada, co zamierza zrobić, zanim wyśle pole
 
 Jeśli model nie wie, jak wykonać działanie, potrzebuje więcej informacji lub z innego powodu oddaje Ci głos, sesja zostaje wstrzymana, a okno sterowania komputerem pojawia się na pierwszym planie. Wpisz w nim kolejną wiadomość, aby kontynuować rozmowę, lub zamknij okno, aby zakończyć sesję.
 
-Ta funkcja działa tylko z modelami udostępniającymi narzędzie do sterowania komputerem: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus. Inne modele potrafią opisywać obrazy, ale nie zwracają ustrukturyzowanych działań myszy i klawiatury potrzebnych do sterowania komputerem.
+Ta funkcja działa tylko z modelami udostępniającymi narzędzie do sterowania komputerem: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus, a także z Sonnet i Opus przez logowanie Claude Code (zobacz poniżej). Inne modele potrafią opisywać obrazy, ale nie zwracają ustrukturyzowanych działań myszy i klawiatury potrzebnych do sterowania komputerem.
+
+Przy sterowaniu komputerem przez logowanie Claude Code nie można używać Haiku z powodu problemów z dokładnością.
 
 Aby skorzystać ze sterowania komputerem:
 
