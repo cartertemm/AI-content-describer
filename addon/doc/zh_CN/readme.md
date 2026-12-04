@@ -11,7 +11,8 @@
 *   将焦点对象、导航对象或全屏幕的图像复制到剪贴板，以便粘贴到其他应用中。
 *   利用计算机视觉算法判断用户的脸部是否位于取景框中央（此功能无需付费 API）。
 *   使用支持的模型，通过鼠标和键盘操作控制当前应用，以完成可能无法无障碍访问的任务。
-*   支持多家服务提供商（OpenAI 的 GPT、Google 的 Gemini、Mistral Large 4、Anthropic 的 Claude、xAI 的 Grok、Moonshot AI 的 Kimi、通过 NVDA-CN 提供的 vivo BlueLM Vision、Datalab Chandra 2、Ollama、llama.cpp、LiteLLM Proxy 和 Seer）。
+*   登录 OpenRouter 后即可免费获取图像描述，无需复制 API 密钥。您也可以使用自己的 API 密钥来使用更多模型。
+*   支持多家服务提供商（提供免费模型的 OpenRouter、OpenAI 的 GPT、Google 的 Gemini、Mistral Large 4、Anthropic 的 Claude、xAI 的 Grok、Moonshot AI 的 Kimi、通过 NVDA-CN 提供的 vivo BlueLM Vision、Datalab Chandra 2、Ollama、llama.cpp、LiteLLM Proxy 和 Seer）。
 *   支持多种图像格式，包括 PNG (.png)、JPEG (.jpeg 和 .jpg)、WEBP (.webp) 和非动画 GIF (.gif)。
 *   可选择缓存识别结果，以节省 API 调用额度。
 *   对于高级用户，可以自定义提示词和 token 数量，以满足个性化需求。
@@ -38,6 +39,8 @@ NVDA 本身就具备强大的光学字符识别（OCR）功能，这是一项颠
 
 ## 支持的模型
 
+*   [OpenRouter](https://openrouter.ai/models)：一个账户即可使用免费和付费模型。请参阅[使用 OpenRouter 免费获取描述](#使用-openrouter-免费获取描述)。
+*   [Claude Code](https://code.claude.com/docs/en/overview)：使用您电脑上 Claude Code 中的 Claude 登录，无需 API 密钥。包括 Haiku、Sonnet 和 Opus。请参阅[使用您的 Claude Code 登录](#使用您的-claude-code-登录)。
 *   [OpenAI GPT 模型](https://platform.openai.com/docs/models)：需要 OpenAI API 密钥。包括 GPT-5.4 系列（5.4 和 5.4 mini）、GPT-5.5 系列（5.5 和 5.5 pro）、GPT-6 系列（6 Astra 和 6 Luna）以及 GPT-6.1 系列（6.1 Sol 和 6.1 Terra）。GPT-5.4、GPT-5.5、GPT-6 和 GPT-6.1 系列均支持计算机控制。
 *   [Google Gemini](https://deepmind.google/models/gemini/)，包括 2.5 Flash、2.5 Flash-Lite、2.5 Pro、3.1 Flash-Lite、3.1 Pro Preview、3.5 Flash、3.5 Flash-Lite、3.6 Flash、3.7 Flash、3.8 Flash、4 Hydrogen、4 Argon 和 4 Carbon 模型。
 *   [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision)，包括 Claude 4.5（Sonnet、Opus）、4.6（Sonnet、Opus）、4.7 Opus、4.8 Opus、5（Sonnet、Opus、Fable）、5.1 Fable、5.2 Fable 和 5.5（Haiku、Sonnet、Opus）。以上模型均支持计算机控制。
@@ -59,7 +62,45 @@ NVDA 本身就具备强大的光学字符识别（OCR）功能，这是一项颠
 
 NVDA 首次加载本插件启动时，会询问是否下载一些额外的库。详情请参阅本文档的`依赖项`部分。
 
-请按照以下说明，从支持的提供商处获取 API 密钥。
+最快的入门方式是登录 OpenRouter，具体步骤见下一节。如果您已经在使用 Claude Code，也可以改用您的 Claude 登录。请参阅[使用您的 Claude Code 登录](#使用您的-claude-code-登录)。如需使用其他提供商，请按照下文中对应的说明获取 API 密钥。
+
+### 使用 OpenRouter 免费获取描述
+
+部分免费提供商可能会使用您的图像和提示词来训练 AI，而屏幕截图可能包含隐私信息。在描述任何隐私内容之前，请检查您的 [OpenRouter 隐私设置](https://openrouter.ai/settings/privacy)。截至撰写本文时（2026 年 11 月 30 日），免费模型提供商的训练选项默认为开启。默认设置可能会变化，请务必检查您自己的设置。如果将其关闭，可用的免费模型可能会减少，并且在这些模型繁忙时请求可能会失败。如需了解更多信息，请参阅 [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging)。
+
+登录步骤：
+
+1.  打开 NVDA 设置，选择“AI 内容描述器”类别，然后按“管理模型”。
+2.  选择“OpenRouter”，然后按“登录 OpenRouter”。
+3.  阅读隐私提示并按“确定”。浏览器会打开 OpenRouter 网站。
+4.  登录或创建账户，然后选择 Authorize。您可以在此页面为密钥设置消费上限或过期日期。
+5.  返回 NVDA。NVDA 会播报“已登录 OpenRouter。”您的密钥会自动保存。
+6.  如果当前选中的是其他模型，请按 NVDA+shift+i，打开“模型”子菜单，然后选择“OpenRouter”。
+
+免费模型每分钟最多 20 个请求，每天最多 50 个请求。如果您已购买至少 10 美元的 OpenRouter 额度，每日上限为 1000 个请求。OpenRouter 可能会调整这些限制。
+
+默认情况下，OpenRouter 会为每个请求选择一个免费模型。如需自行选择，请在 OpenRouter 设置中按“列出模型”。免费模型位于列表顶部。列表中也包含付费模型。在选择之前，您可以随时在 [OpenRouter 网站上查看价格](https://openrouter.ai/models)。使用付费模型时，OpenRouter 会从您的账户扣费。
+
+如果您已有 OpenRouter 密钥，请将其粘贴到“API 密钥”编辑框中，然后按“确定”。无需登录。
+
+如果付费请求因额度不足而失败，请在 OpenRouter 设置中调低“最大 token 数”，或为账户充值。
+
+### 使用您的 Claude Code 登录
+
+如果您的电脑上安装了 Claude Code，插件可以借助它，使用您在 Claude Code 中已登录的 Claude 账户来描述图像，无需 API 密钥。
+
+图像和消息会在线发送到 Claude Code 中设置的 AI 服务，用量计入您的 Claude 套餐限制。如果环境中设置了 `ANTHROPIC_API_KEY`、`ANTHROPIC_AUTH_TOKEN`，或选择其他提供商的变量（例如 `CLAUDE_CODE_USE_BEDROCK` 或 `CLAUDE_CODE_USE_VERTEX`），Claude Code 会使用这些变量而不是您的套餐，这可能会产生由其他账户支付的费用。在这种情况下，插件会在发送第一个请求之前询问您，并在这些变量发生变化时再次询问。
+
+插件不会读取或存储您的 Claude 登录信息。
+
+设置步骤：
+
+1.  使用原生安装程序[安装 Claude Code](https://code.claude.com/docs/en/setup)。插件运行的是 `claude.exe`，而通过 npm 安装的版本可能不包含该文件。
+2.  打开终端，运行 `claude` 并登录。此操作只需执行一次。
+3.  打开 NVDA 设置，选择“AI 内容描述器”类别，然后按“管理模型”。
+4.  选择“Local Claude CLI (uses your own login)”，然后选择 Haiku、Sonnet 或 Opus。默认为 Sonnet。对于 Sonnet 和 Opus，您还可以选择思考强度。强度越高，回答越详尽，但耗时更长，消耗的套餐用量也更多。Haiku 不支持思考强度设置。
+5.  如果插件找不到 Claude Code，请在“Claude Code 路径”编辑框中输入 `claude.exe` 的完整路径。否则请留空。
+6.  按“确定”。然后按 NVDA+shift+i，打开“模型”子菜单，选择“Local Claude CLI (uses your own login)”。
 
 ### 我应该使用哪个模型？
 
@@ -69,7 +110,7 @@ NVDA 首次加载本插件启动时，会询问是否下载一些额外的库。
 
 大多数人希望在准确性和成本之间取得平衡。[LLM arena 排行榜](https://lmarena.ai/leaderboard)（特别是其中的视觉类别）衡量模型的准确性，而 [LLM 价格计算器](https://www.llm-prices.com/)列出了各模型的价格。
 
-如果您想使用计算机控制功能，请选择上文列出的受支持的 OpenAI 或 Anthropic 模型。
+如果您想使用计算机控制功能，请选择上文列出的受支持的 OpenAI 或 Anthropic 模型，或通过您的 Claude Code 登录使用 Sonnet 或 Opus。通过 OpenRouter 无法使用计算机控制。
 
 ### 获取 OpenAI 的 API 密钥：
 
@@ -259,7 +300,9 @@ Datalab Chandra 2 是一款先进的文档智能与 OCR 模型，擅长处理复
 
 如果模型不确定如何完成某个操作、需要更多信息，或以其他方式将控制权交还给您，会话将暂停，“计算机控制”对话框会切换到前台。您可以在其中输入后续消息以继续对话，或关闭对话框以结束会话。
 
-此功能仅适用于提供计算机控制工具的模型：GPT-5.4、GPT-5.4 mini、GPT-5.5、GPT-5.5 pro、GPT-6 Astra、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Luna、Claude 4.5 Sonnet、Claude 4.5 Opus、Claude 4.6 Sonnet、Claude 4.6 Opus、Claude 4.7 Opus、Claude 4.8 Opus、Claude 5 Sonnet、Claude 5 Opus、Claude 5 Fable、Claude 5.1 Fable、Claude 5.2 Fable、Claude 5.5 Haiku、Claude 5.5 Sonnet 和 Claude 5.5 Opus。其他模型可以描述图像，但无法提供计算机控制所需的结构化鼠标和键盘操作。
+此功能仅适用于提供计算机控制工具的模型：GPT-5.4、GPT-5.4 mini、GPT-5.5、GPT-5.5 pro、GPT-6 Astra、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Luna、Claude 4.5 Sonnet、Claude 4.5 Opus、Claude 4.6 Sonnet、Claude 4.6 Opus、Claude 4.7 Opus、Claude 4.8 Opus、Claude 5 Sonnet、Claude 5 Opus、Claude 5 Fable、Claude 5.1 Fable、Claude 5.2 Fable、Claude 5.5 Haiku、Claude 5.5 Sonnet 和 Claude 5.5 Opus，以及通过您的 Claude Code 登录使用的 Sonnet 和 Opus（见下文）。其他模型可以描述图像，但无法提供计算机控制所需的结构化鼠标和键盘操作。
+
+通过您的 Claude Code 登录使用计算机控制时，由于准确性问题，无法使用 Haiku。
 
 使用计算机控制的步骤：
 
