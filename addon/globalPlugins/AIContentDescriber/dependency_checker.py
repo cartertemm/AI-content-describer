@@ -29,10 +29,12 @@ class DownloadProgressDialog(wx.Dialog):
 		self.error = None
 		self.gauge = wx.Gauge(self, range=100)
 		self.gauge.SetValue(0)
-		self.button = wx.Button(self, label='Cancel')
+		# Translators: button that cancels downloading the add-on's dependencies.
+		self.button = wx.Button(self, label=_("Cancel"))
 		self.button.Bind(wx.EVT_BUTTON, self.OnCancel)
 		self.Bind(wx.EVT_CLOSE, self.OnCancel)
-		message = wx.StaticText(self, label="Downloading dependencies, please wait...")
+		# Translators: shown while the add-on's dependencies are downloading.
+		message = wx.StaticText(self, label=_("Downloading dependencies, please wait..."))
 		sizer = wx.BoxSizer(wx.VERTICAL)
 		sizer.Add(self.gauge, 0, wx.EXPAND)
 		sizer.Add(self.button, 0, wx.EXPAND)

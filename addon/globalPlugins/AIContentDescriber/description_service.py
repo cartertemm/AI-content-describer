@@ -444,7 +444,8 @@ class BaseDescriptionService:
 			not self._active_conversation
 			or self._active_conversation not in self._conversations
 		):
-			raise ValueError("No active conversation. Start one first.")
+			# Translators: error when a follow-up message is sent without an active conversation.
+			raise ValueError(_("No active conversation. Start one first."))
 		messages = self._conversations[self._active_conversation].copy()
 		new_message = {"role": "user", "content": user_message}
 		if image_path:
@@ -828,7 +829,8 @@ class BaseGPT(BaseDescriptionService):
 		if not content:
 			import ui
 
-			ui.message("content returned none")
+			# Translators: spoken when the model sends back an empty description.
+			ui.message(_("The model returned an empty response."))
 			return
 		self.start_conversation(image_path, prompt, content)
 		return content
@@ -2025,7 +2027,8 @@ class MistralAI(BaseDescriptionService):
 		if not content:
 			import ui
 
-			ui.message("content returned none")
+			# Translators: spoken when the model sends back an empty description.
+			ui.message(_("The model returned an empty response."))
 			return
 		self.start_conversation(image_path, prompt, content)
 		return content

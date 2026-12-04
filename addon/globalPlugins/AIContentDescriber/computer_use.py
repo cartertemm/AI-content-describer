@@ -272,7 +272,9 @@ def describe_action(action):
 	"""Return a short user-facing description of a computer-use action."""
 	action_desc = action.get("type", "unknown")
 	if "x" in action and "y" in action:
-		action_desc += f" at ({action['x']}, {action['y']})"
+		# Translators: added after a computer control action in the approval dialog, giving the screen
+		# coordinates of the action. For example: "left_click at (100, 200)".
+		action_desc += _(" at ({x}, {y})").format(x=action['x'], y=action['y'])
 	if "text" in action:
 		action_desc += f": {action['text'][:TYPE_PREVIEW_MAX_CHARS]}"
 	if "key" in action:
@@ -439,7 +441,8 @@ class ActionRunner:
 					f"({action['startX']},{action['startY']})->({action['endX']},{action['endY']})",
 				)
 			elif t == "scroll":
-				_announce_and_wait("Scrolling...")
+				# Translators: spoken when computer control scrolls.
+				_announce_and_wait(_("Scrolling..."))
 				# Without a coordinate, scroll wherever the mouse already is.
 				x, y = action.get("x"), action.get("y")
 				self._scroll(
@@ -458,7 +461,8 @@ class ActionRunner:
 				return format_action_result(action, action["key"])
 			elif t == "type":
 				preview = action["text"][:TYPE_PREVIEW_MAX_CHARS]
-				_announce_and_wait(f"Typing {preview}")
+				# Translators: spoken when computer control types text. {text} is the start of the text.
+				_announce_and_wait(_("Typing {text}").format(text=preview))
 				self._type_text(action["text"])
 				return format_action_result(action, preview)
 			elif t == "wait":
@@ -468,10 +472,12 @@ class ActionRunner:
 					self._cancel_event.wait(wait_ms / 1000)
 				else:
 					time.sleep(wait_ms / 1000)
-				_announce_and_wait(f"Waiting for {wait_ms} MS...")
+				# Translators: spoken when computer control waits. {wait_ms} is a number of milliseconds.
+				_announce_and_wait(_("Waiting for {wait_ms} milliseconds...").format(wait_ms=wait_ms))
 				return format_action_result(action, f"{wait_ms}ms")
 			elif t == "screenshot":
-				_announce_and_wait("Taking screenshot...")
+				# Translators: spoken when computer control takes a screenshot.
+				_announce_and_wait(_("Taking screenshot..."))
 				return format_action_result(action, "(handled by loop)")
 			else:
 				self.last_failed = True
@@ -786,7 +792,8 @@ class ComputerUseSession:
 				b64, cap_w, cap_h, focus = capture.capture()
 			except Exception as e:
 				log.error("computer use: screenshot failed", exc_info=True)
-				self._dialog.append_message(f"Screenshot failed: {e}", role="system")
+				# Translators: shown in the computer control dialog when a screenshot fails. {error} is the error.
+				self._dialog.append_message(_("Screenshot failed: {error}").format(error=e), role="system")
 				break
 			# Run the request on a worker thread so a pause or cancel interrupts the
 			# wait instead of blocking on a slow turn until the socket times out.
@@ -815,7 +822,9 @@ class ComputerUseSession:
 				continue
 			if status == "error":
 				log.error("computer use: API request failed", exc_info=payload)
-				self._dialog.append_message(f"API error: {payload}", role="system")
+				# Translators: shown in the computer control dialog when a request to the model fails.
+				# {error} is the error.
+				self._dialog.append_message(_("API error: {error}").format(error=payload), role="system")
 				tones.beep(150, 200)
 				break
 			resp = payload

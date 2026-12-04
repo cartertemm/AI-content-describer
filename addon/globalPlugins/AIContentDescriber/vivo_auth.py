@@ -14,6 +14,14 @@ import urllib.parse
 import urllib.request
 import urllib.error
 
+import addonHandler
+import logHandler
+
+try:
+	addonHandler.initTranslation()
+except addonHandler.AddonError:
+	logHandler.log.warning("Couldn't initialise translations for vivo authentication.")
+
 __all__ = ['gen_sign_headers']
 
 NVDACN_API_URL = 'https://nvdacn.com/api/'
@@ -57,7 +65,13 @@ def gen_signature(nvdacn_user, nvdacn_pass, signing_string_bytes):
 			else:
 				# Business logic errors (e.g., invalid credentials) should not be retried.
 				error_message = result.get('data', 'Unknown API error')
-				raise ValueError(f"NVDACN API Error: {error_message} (Code: {result.get('code')})")
+				raise ValueError(
+					# Translators: error from the NVDACN sign-in service used by vivo.
+					# {error} is the message from the service and {code} is its error code.
+					_("NVDACN API Error: {error} (Code: {code})").format(
+						error=error_message, code=result.get('code')
+					)
+				)
 		except (ConnectionError, urllib.error.URLError) as e:
 			# Catch retryable network errors, including handshake timeouts.
 			last_exception = e
@@ -68,7 +82,8 @@ def gen_signature(nvdacn_user, nvdacn_pass, signing_string_bytes):
 			# Non-retryable errors.
 			raise e
 	# If all attempts fail, raise the last captured network exception.
-	raise ConnectionError("NVDACN API connection failed after 3 attempts") from last_exception
+	# Translators: error when the add-on cannot reach the NVDACN sign-in service used by vivo.
+	raise ConnectionError(_("NVDACN API connection failed after 3 attempts")) from last_exception
 
 def gen_sign_headers(nvdacn_user, nvdacn_pass, method, uri, query):
 	"""Generates the complete set of authentication headers for the VIVO API."""
