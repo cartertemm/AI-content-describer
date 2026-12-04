@@ -1962,7 +1962,7 @@ msgstr "Effort"
 #. dialog
 #: addon/globalPlugins/AIContentDescriber/model_configuration.py:75
 msgid "Seconds to wait for a response before timing out"
-msgstr "Quelques secondes pour attendre une réponse avant d'expirer"
+msgstr "Délai d'attente d'une réponse, en secondes"
 
 #. translators: the title for the about model message box
 #: addon/globalPlugins/AIContentDescriber/model_configuration.py:127
