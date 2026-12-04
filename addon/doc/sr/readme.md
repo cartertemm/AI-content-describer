@@ -11,7 +11,8 @@ Kroz multimodalne sposobnosti naprednih AI modela i algoritama računarskog vida
 * Kopiranje slike fokusiranog objekta, navigacionog objekta ili celog ekrana u privremenu memoriju, kako biste je nalepili u druge aplikacije
 * Određivanje da li je lice korisnika u centru kadra korišćenjem algoritama računarskog vida (nije potreban plaćeni API pristup)
 * Korišćenje podržanih modela za upravljanje aktivnom aplikacijom radnjama miša i tastature, za zadatke koji mogu biti nepristupačni
-* Podrška za više provajdera (GPT od kompanije OpenAI, Gemini od kompanije Google, Mistral Large 4, Claude od kompanije Anthropic, Grok od kompanije xAI, Kimi od kompanije Moonshot AI, vivo BlueLM Vision preko NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer)
+* Besplatni opisi slika nakon prijave na OpenRouter, bez kopiranja API ključa. Možete koristiti i svoje API ključeve za više modela
+* Podrška za više provajdera (OpenRouter sa besplatnim modelima, GPT od kompanije OpenAI, Gemini od kompanije Google, Mistral Large 4, Claude od kompanije Anthropic, Grok od kompanije xAI, Kimi od kompanije Moonshot AI, vivo BlueLM Vision preko NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy i Seer)
 * Podrška za širok broj formata uključujući PNG (.png), JPEG (.jpeg i .jpg), WEBP (.webp), i neanimirani GIF (.gif)
 * Opciono pamćenje ili keširanje odgovora kako bi se uštedela API potrošnja
 * Za napredno korišćenje, prilagodite upit i broj tokena kako biste prilagodili informacije vašim potrebama
@@ -38,6 +39,8 @@ Sada, mogućnosti su skoro beskrajne. Možete:
 
 ## Modeli
 
+* [OpenRouter](https://openrouter.ai/models): Nudi besplatne i plaćene modele uz jedan nalog. Pogledajte [Besplatni opisi uz OpenRouter](#besplatni-opisi-uz-openrouter).
+* [Claude Code](https://code.claude.com/docs/en/overview): Koristi Claude prijavu iz programa Claude Code na vašem računaru, bez API ključa. Obuhvata Haiku, Sonnet i Opus. Pogledajte [Upotreba Claude Code prijave](#upotreba-claude-code-prijave).
 * [OpenAI GPT modeli](https://platform.openai.com/docs/models): Zahtevaju OpenAI API ključ. Obuhvataju porodicu GPT-5.4 (5.4 i 5.4 mini), porodicu GPT-5.5 (5.5 i 5.5 pro), porodicu GPT-6 (6 Astra i 6 Luna) i porodicu GPT-6.1 (6.1 Sol i 6.1 Terra). Porodice GPT-5.4, GPT-5.5, GPT-6 i GPT-6.1 podržavaju upravljanje računarom.
 * [Google Gemini](https://deepmind.google/models/gemini/), uključujući modele 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon i 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), uključujući Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable i 5.5 (Haiku, Sonnet, Opus). Svi oni podržavaju upravljanje računarom.
@@ -59,7 +62,45 @@ Preuzmite najnoviju verziju dodatka sa [ovog linka](https://github.com/cartertem
 
 Kada se NVDA prvi put pokrene sa ovim dodatkom, pitaće vas da preuzmete neke dodatne biblioteke. Pogledajte odeljak `Zavisnosti` ovog dokumenta za detalje.
 
-Pratite uputstva ispod da biste dobili API ključ od podržanog provajdera.
+Najbrži način da počnete je prijava na OpenRouter, kao što je opisano u sledećem odeljku. Ako već koristite Claude Code, umesto toga možete koristiti svoju Claude prijavu. Pogledajte [Upotreba Claude Code prijave](#upotreba-claude-code-prijave). Da biste koristili drugog provajdera, pratite njegova uputstva ispod da biste dobili API ključ.
+
+### Besplatni opisi uz OpenRouter
+
+Neki besplatni provajderi mogu da koriste vaše slike i upite za obuku AI modela, a slike ekrana mogu da sadrže privatne informacije. Pre nego što opišete bilo šta privatno, proverite svoja [OpenRouter podešavanja privatnosti](https://openrouter.ai/settings/privacy). U trenutku pisanja ovog uputstva (30. novembra 2026.), obuka od strane provajdera besplatnih modela je podrazumevano uključena. Naravno, ova podrazumevana podešavanja se mogu promeniti, pa obavezno proverite svoje podešavanje. Ako ga isključite, može biti dostupno manje besplatnih modela, a zahtevi možda neće uspeti kada su ti modeli zauzeti. Za više informacija pogledajte [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+
+Da biste se prijavili:
+
+1. Otvorite NVDA podešavanja, izaberite kategoriju AI opisivač sadržaja i pritisnite Upravljaj modelima.
+2. Izaberite OpenRouter, a zatim pritisnite Prijavi se na OpenRouter.
+3. Pročitajte obaveštenje o privatnosti i pritisnite U redu. Vaš pregledač otvara OpenRouter veb sajt.
+4. Prijavite se ili napravite nalog, a zatim izaberite Authorize. Na ovoj stranici možete podesiti ograničenje potrošnje ili datum isteka ključa.
+5. Vratite se u NVDA. NVDA izgovara "Prijavljeni ste na OpenRouter." Vaš ključ se automatski čuva.
+6. Ako je izabran neki drugi model, pritisnite NVDA+šift+i, otvorite podmeni Model i izaberite OpenRouter.
+
+Besplatni modeli dozvoljavaju 20 zahteva u minutu i 50 zahteva dnevno. Ako ste kupili bar 10 USD OpenRouter kredita, dnevno ograničenje je 1000. OpenRouter može da promeni ova ograničenja.
+
+OpenRouter podrazumevano bira besplatan model za svaki zahtev. Da biste sami izabrali model, pritisnite Prikaži modele u OpenRouter podešavanjima. Besplatni modeli su na vrhu liste. Lista sadrži i plaćene modele. Uvek možete proveriti [cenu na OpenRouter veb sajtu](https://openrouter.ai/models) pre nego što izaberete model. OpenRouter naplaćuje sa vašeg naloga kada koristite plaćeni model.
+
+Ako već imate OpenRouter ključ, nalepite ga u polje API ključ i pritisnite U redu. Ne morate da se prijavljujete.
+
+Ako plaćeni zahtev ne uspe jer nemate dovoljno kredita, smanjite Maksimalan broj tokena u OpenRouter podešavanjima ili dodajte kredit na svoj nalog.
+
+### Upotreba Claude Code prijave
+
+Ako je Claude Code instaliran na vašem računaru, dodatak može da ga koristi za opisivanje slika uz Claude prijavu koju već koristite u programu Claude Code. Nije vam potreban API ključ.
+
+Slike i poruke se šalju preko interneta AI usluzi koja je podešena u programu Claude Code. Korišćenje se uračunava u ograničenja vašeg Claude plana. Ako je u okruženju postavljen `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` ili promenljiva koja bira drugog provajdera (kao što su `CLAUDE_CODE_USE_BEDROCK` ili `CLAUDE_CODE_USE_VERTEX`), Claude Code je koristi umesto vašeg plana, što može dovesti do troškova na drugom nalogu. U tom slučaju dodatak pita pre slanja prvog zahteva, i pita ponovo ako se ove promenljive promene.
+
+Dodatak nikada ne čita niti čuva vaše podatke za prijavu na Claude.
+
+Da biste ovo podesili:
+
+1. [Instalirajte Claude Code](https://code.claude.com/docs/en/setup) pomoću izvornog instalera (native installer). Dodatak pokreće `claude.exe`, koji instalacije preko npm-a možda ne sadrže.
+2. Otvorite terminal, pokrenite `claude` i prijavite se. Ovo je potrebno uraditi samo jednom.
+3. Otvorite NVDA podešavanja, izaberite kategoriju AI opisivač sadržaja i pritisnite Upravljaj modelima.
+4. Izaberite Local Claude CLI (uses your own login), a zatim izaberite Haiku, Sonnet ili Opus. Sonnet je podrazumevan. Za Sonnet i Opus možete izabrati i nivo napora. Veći napor daje temeljnije odgovore, ali oni traju duže i troše više ograničenja vašeg plana. Haiku ne podržava napor.
+5. Ako dodatak ne može da pronađe Claude Code, unesite punu putanju do `claude.exe` u polje Putanja do programa Claude Code. U suprotnom, ostavite ga prazno.
+6. Pritisnite U redu. Zatim pritisnite NVDA+šift+i, otvorite podmeni Model i izaberite Local Claude CLI (uses your own login).
 
 ### Koji model da koristim?
 
@@ -69,7 +110,7 @@ Ukratko, većina najnovijih modela je dostigla nivo na kom su tačni za većinu 
 
 Većina ljudi želi ravnotežu između tačnosti i cene. [LLM arena rang lista](https://lmarena.ai/leaderboard) (posebno kategorija vision) meri tačnost, dok [LLM kalkulator cena](https://www.llm-prices.com/) prikazuje cene.
 
-Ako želite da koristite upravljanje računarom, izaberite jedan od podržanih OpenAI ili Anthropic modela navedenih iznad.
+Ako želite da koristite upravljanje računarom, izaberite jedan od podržanih OpenAI ili Anthropic modela navedenih iznad, ili Sonnet ili Opus preko vaše Claude Code prijave. Upravljanje računarom nije dostupno preko OpenRoutera.
 
 ### Dobijanje API ključa od kompanije OpenAI:
 
@@ -259,13 +300,15 @@ Dok je sesija upravljanja aktivna, model će najaviti šta namerava da uradi pre
 
 Ako model nije siguran kako da izvrši radnju, treba mu više informacija ili vam iz nekog drugog razloga vraća reč, sesija se pauzira i dijalog za upravljanje računarom prelazi u prvi plan. Upišite dodatnu poruku u njega da nastavite razgovor, ili zatvorite dijalog da zaustavite sesiju.
 
-Ova funkcija radi samo sa modelima koji pružaju alat za upravljanje računarom: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus. Ostali modeli mogu da opisuju slike, ali ne pružaju strukturirane radnje miša i tastature potrebne za upravljanje računarom.
+Ova funkcija radi samo sa modelima koji pružaju alat za upravljanje računarom: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus, kao i sa modelima Sonnet i Opus preko vaše Claude Code prijave (pogledajte ispod). Ostali modeli mogu da opisuju slike, ali ne pružaju strukturirane radnje miša i tastature potrebne za upravljanje računarom.
+
+Kada upravljanje računarom koristite preko Claude Code prijave, Haiku ne može da se koristi zbog problema sa tačnošću.
 
 Da biste koristili upravljanje računarom:
 
 1. Podesite i izaberite jedan od podržanih modela.
 2. Otvorite aplikaciju ili prozor sa kojim želite da model radi.
-3. Pritisnite `NVDA+shift+i`, a zatim izaberite "Upravljaj računarom...".
+3. Pritisnite `NVDA+šift+i`, a zatim izaberite "Upravljaj računarom...".
 4. Upišite zadatak koji želite da se izvrši i pritisnite Pošalji.
 5. Pregledajte zahtev za saglasnost. Ako dozvolite sesiju, pratite radnje i odobrite ili otkažite sve zahteve za rizične radnje.
 
