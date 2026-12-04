@@ -11,7 +11,8 @@ Sfruttando le capacità multimodali di modelli di IA avanzati e di algoritmi di 
 * Copiare negli appunti un'immagine dell'oggetto con il focus, dell'oggetto del navigatore o dell'intero schermo, per incollarla in altre app
 * Indicare se il volto dell'utente è posizionato al centro dell'inquadratura, tramite algoritmi di visione artificiale (non richiede un accesso API a pagamento)
 * Usare i modelli supportati per controllare l'applicazione attiva con azioni del mouse e della tastiera, per attività che potrebbero essere inaccessibili
-* Supporta diversi provider (GPT di OpenAI, Gemini di Google, Mistral Large 4, Claude di Anthropic, Grok di xAI, Kimi di Moonshot AI, vivo BlueLM Vision tramite NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy e Seer)
+* Descrizioni di immagini gratuite dopo aver effettuato l'accesso a OpenRouter, senza dover copiare alcuna chiave API. Puoi anche usare le tue chiavi API per avere più modelli
+* Supporta diversi provider (OpenRouter con modelli gratuiti, GPT di OpenAI, Gemini di Google, Mistral Large 4, Claude di Anthropic, Grok di xAI, Kimi di Moonshot AI, vivo BlueLM Vision tramite NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy e Seer)
 * Supporta un'ampia varietà di formati, tra cui PNG (.png), JPEG (.jpeg e .jpg), WEBP (.webp) e GIF non animate (.gif)
 * Memorizza facoltativamente le risposte nella cache per risparmiare la quota API
 * Per un uso avanzato, è possibile personalizzare il prompt e il numero di token per adattare le informazioni alle proprie esigenze
@@ -38,6 +39,8 @@ Ora le possibilità sono quasi infinite. Potresti:
 
 ## Modelli
 
+* [OpenRouter](https://openrouter.ai/models): offre modelli gratuiti e a pagamento con un unico account. Vedi [Descrizioni gratuite con OpenRouter](#descrizioni-gratuite-con-openrouter).
+* [Claude Code](https://code.claude.com/docs/en/overview): usa l'accesso a Claude di Claude Code sul tuo computer, senza chiave API. Comprende Haiku, Sonnet e Opus. Vedi [Usare l'accesso di Claude Code](#usare-laccesso-di-claude-code).
 * [Modelli GPT di OpenAI](https://platform.openai.com/docs/models): richiede una chiave API di OpenAI. Comprende la famiglia GPT-5.4 (5.4 e 5.4 mini), la famiglia GPT-5.5 (5.5 e 5.5 pro), la famiglia GPT-6 (6 Astra e 6 Luna) e la famiglia GPT-6.1 (6.1 Sol e 6.1 Terra). Il controllo del computer è supportato dalle famiglie GPT-5.4, GPT-5.5, GPT-6 e GPT-6.1.
 * [Google Gemini](https://deepmind.google/models/gemini/), inclusi i modelli 2.5 Flash, 2.5 Flash-Lite, 2.5 Pro, 3.1 Flash-Lite, 3.1 Pro Preview, 3.5 Flash, 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash, 3.8 Flash, 4 Hydrogen, 4 Argon e 4 Carbon.
 * [Anthropic Claude](https://docs.anthropic.com/claude/docs/vision), inclusi Claude 4.5 (Sonnet, Opus), 4.6 (Sonnet, Opus), 4.7 Opus, 4.8 Opus, 5 (Sonnet, Opus, Fable), 5.1 Fable, 5.2 Fable e 5.5 (Haiku, Sonnet, Opus). Tutti supportano il controllo del computer.
@@ -59,7 +62,45 @@ Scarica l'ultima versione dell'add-on da [questo link](https://github.com/carter
 
 Al primo avvio di NVDA con l'add-on, ti verrà chiesto di scaricare alcune librerie aggiuntive. Consulta la sezione `Dipendenze` di questo documento per i dettagli.
 
-Segui le istruzioni riportate di seguito per ottenere una chiave API da un provider supportato.
+Il modo più rapido per iniziare è accedere a OpenRouter, come descritto nella sezione successiva. Se usi già Claude Code, puoi usare invece il tuo accesso a Claude. Vedi [Usare l'accesso di Claude Code](#usare-laccesso-di-claude-code). Per usare un altro provider, segui le relative istruzioni più avanti per ottenere una chiave API.
+
+### Descrizioni gratuite con OpenRouter
+
+Alcuni provider gratuiti potrebbero usare le tue immagini e i tuoi prompt per addestrare l'IA, e gli screenshot possono contenere informazioni private. Prima di descrivere qualcosa di privato, controlla le [impostazioni sulla privacy di OpenRouter](https://openrouter.ai/settings/privacy). Al momento della stesura (30 novembre 2026), l'addestramento da parte dei provider di modelli gratuiti è attivo per impostazione predefinita. Queste impostazioni predefinite possono cambiare, quindi controlla sempre la tua impostazione. Se la disattivi, potrebbero essere disponibili meno modelli gratuiti e le richieste potrebbero non riuscire quando quei modelli sono occupati. Per saperne di più, consulta [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging).
+
+Per accedere:
+
+1. Apri le impostazioni di NVDA, scegli la categoria AI Content Describer e premi Gestisci modelli.
+2. Scegli OpenRouter, poi premi Accedi a OpenRouter.
+3. Leggi l'informativa sulla privacy e premi OK. Il browser apre il sito web di OpenRouter.
+4. Accedi o crea un account, poi scegli Authorize. In questa pagina puoi impostare un limite di spesa o una data di scadenza per la chiave.
+5. Torna a NVDA. NVDA dice "Accesso a OpenRouter effettuato." La chiave viene salvata automaticamente.
+6. Se è selezionato un altro modello, premi NVDA+shift+i, apri il sottomenu Modello e scegli OpenRouter.
+
+I modelli gratuiti consentono 20 richieste al minuto e 50 richieste al giorno. Se hai acquistato almeno 10 USD di credito OpenRouter, il limite giornaliero sale a 1000. OpenRouter può cambiare questi limiti.
+
+Per impostazione predefinita, OpenRouter sceglie un modello gratuito per ogni richiesta. Per sceglierne uno tu, premi Elenco modelli nelle impostazioni di OpenRouter. I modelli gratuiti sono in cima all'elenco. L'elenco include anche modelli a pagamento. Prima di sceglierne uno, puoi sempre controllare il [prezzo sul sito web di OpenRouter](https://openrouter.ai/models). OpenRouter addebita i costi sul tuo account quando usi un modello a pagamento.
+
+Se hai già una chiave OpenRouter, incollala nel campo Chiave API e premi OK. Non è necessario accedere.
+
+Se una richiesta a pagamento non riesce perché non hai abbastanza credito, riduci Token massimi nelle impostazioni di OpenRouter o aggiungi credito al tuo account.
+
+### Usare l'accesso di Claude Code
+
+Se Claude Code è installato sul tuo computer, l'add-on può usarlo per descrivere le immagini con l'accesso a Claude che usi già in Claude Code. Non serve una chiave API.
+
+Le immagini e i messaggi vengono inviati online al servizio di IA configurato in Claude Code. L'utilizzo viene conteggiato nei limiti del tuo piano Claude. Se nell'ambiente è impostata `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` o una variabile che seleziona un altro provider (ad esempio `CLAUDE_CODE_USE_BEDROCK` o `CLAUDE_CODE_USE_VERTEX`), Claude Code la usa al posto del tuo piano e potrebbero esserci addebiti su un altro account. In questo caso, l'add-on chiede conferma prima di inviare la prima richiesta, e lo chiede di nuovo se queste variabili cambiano.
+
+L'add-on non legge né memorizza mai i tuoi dati di accesso a Claude.
+
+Per configurarlo:
+
+1. [Installa Claude Code](https://code.claude.com/docs/en/setup) con il programma di installazione nativo. L'add-on esegue `claude.exe`, che le installazioni tramite npm potrebbero non includere.
+2. Apri un terminale, esegui `claude` ed effettua l'accesso. Devi farlo solo una volta.
+3. Apri le impostazioni di NVDA, scegli la categoria AI Content Describer e premi Gestisci modelli.
+4. Scegli Local Claude CLI (uses your own login), poi scegli Haiku, Sonnet o Opus. Sonnet è il predefinito. Per Sonnet e Opus puoi anche scegliere un livello di impegno. Un impegno maggiore dà risposte più approfondite, ma richiede più tempo e consuma una parte maggiore dei limiti del tuo piano. Haiku non supporta il livello di impegno.
+5. Se l'add-on non trova Claude Code, inserisci il percorso completo di `claude.exe` nel campo Percorso di Claude Code. Altrimenti lascialo vuoto.
+6. Premi OK. Poi premi NVDA+shift+i, apri il sottomenu Modello e scegli Local Claude CLI (uses your own login).
 
 ### Quale modello usare?
 
@@ -69,7 +110,7 @@ In breve, la maggior parte dei modelli all'avanguardia è ormai abbastanza preci
 
 Quasi tutti cercano un equilibrio tra precisione e costo. La [classifica LLM arena](https://lmarena.ai/leaderboard) (in particolare la categoria vision) misura l'accuratezza, mentre il [calcolatore dei prezzi LLM](https://www.llm-prices.com/) riporta i prezzi.
 
-Se vuoi usare il controllo del computer, scegli uno dei modelli OpenAI o Anthropic supportati elencati sopra.
+Se vuoi usare il controllo del computer, scegli uno dei modelli OpenAI o Anthropic supportati elencati sopra, oppure Sonnet o Opus tramite l'accesso di Claude Code. Il controllo del computer non è disponibile tramite OpenRouter.
 
 ### Ottenere una chiave API da OpenAI:
 
@@ -259,7 +300,9 @@ Durante una sessione di controllo, il modello annuncia cosa sta per fare prima d
 
 Se il modello non sa come completare un'azione, ha bisogno di altre informazioni o ti restituisce il turno per altri motivi, la sessione va in pausa e la finestra Controllo del computer passa in primo piano. Scrivi lì un messaggio per continuare la conversazione, oppure chiudi la finestra per terminare la sessione.
 
-Questa funzione funziona solo con i modelli che forniscono uno strumento di controllo del computer: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet e Claude 5.5 Opus. Gli altri modelli possono descrivere immagini, ma non forniscono le azioni strutturate di mouse e tastiera necessarie per il controllo del computer.
+Questa funzione funziona solo con i modelli che forniscono uno strumento di controllo del computer: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet e Claude 5.5 Opus, oppure Sonnet e Opus tramite l'accesso di Claude Code (vedi sotto). Gli altri modelli possono descrivere immagini, ma non forniscono le azioni strutturate di mouse e tastiera necessarie per il controllo del computer.
+
+Quando usi il controllo del computer tramite l'accesso di Claude Code, Haiku non può essere usato per problemi di precisione.
 
 Per usare il controllo del computer:
 
