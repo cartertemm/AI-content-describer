@@ -300,7 +300,7 @@ W trakcie aktywnej sesji model zapowiada, co zamierza zrobić, zanim wyśle pole
 
 Jeśli model nie wie, jak wykonać działanie, potrzebuje więcej informacji lub z innego powodu oddaje Ci głos, sesja zostaje wstrzymana, a okno sterowania komputerem pojawia się na pierwszym planie. Wpisz w nim kolejną wiadomość, aby kontynuować rozmowę, lub zamknij okno, aby zakończyć sesję.
 
-Ta funkcja działa tylko z modelami udostępniającymi narzędzie do sterowania komputerem: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus, a także z Sonnet i Opus przez logowanie Claude Code (zobacz poniżej). Inne modele potrafią opisywać obrazy, ale nie zwracają ustrukturyzowanych działań myszy i klawiatury potrzebnych do sterowania komputerem.
+Ta funkcja działa tylko z modelami udostępniającymi narzędzie do sterowania komputerem: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus, a także z Sonnet i Opus przez logowanie Claude Code (zobacz powyżej). Inne modele potrafią opisywać obrazy, ale nie zwracają ustrukturyzowanych działań myszy i klawiatury potrzebnych do sterowania komputerem.
 
 Przy sterowaniu komputerem przez logowanie Claude Code nie można używać Haiku z powodu problemów z dokładnością.
 

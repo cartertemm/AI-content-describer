@@ -300,7 +300,7 @@ Během probíhající relace ovládání model před odesláním vstupu oznámí
 
 Pokud si model není jistý, jak akci dokončit, potřebuje více informací nebo vám jinak předá slovo, relace se pozastaví a do popředí se přenese dialog Ovládání počítače. Napište do něj doplňující zprávu a pokračujte v konverzaci, nebo dialog zavřete a relaci ukončete.
 
-Tato funkce funguje pouze s modely, které poskytují nástroj pro ovládání počítače: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet a Claude 5.5 Opus, nebo Sonnet a Opus přes přihlášení z Claude Code (viz níže). Ostatní modely umí popisovat obrázky, ale neposkytují strukturované akce myši a klávesnice potřebné k ovládání počítače.
+Tato funkce funguje pouze s modely, které poskytují nástroj pro ovládání počítače: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet a Claude 5.5 Opus, nebo Sonnet a Opus přes přihlášení z Claude Code (viz výše). Ostatní modely umí popisovat obrázky, ale neposkytují strukturované akce myši a klávesnice potřebné k ovládání počítače.
 
 Při ovládání počítače přes přihlášení z Claude Code nelze kvůli nedostatečné přesnosti použít Haiku.
 

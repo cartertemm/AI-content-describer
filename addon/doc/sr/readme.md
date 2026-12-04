@@ -300,7 +300,7 @@ Dok je sesija upravljanja aktivna, model će najaviti šta namerava da uradi pre
 
 Ako model nije siguran kako da izvrši radnju, treba mu više informacija ili vam iz nekog drugog razloga vraća reč, sesija se pauzira i dijalog za upravljanje računarom prelazi u prvi plan. Upišite dodatnu poruku u njega da nastavite razgovor, ili zatvorite dijalog da zaustavite sesiju.
 
-Ova funkcija radi samo sa modelima koji pružaju alat za upravljanje računarom: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus, kao i sa modelima Sonnet i Opus preko vaše Claude Code prijave (pogledajte ispod). Ostali modeli mogu da opisuju slike, ali ne pružaju strukturirane radnje miša i tastature potrebne za upravljanje računarom.
+Ova funkcija radi samo sa modelima koji pružaju alat za upravljanje računarom: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet i Claude 5.5 Opus, kao i sa modelima Sonnet i Opus preko vaše Claude Code prijave (pogledajte iznad). Ostali modeli mogu da opisuju slike, ali ne pružaju strukturirane radnje miša i tastature potrebne za upravljanje računarom.
 
 Kada upravljanje računarom koristite preko Claude Code prijave, Haiku ne može da se koristi zbog problema sa tačnošću.
 

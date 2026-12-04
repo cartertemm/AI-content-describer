@@ -300,7 +300,7 @@ Datalab Chandra 2 是一款先进的文档智能与 OCR 模型，擅长处理复
 
 如果模型不确定如何完成某个操作、需要更多信息，或以其他方式将控制权交还给您，会话将暂停，“计算机控制”对话框会切换到前台。您可以在其中输入后续消息以继续对话，或关闭对话框以结束会话。
 
-此功能仅适用于提供计算机控制工具的模型：GPT-5.4、GPT-5.4 mini、GPT-5.5、GPT-5.5 pro、GPT-6 Astra、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Luna、Claude 4.5 Sonnet、Claude 4.5 Opus、Claude 4.6 Sonnet、Claude 4.6 Opus、Claude 4.7 Opus、Claude 4.8 Opus、Claude 5 Sonnet、Claude 5 Opus、Claude 5 Fable、Claude 5.1 Fable、Claude 5.2 Fable、Claude 5.5 Haiku、Claude 5.5 Sonnet 和 Claude 5.5 Opus，以及通过您的 Claude Code 登录使用的 Sonnet 和 Opus（见下文）。其他模型可以描述图像，但无法提供计算机控制所需的结构化鼠标和键盘操作。
+此功能仅适用于提供计算机控制工具的模型：GPT-5.4、GPT-5.4 mini、GPT-5.5、GPT-5.5 pro、GPT-6 Astra、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Luna、Claude 4.5 Sonnet、Claude 4.5 Opus、Claude 4.6 Sonnet、Claude 4.6 Opus、Claude 4.7 Opus、Claude 4.8 Opus、Claude 5 Sonnet、Claude 5 Opus、Claude 5 Fable、Claude 5.1 Fable、Claude 5.2 Fable、Claude 5.5 Haiku、Claude 5.5 Sonnet 和 Claude 5.5 Opus，以及通过您的 Claude Code 登录使用的 Sonnet 和 Opus（见上文）。其他模型可以描述图像，但无法提供计算机控制所需的结构化鼠标和键盘操作。
 
 通过您的 Claude Code 登录使用计算机控制时，由于准确性问题，无法使用 Haiku。
 

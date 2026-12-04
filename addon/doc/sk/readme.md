@@ -300,7 +300,7 @@ Počas prebiehajúcej relácie ovládania model pred odoslaním vstupu oznámi, 
 
 Ak si model nie je istý, ako akciu dokončiť, potrebuje viac informácií alebo vám inak odovzdá slovo, relácia sa pozastaví a do popredia sa prenesie dialóg Ovládanie počítača. Napíšte doň doplňujúcu správu a pokračujte v konverzácii, alebo dialóg zatvorte a reláciu ukončite.
 
-Táto funkcia funguje iba s modelmi, ktoré poskytujú nástroj na ovládanie počítača: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet a Claude 5.5 Opus, alebo s modelmi Sonnet a Opus cez prihlásenie z Claude Code (pozrite nižšie). Ostatné modely vedia popisovať obrázky, ale neposkytujú štruktúrované akcie myši a klávesnice potrebné na ovládanie počítača.
+Táto funkcia funguje iba s modelmi, ktoré poskytujú nástroj na ovládanie počítača: GPT-5.4, GPT-5.4 mini, GPT-5.5, GPT-5.5 pro, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude 4.5 Sonnet, Claude 4.5 Opus, Claude 4.6 Sonnet, Claude 4.6 Opus, Claude 4.7 Opus, Claude 4.8 Opus, Claude 5 Sonnet, Claude 5 Opus, Claude 5 Fable, Claude 5.1 Fable, Claude 5.2 Fable, Claude 5.5 Haiku, Claude 5.5 Sonnet a Claude 5.5 Opus, alebo s modelmi Sonnet a Opus cez prihlásenie z Claude Code (pozrite vyššie). Ostatné modely vedia popisovať obrázky, ale neposkytujú štruktúrované akcie myši a klávesnice potrebné na ovládanie počítača.
 
 Pri ovládaní počítača cez prihlásenie z Claude Code nie je možné použiť Haiku z dôvodu problémov s presnosťou.
 
