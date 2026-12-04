@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-11-17 10:34-0700\n"
-"PO-Revision-Date: 2026-11-17 17:38+0000\n"
+"POT-Creation-Date: 2026-12-04 14:06-0700\n"
+"PO-Revision-Date: 2026-12-04 21:19+0000\n"
 "Last-Translator: Carter Temm <carter@ctemm.me>\n"
 "Language-Team: \n"
 "Language: uk\n"
@@ -35,29 +35,29 @@ msgstr ""
 #. Add-on summary, usually the user visible name of the addon.
 #. to be shown on installation and add-on information found in Add-ons
 #. Manager.
-#: addon/globalPlugins/AIContentDescriber/__init__.py:98
-#: addon/globalPlugins/AIContentDescriber/__init__.py:288
+#: addon/globalPlugins/AIContentDescriber/__init__.py:106
+#: addon/globalPlugins/AIContentDescriber/__init__.py:303
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:174
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:106
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:116
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:126
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:136
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:147
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:157
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:167
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:241
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:108
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:118
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:128
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:138
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:149
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:159
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:169
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:243
 #: addon/installTasks.py:23 buildVars.py:23
 msgid "AI Content Describer"
 msgstr "Описувач вмісту за допомогою ШІ"
 
 #. translators: the button in the settings dialog to open the model manager
-#: addon/globalPlugins/AIContentDescriber/__init__.py:103
+#: addon/globalPlugins/AIContentDescriber/__init__.py:111
 msgid "Manage &models"
 msgstr "Керування &моделями"
 
 #. translators: the label for the dropdown that lists the currently available
 #. models
-#: addon/globalPlugins/AIContentDescriber/__init__.py:105
+#: addon/globalPlugins/AIContentDescriber/__init__.py:113
 msgid ""
 "Model (configure more in the manage models dialog, defaults to last used):"
 msgstr ""
@@ -65,7 +65,7 @@ msgstr ""
 "використовується остання вибрана)"
 
 #. Translators: The label for the option to open results in browsable dialogs
-#: addon/globalPlugins/AIContentDescriber/__init__.py:107
+#: addon/globalPlugins/AIContentDescriber/__init__.py:115
 msgid ""
 "Open each result in a browsable dialog; Markdown will be rendered if "
 "possible"
@@ -75,13 +75,13 @@ msgstr ""
 
 #. Translators: The label for the checkbox to cache images and their
 #. descriptions in the settings dialog
-#: addon/globalPlugins/AIContentDescriber/__init__.py:109
+#: addon/globalPlugins/AIContentDescriber/__init__.py:117
 msgid "Remember/cache descriptions of each item to save API quota"
 msgstr "Запам'ятати/кешувати описи кожного елемента, щоб заощадити квоту API"
 
 #. Translators: The label for the checkbox that controls whether to optimize
 #. image uploads for size in the settings dialog
-#: addon/globalPlugins/AIContentDescriber/__init__.py:111
+#: addon/globalPlugins/AIContentDescriber/__init__.py:119
 msgid ""
 "Optimize images for size, may speed up detection in some situations "
 "(experimental)"
@@ -90,98 +90,101 @@ msgstr ""
 "ситуаціях (експериментально)"
 
 #. translators: current focus
-#: addon/globalPlugins/AIContentDescriber/__init__.py:158
+#: addon/globalPlugins/AIContentDescriber/__init__.py:166
 msgid "Current focus"
 msgstr "Поточний фокус"
 
 #. translators: navigator object
 #. Translators: item in the copy image to clipboard submenu that captures the
 #. navigator object
-#: addon/globalPlugins/AIContentDescriber/__init__.py:160
-#: addon/globalPlugins/AIContentDescriber/__init__.py:171
+#: addon/globalPlugins/AIContentDescriber/__init__.py:168
+#: addon/globalPlugins/AIContentDescriber/__init__.py:179
 msgid "Navigator object"
 msgstr "Об'єкт Навігатора"
 
 #. translators: screenshot of entire window menu item
 #. Translators: item in the copy image to clipboard submenu that captures the
 #. entire screen
-#: addon/globalPlugins/AIContentDescriber/__init__.py:162
-#: addon/globalPlugins/AIContentDescriber/__init__.py:173
+#: addon/globalPlugins/AIContentDescriber/__init__.py:170
+#: addon/globalPlugins/AIContentDescriber/__init__.py:181
 msgid "Entire screen"
 msgstr "Весь екран"
 
 #. translators: menu item to reconstruct the screen as accessible HTML
-#: addon/globalPlugins/AIContentDescriber/__init__.py:164
+#: addon/globalPlugins/AIContentDescriber/__init__.py:172
 msgid "Show UI"
 msgstr "Показати інтерфейс користувача"
 
 #. translators: picture from the local camera menu item
-#: addon/globalPlugins/AIContentDescriber/__init__.py:166
+#: addon/globalPlugins/AIContentDescriber/__init__.py:174
 msgid "Take a picture"
 msgstr "Зробити знімок"
 
 #. Translators: item in the copy image to clipboard submenu that captures the
 #. focus object
-#: addon/globalPlugins/AIContentDescriber/__init__.py:169
+#: addon/globalPlugins/AIContentDescriber/__init__.py:177
 msgid "Focus object"
 msgstr "Об’єкт у фокусі"
 
 #. Translators: the label for the submenu that copies a captured image to the
 #. clipboard without describing it
-#: addon/globalPlugins/AIContentDescriber/__init__.py:175
+#: addon/globalPlugins/AIContentDescriber/__init__.py:183
 msgid "Copy image to clipboard"
 msgstr "Копіювати зображення в буфер обміну"
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:178
+#: addon/globalPlugins/AIContentDescriber/__init__.py:186
 msgid "Detect face position"
 msgstr "Визначити положення обличчя"
 
 #. self.detect_face_realtime_item = self.face_detection_menu.Append(wx.ID_ANY,
 #. _("Real-time face guidance"))
-#: addon/globalPlugins/AIContentDescriber/__init__.py:180
+#: addon/globalPlugins/AIContentDescriber/__init__.py:188
 msgid "Select camera"
 msgstr "Вибрати камеру"
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:181
+#: addon/globalPlugins/AIContentDescriber/__init__.py:189
 msgid "Release the camera to make it usable by other applications"
 msgstr "Зробити камеру доступною для використання іншими програмами"
 
 #. translators: the label for the submenu that contains the options for face
 #. detection. Also informs the user that this feature does not require API
 #. access.
-#: addon/globalPlugins/AIContentDescriber/__init__.py:183
+#: addon/globalPlugins/AIContentDescriber/__init__.py:191
 msgid "Face Detection (no API required)"
 msgstr "Виявлення обличчя (API не потрібен)"
 
 #. translators: the name of the submenu used to select a model.
-#: addon/globalPlugins/AIContentDescriber/__init__.py:194
+#. Translators: the label for the Claude model chooser in the Local Claude CLI
+#. settings
+#: addon/globalPlugins/AIContentDescriber/__init__.py:202
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:635
 msgid "Model"
 msgstr "Модель"
 
 #. translators: the label for the item to follow-up on the last description
-#: addon/globalPlugins/AIContentDescriber/__init__.py:197
+#: addon/globalPlugins/AIContentDescriber/__init__.py:205
 msgid "Follow-up on previous description"
 msgstr "Подальші кроки щодо попереднього опису"
 
 #. Translators: area menu item to start an AI computer control session
-#: addon/globalPlugins/AIContentDescriber/__init__.py:203
+#: addon/globalPlugins/AIContentDescriber/__init__.py:211
 msgid "Control computer..."
 msgstr "Керування комп'ютером..."
 
 #. Translators: area menu item shown when the selected model does not support
 #. computer control
-#: addon/globalPlugins/AIContentDescriber/__init__.py:206
+#: addon/globalPlugins/AIContentDescriber/__init__.py:214
 msgid "Control computer (not supported by selected model)"
 msgstr "Керування комп’ютером (не підтримується вибраною моделлю)."
 
 #. Translators: title of the dialog shown when the configuration file could
 #. not
 #. be read
-#: addon/globalPlugins/AIContentDescriber/__init__.py:251
+#: addon/globalPlugins/AIContentDescriber/__init__.py:259
 msgid "AI Content Describer configuration error"
 msgstr "Помилка конфігурації AI Content Describer"
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:255
+#: addon/globalPlugins/AIContentDescriber/__init__.py:263
 #, python-brace-format
 msgid ""
 "The AI Content Describer configuration file could not be read: {error}\n"
@@ -198,12 +201,12 @@ msgstr ""
 
 #. Translators: button that opens the backed up configuration file in a text
 #. editor
-#: addon/globalPlugins/AIContentDescriber/__init__.py:265
+#: addon/globalPlugins/AIContentDescriber/__init__.py:273
 msgid "&Open configuration"
 msgstr "&Відкрити конфігурацію"
 
 #. Translators: button that closes the configuration error dialog
-#: addon/globalPlugins/AIContentDescriber/__init__.py:267
+#: addon/globalPlugins/AIContentDescriber/__init__.py:275
 msgid "&Close"
 msgstr "&Закрити"
 
@@ -212,20 +215,20 @@ msgstr "&Закрити"
 #. but the screen curtain is running
 #. Translators: message spoken when the screen curtain is active and the user
 #. attempts to describe the UI
-#: addon/globalPlugins/AIContentDescriber/__init__.py:329
-#: addon/globalPlugins/AIContentDescriber/__init__.py:376
+#: addon/globalPlugins/AIContentDescriber/__init__.py:345
+#: addon/globalPlugins/AIContentDescriber/__init__.py:392
 #: addon/globalPlugins/AIContentDescriber/ui_viewer.py:103
 msgid ""
 "Please disable windows screen curtain before using AI content describer."
 msgstr "Будь ласка, вимкніть екранну завісу Windows перед використанням ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:343
+#: addon/globalPlugins/AIContentDescriber/__init__.py:359
 msgid "Content is not visible"
 msgstr "Вміст не видно"
 
 #. Translators: Message spoken when the attempt to take a picture of an object
 #. fails
-#: addon/globalPlugins/AIContentDescriber/__init__.py:354
+#: addon/globalPlugins/AIContentDescriber/__init__.py:370
 msgid "Could not snap an image of the requested object"
 msgstr "Не вдалося зробити знімок потрібного об’єкта"
 
@@ -235,8 +238,8 @@ msgstr "Не вдалося зробити знімок потрібного о�
 #. so they can file an issue
 #. Translators: The message spoken when there was an error with the face
 #. detection interface.
-#: addon/globalPlugins/AIContentDescriber/__init__.py:365
-#: addon/globalPlugins/AIContentDescriber/__init__.py:428
+#: addon/globalPlugins/AIContentDescriber/__init__.py:381
+#: addon/globalPlugins/AIContentDescriber/__init__.py:444
 #, python-brace-format
 msgid ""
 "Error initializing the face detection interface. Please consult the NVDA log"
@@ -246,8 +249,8 @@ msgstr ""
 "журналу NVDA для отримання додаткової інформації. {error}"
 
 #. Translators: Message spoken when the face detection interface is loading
-#: addon/globalPlugins/AIContentDescriber/__init__.py:369
-#: addon/globalPlugins/AIContentDescriber/__init__.py:432
+#: addon/globalPlugins/AIContentDescriber/__init__.py:385
+#: addon/globalPlugins/AIContentDescriber/__init__.py:448
 msgid ""
 "Face detection interface is loading. Please try this command again after a "
 "couple seconds."
@@ -258,28 +261,28 @@ msgstr ""
 #. translators: message spoken when grabbing the content of the current window
 #. is not possible
 #. Translators: message spoken when capturing the screen fails
-#: addon/globalPlugins/AIContentDescriber/__init__.py:381
-#: addon/globalPlugins/AIContentDescriber/ui_viewer.py:112
+#: addon/globalPlugins/AIContentDescriber/__init__.py:397
+#: addon/globalPlugins/AIContentDescriber/ui_viewer.py:115
 msgid "Could not get window content"
 msgstr "Не вдалося отримати вміст вікна"
 
 #. Translators: message spoken when a captured image could not be placed on
 #. the
 #. clipboard
-#: addon/globalPlugins/AIContentDescriber/__init__.py:406
+#: addon/globalPlugins/AIContentDescriber/__init__.py:422
 msgid "Could not copy the image to the clipboard."
 msgstr "Не вдалося скопіювати зображення в буфер обміну."
 
 #. Translators: message spoken when a captured image was copied to the
 #. clipboard
-#: addon/globalPlugins/AIContentDescriber/__init__.py:410
+#: addon/globalPlugins/AIContentDescriber/__init__.py:426
 msgid "Image copied to clipboard."
 msgstr "Зображення скопійовано в буфер обміну."
 
 #. translators: message spoken when the picture could not be taken due to an
 #. unknown error
-#: addon/globalPlugins/AIContentDescriber/__init__.py:439
-#: addon/globalPlugins/AIContentDescriber/__init__.py:449
+#: addon/globalPlugins/AIContentDescriber/__init__.py:455
+#: addon/globalPlugins/AIContentDescriber/__init__.py:465
 msgid ""
 "The picture could not be taken. Please ensure that your camera is not in use"
 " by another application and try again."
@@ -290,26 +293,28 @@ msgstr ""
 #. Translators: the message spoken when the picture is taken but the file
 #. could
 #. not be written.
-#: addon/globalPlugins/AIContentDescriber/__init__.py:444
+#: addon/globalPlugins/AIContentDescriber/__init__.py:460
 msgid "The picture could not be saved."
 msgstr "Зображення не вдалося зберегти."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:454
-#: addon/globalPlugins/AIContentDescriber/__init__.py:480
-#: addon/globalPlugins/AIContentDescriber/__init__.py:621
+#. Translators: message spoken when no service is selected
+#: addon/globalPlugins/AIContentDescriber/__init__.py:470
+#: addon/globalPlugins/AIContentDescriber/__init__.py:496
+#: addon/globalPlugins/AIContentDescriber/__init__.py:639
+#: addon/globalPlugins/AIContentDescriber/ui_viewer.py:107
 msgid "No AI service configured."
 msgstr "Сервіс ШІ не налаштований."
 
 #. Translators: Message spoken when the item copied to the clipboard is not an
 #. image
-#: addon/globalPlugins/AIContentDescriber/__init__.py:460
-#: addon/globalPlugins/AIContentDescriber/__init__.py:471
+#: addon/globalPlugins/AIContentDescriber/__init__.py:476
+#: addon/globalPlugins/AIContentDescriber/__init__.py:487
 msgid "The item on the clipboard is not an image."
 msgstr "Елемент у буфері обміну не є зображенням."
 
 #. Translators: Message spoken when the image on the clipboard is not a format
 #. supported by the current description service
-#: addon/globalPlugins/AIContentDescriber/__init__.py:465
+#: addon/globalPlugins/AIContentDescriber/__init__.py:481
 #, python-brace-format
 msgid ""
 "Unsupported image format. Please copy another file to the clipboard that is "
@@ -318,25 +323,9 @@ msgstr ""
 "Непідтримуваний формат зображення. Будь ласка, скопіюйте в буфер обміну "
 "інший файл {formats}"
 
-#. Translators: Message spoken when the user attempts to describe something
-#. but
-#. they haven't yet provided an API key or base URL
-#. Translators: message spoken when no service is available for UI description
-#: addon/globalPlugins/AIContentDescriber/__init__.py:484
-#: addon/globalPlugins/AIContentDescriber/ui_viewer.py:107
-msgid ""
-"To describe content, you must provide an API key or base URL in the AI image"
-" describer category of the NVDA settings dialog. Please consult add-on help "
-"for more information"
-msgstr ""
-"Щоб описати вміст, ви повинні надати ключ API або базову URL-адресу у "
-"категорії \"Описувач вмісту за допомогою ШІ\" у діалозі налаштувань NVDA. "
-"Будь ласка, зверніться до довідки додатка для отримання додаткової "
-"інформації"
-
 #. Translators: Message spoken when a user attempts to describe something, but
 #. they haven't provided a prompt
-#: addon/globalPlugins/AIContentDescriber/__init__.py:488
+#: addon/globalPlugins/AIContentDescriber/__init__.py:503
 msgid ""
 "To describe content, you must define a prompt by navigating to the AI image "
 "describer category of the NVDA settings dialog. Please consult add-on help "
@@ -348,66 +337,66 @@ msgstr ""
 
 #. Translators: Message spoken after the beep - when we have started fetching
 #. the description
-#: addon/globalPlugins/AIContentDescriber/__init__.py:497
+#: addon/globalPlugins/AIContentDescriber/__init__.py:512
 #, python-brace-format
 msgid "Retrieving description using {name}..."
 msgstr "Отримання опису за допомогою {name}..."
 
 #. translators: message spoken when an error occurs while describing an image
-#: addon/globalPlugins/AIContentDescriber/__init__.py:503
+#: addon/globalPlugins/AIContentDescriber/__init__.py:521
 #, python-brace-format
 msgid "Error describing image: {error}"
 msgstr "Помилка опису зображення: {error}"
 
 #. Translators: Title of the browseable message
-#: addon/globalPlugins/AIContentDescriber/__init__.py:514
+#: addon/globalPlugins/AIContentDescriber/__init__.py:532
 msgid "Image description"
 msgstr "Опис зображення"
 
 #. translators: message spoken after the camera has been released successfully
-#: addon/globalPlugins/AIContentDescriber/__init__.py:566
+#: addon/globalPlugins/AIContentDescriber/__init__.py:584
 msgid "Success"
 msgstr "Успішно"
 
 #. translators: The message spoken when the user attempts to show the
 #. conversation dialog, but no service is available.
-#: addon/globalPlugins/AIContentDescriber/__init__.py:579
+#: addon/globalPlugins/AIContentDescriber/__init__.py:597
 msgid "No AI service or conversation available."
 msgstr "Жодна служба або розмова ШІ не доступна."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:585
+#: addon/globalPlugins/AIContentDescriber/__init__.py:603
 msgid ""
 "Open the AI conversation dialog for follow-up questions and multimodal chat."
 msgstr ""
 "Відкриває діалог з ШІ для подальших запитань та мультимодального чату."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:589
+#: addon/globalPlugins/AIContentDescriber/__init__.py:607
 msgid ""
 "Describe the image (or file path to an image) on the clipboard using AI."
 msgstr ""
 "Описати зображення (або шлях до файлу зображення) у буфері обміну за "
 "допомогою ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:593
+#: addon/globalPlugins/AIContentDescriber/__init__.py:611
 msgid "Describe the contents of the current navigator object using AI."
 msgstr "Описати вміст поточного об’єкта навігатора за допомогою ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:597
+#: addon/globalPlugins/AIContentDescriber/__init__.py:615
 msgid "Describe the contents of the currently focused item using AI."
 msgstr "Описати вміст поточного об’єкта навігатора за допомогою ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:601
+#: addon/globalPlugins/AIContentDescriber/__init__.py:619
 msgid "Take a screenshot, then describe it using AI."
 msgstr "Зробити знімок екрана, а потім описати його за допомогою ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:605
+#: addon/globalPlugins/AIContentDescriber/__init__.py:623
 msgid ""
 "Takes a screenshot of the current focus object and copies it to the "
 "clipboard."
 msgstr ""
 "Зробити знімок поточного об’єкта у фокусі та скопіювати його в буфер обміну."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:609
+#: addon/globalPlugins/AIContentDescriber/__init__.py:627
 msgid ""
 "Takes a screenshot of the current navigator object and copies it to the "
 "clipboard."
@@ -415,12 +404,12 @@ msgstr ""
 "Зробити знімок поточного об’єкта навігатора та скопіювати його в буфер "
 "обміну."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:613
+#: addon/globalPlugins/AIContentDescriber/__init__.py:631
 msgid ""
 "Takes a screenshot of the entire screen and copies it to the clipboard."
 msgstr "Зробити знімок усього екрана та скопіювати його в буфер обміну."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:617
+#: addon/globalPlugins/AIContentDescriber/__init__.py:635
 msgid ""
 "Pop up a menu asking whether to describe the current focus, navigator "
 "object, or entire screen with AI."
@@ -428,51 +417,51 @@ msgstr ""
 "Відкриває спливаюче меню із запитом, чи потрібно описати поточний фокус, "
 "об’єкт навігатора чи весь екран за допомогою ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:624
+#: addon/globalPlugins/AIContentDescriber/__init__.py:642
 msgid "Computer use is not supported by the selected model."
 msgstr "Керування комп'ютером не підтримується обраною моделлю."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:627
+#: addon/globalPlugins/AIContentDescriber/__init__.py:645
 msgid "Computer control cannot be used while the screen curtain is active."
 msgstr "Керування комп’ютером неможливе, поки активна екранна завіса."
 
 #. Translators: spoken when the pause gesture is pressed but no session is
 #. running
-#: addon/globalPlugins/AIContentDescriber/__init__.py:641
-#: addon/globalPlugins/AIContentDescriber/__init__.py:657
+#: addon/globalPlugins/AIContentDescriber/__init__.py:659
+#: addon/globalPlugins/AIContentDescriber/__init__.py:675
 msgid "No active computer control session."
 msgstr "Немає Активних сеансів керування комп’ютером."
 
 #. Translators: spoken when a computer control session is resumed
-#: addon/globalPlugins/AIContentDescriber/__init__.py:646
+#: addon/globalPlugins/AIContentDescriber/__init__.py:664
 msgid "Computer control resumed."
 msgstr "Керування комп'ютером відновлено."
 
 #. Translators: spoken when a computer control session is paused
-#: addon/globalPlugins/AIContentDescriber/__init__.py:650
+#: addon/globalPlugins/AIContentDescriber/__init__.py:668
 msgid "Computer control paused."
 msgstr "Керування комп'ютером призупинено."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:652
+#: addon/globalPlugins/AIContentDescriber/__init__.py:670
 msgid "Pause or resume the active computer control session"
 msgstr "Призупинення або відновлення активного сеансу керування комп'ютером"
 
 #. Translators: spoken when the user cancels a computer control session
-#: addon/globalPlugins/AIContentDescriber/__init__.py:661
+#: addon/globalPlugins/AIContentDescriber/__init__.py:679
 msgid "Computer control session cancelled."
 msgstr "Сеанс керування комп'ютером скасовано."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:663
+#: addon/globalPlugins/AIContentDescriber/__init__.py:681
 msgid "Cancel the active computer control session"
 msgstr "Скасувати активний сеанс керування комп'ютером"
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:667
+#: addon/globalPlugins/AIContentDescriber/__init__.py:685
 msgid "Snap a picture using the selected camera, then describe it using AI."
 msgstr ""
 "Зробити знімок за допомогою вибраної камери, а потім описати його за "
 "допомогою ШІ."
 
-#: addon/globalPlugins/AIContentDescriber/__init__.py:671
+#: addon/globalPlugins/AIContentDescriber/__init__.py:689
 msgid ""
 "Describe the position of the face in the frame using the selected camera, if"
 " applicable."
@@ -480,11 +469,172 @@ msgstr ""
 "Описати положення обличчя в кадрі за допомогою вибраної камери, якщо це "
 "можливо."
 
+#. Translators: spoken when the Claude Code path in the settings is wrong.
+#. {path} is the path.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:42
+#, python-brace-format
+msgid ""
+"Claude Code wasn't found at {path}. Correct the Claude Code path in the "
+"settings, or leave it empty."
+msgstr ""
+"Claude Code не знайдено за шляхом {path}. Виправте шлях до Claude Code у "
+"налаштуваннях або залиште його порожнім."
+
+#. Translators: spoken when Claude Code can't be found on the computer
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:57
+msgid ""
+"Claude Code wasn't found. Install Claude Code, or set the Claude Code path "
+"in the settings."
+msgstr ""
+"Claude Code не знайдено. Встановіть Claude Code або вкажіть шлях до Claude "
+"Code у налаштуваннях."
+
+#. Translators: spoken when Claude Code can't be started. {error} is the
+#. system's error message.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:134
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:246
+#, python-brace-format
+msgid "Claude Code couldn't start: {error}"
+msgstr "Не вдалося запустити Claude Code: {error}"
+
+#. Translators: spoken when Claude Code is not signed in. "claude" is a
+#. command, don't translate it.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:152
+msgid ""
+"Claude Code is not signed in. Open a terminal, run claude, and sign in. Then"
+" try again."
+msgstr ""
+"Ви не ввійшли в Claude Code. Відкрийте термінал, виконайте claude і ввійдіть"
+" в обліковий запис. Потім повторіть спробу."
+
+#. Translators: spoken when the Claude plan's usage limit is reached.
+#. {details} is Claude Code's English message, which names the limit and when
+#. it resets.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:156
+#, python-brace-format
+msgid "Claude usage limit reached. {details}"
+msgstr "Досягнуто ліміту використання Claude. {details}"
+
+#. Translators: spoken after "Claude Code reported an error:" when Claude Code
+#. gives no details
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:158
+msgid "no details were given"
+msgstr "подробиці не надано"
+
+#. Translators: spoken when Claude Code reports an error. {error} is Claude
+#. Code's English message.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:160
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:195
+#: addon/globalPlugins/AIContentDescriber/claude_cli_computer.py:270
+#: addon/globalPlugins/AIContentDescriber/claude_cli_computer.py:281
+#, python-brace-format
+msgid "Claude Code reported an error: {error}"
+msgstr "Claude Code повідомив про помилку: {error}"
+
+#. Translators: spoken when the installed Claude Code is too old. "claude
+#. update" is a command, don't translate it.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:185
+#: addon/globalPlugins/AIContentDescriber/claude_cli_computer.py:276
+msgid ""
+"This version of Claude Code is too old. Open a terminal, run claude update, "
+"and try again."
+msgstr ""
+"Ця версія Claude Code застаріла. Відкрийте термінал, виконайте claude update"
+" і повторіть спробу."
+
+#. Translators: spoken when Claude Code stops without a message. {code} is its
+#. exit code.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:191
+#: addon/globalPlugins/AIContentDescriber/claude_cli_computer.py:283
+#, python-brace-format
+msgid ""
+"Claude Code stopped with exit code {code} and gave no details. Try again."
+msgstr ""
+"Claude Code завершив роботу з кодом виходу {code} без жодних подробиць. "
+"Повторіть спробу."
+
+#. Translators: spoken when Claude Code's response has no text
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:199
+msgid "Claude Code returned no text. Try again."
+msgstr "Claude Code не повернув тексту. Повторіть спробу."
+
+#. Translators: error when something tries to run Claude Code on a Windows
+#. secure screen
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:225
+msgid "Claude Code can't be used on secure screens."
+msgstr "Claude Code не можна використовувати на захищених екранах."
+
+#. Translators: spoken when Claude Code doesn't answer in time. {seconds} is
+#. the timeout setting.
+#: addon/globalPlugins/AIContentDescriber/claude_cli.py:258
+#: addon/globalPlugins/AIContentDescriber/claude_cli_computer.py:213
+#, python-brace-format
+msgid ""
+"Claude Code didn't respond within {seconds} seconds. Try again, or increase "
+"the timeout in the settings."
+msgstr ""
+"Claude Code не відповів протягом {seconds} с. Повторіть спробу або збільште "
+"час очікування в налаштуваннях."
+
+#. Translators: shown when computer control is used after its session has
+#. ended
+#: addon/globalPlugins/AIContentDescriber/claude_cli_computer.py:172
+msgid "Computer control has ended."
+msgstr "Керування комп'ютером завершено."
+
+#. Translators: added after a computer control action in the approval dialog,
+#. giving the screen
+#. coordinates of the action. For example: "left_click at (100, 200)".
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:277
+#, python-brace-format
+msgid " at ({x}, {y})"
+msgstr " у точці ({x}, {y})"
+
+#. Translators: spoken when computer control scrolls.
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:445
+msgid "Scrolling..."
+msgstr "Прокручування..."
+
+#. Translators: spoken when computer control types text. {text} is the start
+#. of
+#. the text.
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:465
+#, python-brace-format
+msgid "Typing {text}"
+msgstr "Введення тексту {text}"
+
+#. Translators: spoken when computer control waits. {wait_ms} is a number of
+#. milliseconds.
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:476
+#, python-brace-format
+msgid "Waiting for {wait_ms} milliseconds..."
+msgstr "Очікування {wait_ms} мс..."
+
+#. Translators: spoken when computer control takes a screenshot.
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:480
+msgid "Taking screenshot..."
+msgstr "Створення знімка екрана..."
+
 #. Translators: spoken when computer use maximizes the target window at the
 #. start of a session.
-#: addon/globalPlugins/AIContentDescriber/computer_use.py:681
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:688
 msgid "Window maximized"
 msgstr "Вікно розгорнуто"
+
+#. Translators: shown in the computer control dialog when a screenshot fails.
+#. {error} is the error.
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:796
+#, python-brace-format
+msgid "Screenshot failed: {error}"
+msgstr "Не вдалося зробити знімок екрана: {error}"
+
+#. Translators: shown in the computer control dialog when a request to the
+#. model fails.
+#. {error} is the error.
+#: addon/globalPlugins/AIContentDescriber/computer_use.py:827
+#, python-brace-format
+msgid "API error: {error}"
+msgstr "Помилка API: {error}"
 
 #. Translators: Title for the computer control session dialog
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:52
@@ -496,21 +646,21 @@ msgstr "Сеанс керування комп'ютером"
 #. translators: The label of the read-only multi-line history field in the
 #. conversation dialog.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:64
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:60
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:62
 msgid "&History:"
 msgstr "& Історія:"
 
 #. Translators: label of the message field in the computer control dialog
 #. translators: The label of the message field in the conversation dialog.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:69
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:65
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:67
 msgid "Enter Your Message:"
 msgstr "Введіть повідомлення:"
 
 #. Translators: the Send button in the computer control dialog
 #. translators: The label of the Send button in the conversation dialog.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:78
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:78
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:80
 msgid "&Send"
 msgstr "& Надіслати"
 
@@ -522,7 +672,7 @@ msgstr "Зберегти &вивід"
 #. Translators: the Close button in the computer control dialog
 #. Translators: The label of the Close button in the conversation dialog.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:86
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:82
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:84
 msgid "Close"
 msgstr "Закрити"
 
@@ -530,8 +680,8 @@ msgstr "Закрити"
 #. conversation dialog's history buffer. This is also spoken upon receipt of a
 #. new message.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:103
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:113
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:189
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:115
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:193
 msgid "AI:"
 msgstr "ШІ:"
 
@@ -541,8 +691,8 @@ msgstr "ШІ:"
 #. Description flow
 #. Show user message immediately
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:105
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:101
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:153
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:103
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:155
 msgid "You:"
 msgstr "Ви:"
 
@@ -577,12 +727,12 @@ msgstr "Сеанс відхилено користувачем"
 #. Translators: prompt in the save file dialog
 #. translators: The prompt in the save file dialog.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:194
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:229
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:234
 msgid "Save conversation"
 msgstr "Зберегти розмову"
 
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:195
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:230
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:235
 msgid "Text files (*.txt)|*.txt"
 msgstr "Текстові файли (*.txt) |*.txt"
 
@@ -590,12 +740,12 @@ msgstr "Текстові файли (*.txt) |*.txt"
 #. translators: The message spoken when a conversation has been saved to disk
 #. from the conversation dialog.
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:204
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:240
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:245
 msgid "Conversation saved"
 msgstr "Розмову збережено"
 
 #: addon/globalPlugins/AIContentDescriber/computer_use_dialogs.py:206
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:242
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:247
 msgid "Error saving file"
 msgstr "Помилка збереження файлу"
 
@@ -639,8 +789,18 @@ msgstr "Схвалити &один раз"
 msgid "Approve &All"
 msgstr "Схвалити &всі"
 
+#. Translators: button that cancels downloading the add-on's dependencies.
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:33
+msgid "Cancel"
+msgstr "Скасувати"
+
+#. Translators: shown while the add-on's dependencies are downloading.
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:37
+msgid "Downloading dependencies, please wait..."
+msgstr "Завантаження залежностей, зачекайте..."
+
 #. Translators: the message shown when required dependencies were not found
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:108
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:110
 msgid ""
 "Some of the dependencies required for this NVDA add-on to run are not "
 "available on your computer. Would you like to download them now? NVDA will "
@@ -652,7 +812,7 @@ msgstr ""
 
 #. Translators: the message shown when the wrong dependency versions were
 #. found
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:118
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:120
 msgid ""
 "Some of the dependencies required for this NVDA add-on to run are outdated. "
 "Would you like to try to install them now? NVDA will need to be restarted "
@@ -666,7 +826,7 @@ msgstr ""
 #. the
 #. new dependencies, asking the user whether they would like to delete the old
 #. ones
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:128
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:130
 msgid ""
 "Would you like to delete the old dependencies from the configuration? This "
 "question will be asked once. If you are running multiple versions of NVDA "
@@ -678,7 +838,7 @@ msgstr ""
 
 #. Translators: Message shown when NVDA is about to restart after the
 #. dependencies have been downloaded.
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:138
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:140
 msgid ""
 "The dependencies have been downloaded successfully. NVDA will now restart "
 "for the changes to take effect"
@@ -689,7 +849,7 @@ msgstr ""
 #. Translators: Message displayed when the dependency download from the
 #. default
 #. location failed and we are asking whether to try the mirror.
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:149
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:151
 msgid ""
 "There was an error downloading the dependencies required for this add-on to "
 "function. Would you like to try again using the mirror provided by the "
@@ -702,7 +862,7 @@ msgstr ""
 #. Translators: Message displayed when there isn't yet libraries to support
 #. the
 #. running version of NVDA.
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:159
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:161
 msgid ""
 "Unfortunately, there doesn't yet seem to be dependencies available for the "
 "running version of NVDA. Please submit an issue in our bug tracker or "
@@ -715,7 +875,7 @@ msgstr ""
 "повідомлення під час запуску."
 
 #. Translators: Message shown when dependencies fail to download.
-#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:169
+#: addon/globalPlugins/AIContentDescriber/dependency_checker.py:171
 #, python-brace-format
 msgid ""
 "Unfortunately, there was a problem downloading the dependencies required to "
@@ -725,26 +885,53 @@ msgstr ""
 " цього додатка. Щоб дізнатися більше, зверніться до журналу NVDA. {error}"
 
 #. translators: error
-#: addon/globalPlugins/AIContentDescriber/description_service.py:86
-#: addon/globalPlugins/AIContentDescriber/description_service.py:150
+#: addon/globalPlugins/AIContentDescriber/description_service.py:115
+#: addon/globalPlugins/AIContentDescriber/description_service.py:203
 msgid "error"
 msgstr "помилка"
 
 #. translators: message spoken when we can't connect (error with connection)
-#: addon/globalPlugins/AIContentDescriber/description_service.py:92
-#: addon/globalPlugins/AIContentDescriber/description_service.py:168
+#: addon/globalPlugins/AIContentDescriber/description_service.py:121
+#: addon/globalPlugins/AIContentDescriber/description_service.py:222
 msgid "error making connection"
 msgstr "помилка з’єднання"
 
 #. translators: message spoken when the connection is refused by our target
-#: addon/globalPlugins/AIContentDescriber/description_service.py:99
-#: addon/globalPlugins/AIContentDescriber/description_service.py:173
+#: addon/globalPlugins/AIContentDescriber/description_service.py:128
+#: addon/globalPlugins/AIContentDescriber/description_service.py:227
 msgid "error, connection refused by target"
 msgstr "помилка, кінцевий адресат відхилив підключення"
 
+#. Translators: Message spoken when the user attempts to describe something
+#. but
+#. they haven't yet provided an API key or base URL
+#: addon/globalPlugins/AIContentDescriber/description_service.py:332
+msgid ""
+"To describe content, you must provide an API key or base URL in the AI image"
+" describer category of the NVDA settings dialog. Please consult add-on help "
+"for more information"
+msgstr ""
+"Щоб описати вміст, ви повинні надати ключ API або базову URL-адресу у "
+"категорії \"Описувач вмісту за допомогою ШІ\" у діалозі налаштувань NVDA. "
+"Будь ласка, зверніться до довідки додатка для отримання додаткової "
+"інформації"
+
+#. Translators: error when a follow-up message is sent without an active
+#. conversation.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:448
+msgid "No active conversation. Start one first."
+msgstr "Немає активної розмови. Спочатку розпочніть її."
+
+#. Translators: spoken when the model sends back an empty description.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:833
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2031
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2534
+msgid "The model returned an empty response."
+msgstr "Модель повернула порожню відповідь."
+
 #. translators: the description for the GPT-5.4 model in the configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:770
+#: addon/globalPlugins/AIContentDescriber/description_service.py:846
 msgid ""
 "OpenAI's latest flagship model with advanced reasoning, vision, and a 400k "
 "token context window."
@@ -755,7 +942,7 @@ msgstr ""
 #. translators: the description for the GPT-5.4 mini model in the
 #. configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:782
+#: addon/globalPlugins/AIContentDescriber/description_service.py:858
 msgid ""
 "A fast, affordable variant of GPT-5.4 with vision support and a 400k token "
 "context window."
@@ -765,7 +952,7 @@ msgstr ""
 
 #. translators: the description for the GPT-5.5 model in the configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:794
+#: addon/globalPlugins/AIContentDescriber/description_service.py:870
 msgid ""
 "OpenAI's frontier model for complex professional work, with a new class of "
 "intelligence for coding, vision, and agentic tasks. Supports image input and"
@@ -778,7 +965,7 @@ msgstr ""
 
 #. translators: the description for the GPT-5.5 pro model in the configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:806
+#: addon/globalPlugins/AIContentDescriber/description_service.py:882
 msgid ""
 "A higher-compute variant of GPT-5.5 that thinks harder for smarter and more "
 "precise responses on complex, high-stakes workloads. Supports image input "
@@ -791,7 +978,7 @@ msgstr ""
 
 #. translators: the description for the GPT-6 Astra model in the configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:818
+#: addon/globalPlugins/AIContentDescriber/description_service.py:894
 msgid ""
 "OpenAI's most capable model for the most demanding work, such as complex "
 "reasoning, coding, and computer control. Supports image input and a 1M token"
@@ -804,7 +991,7 @@ msgstr ""
 
 #. translators: the description for the GPT-6.1 Sol model in the configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:830
+#: addon/globalPlugins/AIContentDescriber/description_service.py:906
 msgid ""
 "Close to GPT-6 Astra on complex work at a lower cost. Supports image input "
 "and a 1M token context window."
@@ -814,7 +1001,7 @@ msgstr ""
 
 #. translators: the description for the GPT-6.1 Terra model in the
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:842
+#: addon/globalPlugins/AIContentDescriber/description_service.py:918
 msgid ""
 "A fast, affordable GPT-6.1 model at half the price of GPT-6.1 Sol. Supports "
 "image input and a 1M token context window."
@@ -824,7 +1011,7 @@ msgstr ""
 
 #. translators: the description for the GPT-6 Luna model in the configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:854
+#: addon/globalPlugins/AIContentDescriber/description_service.py:930
 msgid ""
 "OpenAI's lowest cost GPT-6 model, for high-volume work where price matters "
 "most. Supports image input and a 1M token context window."
@@ -833,12 +1020,81 @@ msgstr ""
 "найважливіша ціна. Підтримує введення зображень та контекстне вікно розміром"
 " 1 млн токенів."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:916
+#. translators: the description for OpenRouter in the model configuration
+#. dialog
+#: addon/globalPlugins/AIContentDescriber/description_service.py:942
+msgid ""
+"Access to many AI models with one account, including free ones. Sign in to "
+"get started, or enter your own API key to use paid models."
+msgstr ""
+"Доступ до багатьох моделей ШІ, зокрема безкоштовних, з одним обліковим "
+"записом. Увійдіть, щоб почати, або введіть власний ключ API, щоб "
+"користуватися платними моделями."
+
+#. Translators: spoken when OpenRouter rejects the user's API key. Use the
+#. same
+#. names as the translated settings.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:958
+msgid ""
+"OpenRouter did not accept your API key. Open NVDA settings, AI Content "
+"Describer, Manage models, OpenRouter, and press Sign in to OpenRouter."
+msgstr ""
+"OpenRouter не прийняв ваш ключ API. Відкрийте налаштування NVDA, Описувач "
+"вмісту за допомогою ШІ, Керування моделями, OpenRouter і натисніть Увійти в "
+"OpenRouter."
+
+#. Translators: spoken when there are too many requests to a free OpenRouter
+#. model. {error} is the error from OpenRouter. The text in quotes is the name
+#. of a setting on the OpenRouter website.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:962
+#, python-brace-format
+msgid ""
+"{error}. If \"Allow free endpoints that train on request data\" is off in "
+"your OpenRouter privacy settings, turning it on may make more free models "
+"available. Free providers could then use your images and prompts to train "
+"AI."
+msgstr ""
+"{error}. Якщо в налаштуваннях конфіденційності OpenRouter вимкнено параметр "
+"\"Allow free endpoints that train on request data\", його ввімкнення може "
+"зробити доступними більше безкоштовних моделей. Тоді безкоштовні "
+"постачальники зможуть використовувати ваші зображення й запити для навчання "
+"ШІ."
+
+#. Translators: spoken when the user tries to use OpenRouter before signing
+#. in.
+#. Use the same names as the translated settings.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:968
+msgid ""
+"To use OpenRouter for free, sign in first. Open NVDA settings, AI Content "
+"Describer, Manage models, OpenRouter, and press Sign in to OpenRouter."
+msgstr ""
+"Щоб безкоштовно користуватися OpenRouter, спочатку ввійдіть. Відкрийте "
+"налаштування NVDA, Описувач вмісту за допомогою ШІ, Керування моделями, "
+"OpenRouter і натисніть Увійти в OpenRouter."
+
+#. Translators: error reported when a model reaches its token limit before it
+#. writes an answer. Use the same name as the translated Maximum tokens
+#. setting.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1004
+msgid ""
+"The model ran out of tokens before it could answer. Increase Maximum tokens "
+"or choose another model."
+msgstr ""
+"У моделі закінчилися токени, перш ніж вона змогла відповісти. Збільште "
+"Максимум токенів або виберіть іншу модель."
+
+#. Translators: error reported when a model's response has no text
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1006
+msgid "The model returned no text. Try again or choose another model."
+msgstr ""
+"Модель не повернула тексту. Повторіть спробу або виберіть іншу модель."
+
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1052
 #, python-brace-format
 msgid "Gemini encountered an error: {code}, {msg}"
 msgstr "Gemini зіткнувся з помилкою: {code}, {msg}"
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:930
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1066
 msgid ""
 "The model used all available tokens for reasoning and returned no visible "
 "response. Try increasing the max tokens setting."
@@ -848,7 +1104,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 2.5 Flash model, as shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:964
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1100
 msgid ""
 "Gemini 2.5 Flash delivers fast performance for complex tasks. Ideal for "
 "tasks like summarization, chat applications, data extraction, and "
@@ -860,7 +1116,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 2.5 Flash-Lite model, as
 #. shown in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:974
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1110
 msgid ""
 "Gemini 2.5 Flash-Lite is optimized for cost efficiency and low latency while"
 " maintaining strong performance."
@@ -870,7 +1126,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 2.5 Pro model, as shown in
 #. the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:984
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1120
 msgid ""
 "Gemini 2.5 Pro models are capable of reasoning through their thoughts before"
 " responding, resulting in enhanced performance and improved accuracy. Best "
@@ -882,7 +1138,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.1 Flash-Lite model, as
 #. shown in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:994
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1130
 msgid ""
 "Gemini 3.1 Flash-Lite is optimized for cost efficiency and low latency in "
 "high-frequency tasks."
@@ -892,7 +1148,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.1 Pro Preview model, as
 #. shown in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1004
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1140
 msgid ""
 "Gemini 3.1 Pro is Google's latest reasoning-first model for complex agentic "
 "workflows, with enhanced performance and accuracy."
@@ -903,7 +1159,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.5 Flash model, as shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1014
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1150
 msgid ""
 "Gemini 3.5 Flash is Google's latest and most capable Flash model, with "
 "faster response times and reduced latency. Ideal for tasks requiring both "
@@ -915,7 +1171,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.5 Flash-Lite model, as
 #. shown in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1024
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1160
 msgid ""
 "Gemini 3.5 Flash-Lite provides high throughput and cost efficiency for "
 "lightweight multimodal processing."
@@ -925,7 +1181,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.6 Flash model, as shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1034
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1170
 msgid ""
 "Gemini 3.6 Flash offers balanced speed and accuracy for multimodal "
 "understanding and captioning."
@@ -935,7 +1191,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.7 Flash model, as shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1044
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1180
 msgid ""
 "Gemini 3.7 Flash combines high-speed processing with advanced multimodal "
 "capabilities and visual reasoning."
@@ -945,7 +1201,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 3.8 Flash model, as shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1054
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1190
 msgid ""
 "Gemini 3.8 Flash delivers high-performance multimodal reasoning with fast "
 "response times."
@@ -955,7 +1211,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 4 Hydrogen model, as shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1064
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1200
 msgid ""
 "Gemini 4 Hydrogen is Google's fast, lower-cost Gemini 4 model for everyday "
 "tasks, with a 1M token context window."
@@ -965,7 +1221,7 @@ msgstr ""
 
 #. translators: the description for Google's Gemini 4 Argon model, as shown in
 #. the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1074
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1210
 msgid ""
 "Gemini 4 Argon is Google's frontier model for complex, multi-step work. It "
 "requires the paid tier of the Gemini API."
@@ -976,7 +1232,7 @@ msgstr ""
 #. translators: the description for Google's Gemini 4 Carbon model, as shown
 #. in
 #. the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1084
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1220
 msgid ""
 "Gemini 4 Carbon is Google's most capable model, for hard, multi-step "
 "reasoning. It thinks longer than Gemini 4 Argon, so responses are slower."
@@ -984,14 +1240,14 @@ msgstr ""
 "Gemini 4 Carbon — найпотужніша модель Google для складних багатоетапних "
 "міркувань. Вона думає довше, ніж Gemini 4 Argon, тому відповідає повільніше."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1395
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1531
 #, python-brace-format
 msgid "Claude encountered an error. {err}"
 msgstr "Claude зіткнувся з помилкою. {err}"
 
 #. translators: the description for the Claude 4.5 Sonnet model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1436
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1572
 msgid ""
 "Anthropic's Sonnet model with extended thinking and a balance of speed and "
 "intelligence."
@@ -1001,7 +1257,7 @@ msgstr ""
 
 #. translators: the description for the Claude 4.5 Opus model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1451
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1587
 msgid ""
 "Anthropic's Opus model with extended thinking, for complex reasoning and "
 "analysis tasks."
@@ -1011,7 +1267,7 @@ msgstr ""
 
 #. translators: the description for the Claude 4.6 Sonnet model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1467
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1603
 msgid ""
 "Anthropic's Sonnet model that balances speed and intelligence. Features a 1M"
 " token context window and adaptive thinking."
@@ -1021,7 +1277,7 @@ msgstr ""
 
 #. translators: the description for the Claude 4.6 Opus model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1484
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1620
 msgid ""
 "Anthropic's Opus model for agents, coding, and complex reasoning. Features a"
 " 1M token context window and adaptive thinking."
@@ -1031,7 +1287,7 @@ msgstr ""
 
 #. translators: the description for the Claude 4.7 Opus model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1501
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1637
 msgid ""
 "Anthropic's Opus model with high-resolution vision support up to 3.75MP, "
 "adaptive thinking, and a 1M token context window."
@@ -1042,7 +1298,7 @@ msgstr ""
 
 #. translators: the description for the Claude 4.8 Opus model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1519
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1655
 msgid ""
 "Anthropic's refined Opus model with the same high-resolution vision, "
 "adaptive thinking, and 1M token context window as Claude 4.7 Opus."
@@ -1053,7 +1309,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5 Sonnet model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1537
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1673
 msgid ""
 "Anthropic's fast and affordable Sonnet model with high-resolution vision, "
 "adaptive thinking, and a 1M token context window."
@@ -1064,7 +1320,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5 Opus model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1555
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1691
 msgid ""
 "Anthropic's Opus model for complex reasoning and agentic tasks. Thinks by "
 "default, with high-resolution vision and a 1M token context window."
@@ -1075,7 +1331,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5 Fable model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1573
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1709
 msgid ""
 "Anthropic's frontier model above the Opus tier, for the most demanding "
 "reasoning and vision tasks. Thinking is always on. Higher cost than Opus."
@@ -1086,7 +1342,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5.1 Fable model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1591
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1727
 msgid ""
 "Anthropic's Fable model above the Opus tier, with stronger vision and "
 "computer use than Claude 5 Fable. Thinking is always on. Higher cost than "
@@ -1098,7 +1354,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5.2 Fable model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1609
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1745
 msgid ""
 "Anthropic's most capable Fable model, for the most demanding reasoning and "
 "vision tasks. Faster and lower cost than Claude 5.1 Fable. Thinking is "
@@ -1110,7 +1366,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5.5 Haiku model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1626
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1762
 msgid ""
 "Anthropic's fast, low-cost Haiku model for quick descriptions and high-"
 "volume tasks. Thinks by default and has a 1M token context window."
@@ -1121,7 +1377,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5.5 Sonnet model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1643
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1779
 msgid ""
 "Anthropic's Sonnet model for everyday vision, coding, and agentic tasks, "
 "balancing speed and capability. Thinks by default, with high-resolution "
@@ -1134,7 +1390,7 @@ msgstr ""
 
 #. translators: the description for the Claude 5.5 Opus model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1660
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1796
 msgid ""
 "Anthropic's Opus model for complex reasoning, coding, and agentic tasks, "
 "priced below Claude 5 Opus. Thinking is always on, with high-resolution "
@@ -1145,10 +1401,50 @@ msgstr ""
 "обробку зображень з високою роздільною здатністю та контекстне вікно "
 "розміром 1 млн токенів."
 
+#. translators: the description for the Local Claude CLI service in the model
+#. configuration dialog
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1840
+msgid ""
+"Uses Claude Code installed on this computer with an existing Claude login, "
+"with no API key. Images and messages are sent online to the AI service set "
+"up in Claude Code, and your Claude plan's usage limits apply. The add-on "
+"never reads or stores your Claude login details."
+msgstr ""
+"Використовує Claude Code, встановлений на цьому комп'ютері, з наявним входом"
+" у Claude, без ключа API. Зображення й повідомлення надсилаються онлайн до "
+"сервісу ШІ, налаштованого в Claude Code, і діють ліміти використання вашого "
+"плану Claude. Додаток ніколи не читає й не зберігає ваші дані для входу в "
+"Claude."
+
+#. Translators: asks whether to continue when Claude Code would bill outside
+#. the Claude plan.
+#. {names} is a list of environment variable names, don't translate them.
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1896
+#, python-brace-format
+msgid ""
+"These environment variables are set: {names}. Claude Code will use them "
+"instead of your Claude plan, which may result in charges to another account."
+" Do you want to continue?"
+msgstr ""
+"Встановлено такі змінні середовища: {names}. Claude Code використовуватиме "
+"їх замість вашого плану Claude, через що може стягуватися плата з іншого "
+"облікового запису. Продовжити?"
+
+#. Translators: the title of the message that warns about possible charges
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1902
+msgid "Possible charges"
+msgstr "Можлива плата"
+
+#. Translators: spoken when the user chooses not to continue after the charges
+#. warning
+#: addon/globalPlugins/AIContentDescriber/description_service.py:1923
+msgid "Request canceled."
+msgstr "Запит скасовано."
+
 #. translators: the description for MistralAI's Mistral Large 4 model, as
 #. shown
 #. in the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1754
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2041
 msgid ""
 "Mistral's open-weight multimodal flagship model, with a 1M token context "
 "window."
@@ -1158,7 +1454,7 @@ msgstr ""
 
 #. translators: the description for the xAI Grok 4.3 model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1777
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2064
 msgid ""
 "xAI's recommended flagship reasoning model with a 1M token context window. "
 "Features always-on chain-of-thought reasoning and support for image input."
@@ -1171,8 +1467,8 @@ msgstr ""
 #. configuration dialog
 #. translators: the description for the xAI Grok 4.6 model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1788
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1799
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2075
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2086
 msgid ""
 "An xAI reasoning model with image input and a 500k token context window. "
 "Reasoning is always on."
@@ -1182,7 +1478,7 @@ msgstr ""
 
 #. translators: the description for the xAI Grok 4.7 model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1810
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2097
 msgid ""
 "xAI's most capable model, with image input and a 500k token context window. "
 "Reasoning is always on."
@@ -1192,7 +1488,7 @@ msgstr ""
 
 #. translators: the description for the xAI Grok 4.20 (non-reasoning) model in
 #. the model configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1821
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2108
 msgid ""
 "xAI's fast, low-cost model for instant responses without a reasoning step. "
 "Supports image input and a 1M token context window."
@@ -1202,7 +1498,7 @@ msgstr ""
 
 #. translators: the description for Moonshot AI's Kimi K3 model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1842
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2129
 msgid ""
 "Moonshot AI's flagship multimodal model, with a 1M token context window and "
 "strong reasoning across text, image, and video."
@@ -1213,7 +1509,7 @@ msgstr ""
 
 #. translators: the description for Moonshot AI's Kimi K2.6 model in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1852
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2139
 msgid ""
 "A capable Kimi multimodal model that understands both image and video input "
 "alongside text."
@@ -1222,26 +1518,26 @@ msgstr ""
 
 #. translators: the description for the Ollama model, as shown in the
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1864
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2151
 msgid "The quickest way to get up and running with large language models."
 msgstr "Найшвидший спосіб розпочати роботу з великими мовними моделями."
 
 #. translators: the message spoken in the Ollama configuration dialog upon
 #. pressing "list models", when the base URL cannot be contacted.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1882
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2169
 #, python-brace-format
 msgid "Could not contact the provided base URL. {error}"
 msgstr "Не вдалося зв’язатися із вказаною базовою URL-адресою. {error}"
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1913
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2043
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2200
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2330
 #, python-brace-format
 msgid "The response appears to be malformed. {response}"
 msgstr "Відповідь, здається, є неправильною. {response}"
 
 #. translators: the description for the LiteLLM Proxy model, as shown in the
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1947
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2234
 msgid "Access multiple AI models through a unified LiteLLM proxy server."
 msgstr ""
 "Отримати доступ до кількох моделей ШІ через уніфікований проксі-сервер "
@@ -1249,13 +1545,13 @@ msgstr ""
 
 #. translators: the message spoken in the LiteLLM configuration dialog when no
 #. base URL is provided
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1964
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2251
 msgid "Please provide a base URL first."
 msgstr "Спочатку надайте базову URL-адресу."
 
 #. translators: the message spoken in the LiteLLM configuration dialog upon
 #. pressing "list models", when the proxy cannot be contacted.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1979
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2266
 #, python-brace-format
 msgid "Could not contact the LiteLLM proxy server. {error}"
 msgstr "Не вдалося зв’язатися з проксі-сервером LiteLLM. {error}"
@@ -1263,14 +1559,14 @@ msgstr "Не вдалося зв’язатися з проксі-серверо
 #. translators: the message spoken when the LiteLLM proxy returns an
 #. unexpected
 #. response format
-#: addon/globalPlugins/AIContentDescriber/description_service.py:1990
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2277
 #, python-brace-format
 msgid "Unexpected response format from LiteLLM proxy. {error}"
 msgstr "Неочікуваний формат відповіді від проксі LiteLLM. {error}"
 
 #. translators: the description for the llama.cpp option in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2084
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2371
 msgid ""
 "llama.cpp is a state-of-the-art, open-source solution for running large language models locally and in the cloud.\n"
 "This add-on integration assumes that you have obtained llama.cpp from Github and an image capable model from Huggingface or another repository, and that a server is currently running to handle requests. Though the process for getting this working is largely a task for the user that knows what they are doing, you can find basic steps in the add-on documentation."
@@ -1278,7 +1574,7 @@ msgstr ""
 "llama.cpp - це сучасне рішення з відкритим вихідним кодом для запуску великих мовних моделей локально та у хмарі.\n"
 "Інтеграція цього додатка передбачає, що ви отримали llama.cpp з Github і модель з підтримкою зображень з Huggingface або іншого репозиторію, а також, що наразі працює сервер для обробки запитів. Хоча процес інтеграції здебільшого є завданням для користувача, який знає, що він робить, ви можете знайти основні кроки в документації до додатка."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2131
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2418
 #, python-brace-format
 msgid ""
 "Image recognition response appears to be malformed.\n"
@@ -1289,7 +1585,7 @@ msgstr ""
 
 #. translators: the description for the vivo BlueLM Vision model, as shown in
 #. the configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2165
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2452
 msgid ""
 "A multimodal model from vivo, accessed via NVDA-CN account. This service is "
 "provided by the NVDA Chinese community and requires your nvdacn.com "
@@ -1299,26 +1595,22 @@ msgstr ""
 "запис NVDA-CN. Ця послуга надається китайською спільнотою NVDA і вимагає "
 "введення ваших облікових даних для сайту nvdacn.com."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2240
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2527
 #, python-brace-format
 msgid "API Error: {error}"
 msgstr "Помилка API: {error}"
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2247
-msgid "The model returned an empty response."
-msgstr "Модель повернула порожню відповідь."
-
 #. This case is a safeguard; post() should raise an exception on failure.
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2292
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2579
 msgid "Network request failed unexpectedly."
 msgstr "Несподівана помилка мережевого запиту."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2332
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2619
 msgid "No active conversation. Please describe an image first."
 msgstr "Немає активної розмови. Спочатку опишіть зображення."
 
 #. translators: description of the Seer local vision provider
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2357
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2644
 msgid ""
 "Private, on-device image descriptions using PaliGemma2. No API key or cloud "
 "connection required. Note: this is a captioning model, prompts and follow-up"
@@ -1329,7 +1621,7 @@ msgstr ""
 "суптитрів; підказки та додаткові запитання не підтримуються. Щоб розпочати "
 "роботу, встановіть демон Seer."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2390
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2677
 msgid ""
 "Seer uses PaliGemma2 which describes images but does not support follow-up "
 "questions."
@@ -1338,7 +1630,7 @@ msgstr ""
 "додаткові запитання."
 
 #. translators: description of the Datalab Chandra 2 vision model
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2420
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2707
 msgid ""
 "Datalab Chandra 2 is a state-of-the-art vision and OCR model specialized in "
 "complex document layouts, tables, forms, handwriting, charts, and math. "
@@ -1355,48 +1647,48 @@ msgstr ""
 #. translators: message spoken when checking the status of a Datalab
 #. conversion
 #. fails
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2529
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2608
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2615
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2816
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2895
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2902
 #, python-brace-format
 msgid "Datalab API error: {error}"
 msgstr "Помилка API Datalab: {error}"
 
 #. translators: message spoken when the Datalab API returns an invalid or
 #. non-JSON response
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2539
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2826
 msgid "Invalid response received from Datalab API."
 msgstr "Від API Datalab отримано недійсну відповідь."
 
 #. translators: message spoken when a Datalab conversion request fails
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2544
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2831
 msgid "Datalab conversion request failed."
 msgstr "Не вдалося виконати запит на перетворення Datalab."
 
 #. translators: message spoken when Datalab does not return a request check
 #. URL
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2555
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2842
 msgid "No request check URL returned by Datalab."
 msgstr "Datalab не повернув URL-адресу для перевірки запиту."
 
 #. translators: message spoken when Datalab Chandra 2 conversion fails
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2564
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2630
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2851
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2917
 msgid "Datalab Chandra 2 conversion failed."
 msgstr "Не вдалося виконати перетворення Datalab Chandra 2."
 
 #. translators: message spoken when Datalab Chandra 2 returns an empty
 #. response
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2584
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2871
 msgid "No content returned from Datalab Chandra 2."
 msgstr "Datalab Chandra 2 не повернув вмісту."
 
 #. translators: message spoken when Datalab Chandra 2 conversion times out
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2635
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2922
 msgid "Datalab Chandra 2 conversion timed out."
 msgstr "Час очікування перетворення Datalab Chandra 2 вичерпано."
 
-#: addon/globalPlugins/AIContentDescriber/description_service.py:2694
+#: addon/globalPlugins/AIContentDescriber/description_service.py:2981
 msgid ""
 "Datalab Chandra 2 Convert API is specialized for OCR and document "
 "transcription, and does not support follow-up questions."
@@ -1577,170 +1869,255 @@ msgid "Failed to interface with the chosen camera"
 msgstr "Не вдалося з’єднатися з інтерфейсом вибраної камери"
 
 #. translators: the title of the model configuration dialog.
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:19
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:28
 msgid "Model configuration"
 msgstr "Конфігурація моделі"
 
 #. translators: the button in the model configuration dialog that provides
 #. information on the selected model
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:32
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:41
 msgid "About this model"
 msgstr "Про цю модель"
 
 #. Translators: The label for the API key field in the model configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:36
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:45
 msgid "API key"
 msgstr "Ключ API"
 
 #. Translators: The label for the base URL field in the model configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:40
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:49
 msgid "Base URL"
 msgstr "Базовий URL"
 
 #. Translators: The label for the model name field in the model configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:44
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:53
 msgid "Model name"
 msgstr "Назва моделі"
 
 #. Translators: The label for the list models button in the model
 #. configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:48
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:57
 msgid "List models"
 msgstr "Список моделей"
 
 #. Translators: The label for the prompt field in the model configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:52
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:61
 msgid "Prompt"
 msgstr "Підказка"
 
 #. Translators: The label for the button that resets the prompt to its default
 #. in the settings dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:54
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:63
 msgid "Reset prompt to default"
 msgstr "Скинути підказку до початкових"
 
 #. Translators: The label for the maximum tokens chooser in the model
 #. configuration dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:58
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:67
 msgid "Maximum tokens"
 msgstr "Максимум токенів"
 
 #. Translators: The label for the effort chooser in the model configuration
 #. dialog. Effort controls how much the model thinks before answering.
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:62
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:71
 msgid "Effort"
 msgstr "Зусилля"
 
 #. Translators: The label for the timeout chooser in the model configuration
 #. dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:66
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:75
 msgid "Seconds to wait for a response before timing out"
 msgstr "Секунди очікування відповіді перед закінченням часу очікування"
 
 #. translators: the title for the about model message box
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:118
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:127
 msgid "About model"
 msgstr "Про модель"
 
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:135
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:144
 msgid "No models were found. Please install one, then try again."
 msgstr ""
 "Не знайдено жодної моделі. Будь ласка, встановіть одну з них, а потім "
 "спробуйте ще раз."
 
 #. Translators: the label for the list models dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:144
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:153
 msgid "Select a model"
 msgstr "Вибрати модель"
 
 #. Translators: Label of the model combo box in the choose model dialog
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:152
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:161
 msgid "Model:"
 msgstr "Модель:"
 
+#. Translators: the title of the dialog shown while the user signs in to
+#. OpenRouter in the web browser
+#. Translators: the button in the model configuration dialog that signs in to
+#. OpenRouter using the web browser
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:243
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:298
+msgid "Sign in to OpenRouter"
+msgstr "Увійти в OpenRouter"
+
+#. Translators: shown while the user signs in to OpenRouter in the web
+#. browser.
+#. Authorize is a button on the OpenRouter website.
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:249
+msgid ""
+"Your browser opened OpenRouter. Sign in, then choose Authorize. NVDA will "
+"continue when you are done."
+msgstr ""
+"У браузері відкрито OpenRouter. Увійдіть, а потім виберіть Authorize. NVDA "
+"продовжить, коли ви завершите."
+
+#. Translators: error reported when the add-on cannot open the web browser
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:260
+msgid "The browser could not be opened."
+msgstr "Не вдалося відкрити браузер."
+
+#. Translators: spoken when the user does not authorize the add-on on the
+#. OpenRouter website
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:271
+msgid "Sign-in was not completed."
+msgstr "Вхід не завершено."
+
+#. Translators: shown before the browser opens so that the user can sign in to
+#. OpenRouter
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:314
+msgid ""
+"Free providers may use your images to train AI. You can change this in your "
+"OpenRouter privacy settings."
+msgstr ""
+"Безкоштовні постачальники можуть використовувати ваші зображення для "
+"навчання ШІ. Це можна змінити в налаштуваннях конфіденційності OpenRouter."
+
+#. Translators: the title of the privacy notice shown before signing in to
+#. OpenRouter
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:316
+msgid "OpenRouter privacy"
+msgstr "Конфіденційність OpenRouter"
+
+#. Translators: spoken after the user signs in to OpenRouter
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:338
+msgid "Signed in to OpenRouter."
+msgstr "Ви ввійшли в OpenRouter."
+
+#. Translators: spoken when signing in to OpenRouter fails. {error} is the
+#. reason.
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:342
+#, python-brace-format
+msgid "Could not sign in to OpenRouter. {error}"
+msgstr "Не вдалося ввійти в OpenRouter. {error}"
+
+#. Translators: spoken while the add-on downloads the list of OpenRouter
+#. models
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:350
+msgid "Loading models..."
+msgstr "Завантаження моделей..."
+
+#. Translators: spoken when the list of OpenRouter models cannot be downloaded
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:368
+msgid ""
+"The models could not be loaded. Check your internet connection and try "
+"again."
+msgstr ""
+"Не вдалося завантажити моделі. Перевірте з'єднання з інтернетом і повторіть "
+"спробу."
+
+#. Translators: spoken when OpenRouter has no models that can describe images
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:371
+msgid "No models were found."
+msgstr "Моделей не знайдено."
+
 #. Translators: The label for the NVDA-CN username field.
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:346
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:483
 msgid "NVDA-CN Username"
 msgstr "Ім'я користувача NVDA-CN"
 
 #. Translators: The label for the NVDA-CN password field.
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:348
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:485
 msgid "NVDA-CN Password"
 msgstr "Пароль NVDA-CN"
 
 #. Translators: Requires installation
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:367
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:397
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:504
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:534
 msgid " (requires installation)"
 msgstr " (потребує встановлення)"
 
 #. Translators: Marks a model as unstable
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:383
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:520
 msgid " (unstable)"
 msgstr " (нестабільна)"
 
+#. Translators: the label for the Claude Code path field in the Local Claude
+#. CLI settings
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:639
+msgid "Claude Code path (leave empty to find it automatically)"
+msgstr "Шлях до Claude Code (залиште порожнім для автоматичного пошуку)"
+
 #. Translators: The label for the processing mode chooser for Datalab Chandra
 #. 2
-#: addon/globalPlugins/AIContentDescriber/model_configuration.py:575
+#: addon/globalPlugins/AIContentDescriber/model_configuration.py:749
 msgid "Processing mode"
 msgstr "Режим обробки"
 
 #. Translators: Default title for the multimodal conversation dialog
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:22
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:24
 #, python-brace-format
 msgid "AI Conversation - {model}"
 msgstr "Розмова зі ШІ - {model}"
 
 #. translators: The label of the read-only image field in the conversation
 #. dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:37
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:39
 msgid "Image:"
 msgstr "Зображення:"
 
 #. translators: The label of the Browse button in the conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:46
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:48
 msgid "&Browse"
 msgstr "&Огляд"
 
 #. translators: The label of the Delete button in the conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:50
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:52
 msgid "&Delete"
 msgstr "& Видалити"
 
 #. Translators: the include original image checkbox in the conversation
 #. dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:55
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:57
 msgid "Include original image in context"
 msgstr "Включити оригінальне зображення в контекст"
 
 #. translators: The label of the options button in the conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:74
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:76
 msgid "&Options"
 msgstr "&Дії"
 
 #. translators: Value placed in the read-only image field when the original
 #. image has been added to the chat in the conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:107
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:109
 msgid "Original image (from initial description)"
 msgstr "Оригінальне зображення (з початкового опису)"
 
 #. translators: Value placed in the read-only image field of the conversation
 #. dialog when a new image has been attached.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:110
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:112
 msgid "Image attached"
 msgstr "Прикріплене зображення"
 
 #. translators: The prompt to choose an image in the file dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:123
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:125
 msgid "Choose an image"
 msgstr "Вибрати зображення"
 
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:124
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:126
 msgid ""
 "Image files "
 "(*.jpg;*.jpeg;*.png;*.gif;*.webp)|*.jpg;*.jpeg;*.png;*.gif;*.webp"
@@ -1751,53 +2128,72 @@ msgstr ""
 #. Show thinking indicator
 #. translators: The message shown in the multi-line read-only history field
 #. when the AI is processing the user's input.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:158
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:185
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:160
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:189
 msgid "AI: (thinking...)"
 msgstr "ШІ: (розмірковує...)"
 
 #. This shouldn't happen, but handle gracefully
 #. translators: Message spoken when there is no active conversation in the
 #. conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:170
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:172
 msgid "No active conversation. Please restart the dialog."
 msgstr "Немає активної розмови. Будь ласка, перезапустіть діалог."
 
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:199
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:200
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:203
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:205
 msgid "Error:"
 msgstr "Помилка:"
 
 #. translators: The clear conversation option under options in the
 #. conversation
 #. dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:208
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:213
 msgid "&Clear Conversation"
 msgstr "&Очистити розмову"
 
 #. translators: The save output to file option under options in the
 #. conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:211
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:216
 msgid "&Save Output to File"
 msgstr "&Зберегти результат у файл"
 
 #. translators: Message spoken when the conversation has been cleared in the
 #. conversation dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:222
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:227
 msgid "Conversation cleared"
 msgstr "Розмову очищено"
 
 #. translators: The body of the yes/no dialog asking the user whether they
 #. would like to attach the image they just described to the open
 #. conversation.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:262
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:267
 msgid "Would you like to attach this image to the current conversation?"
 msgstr "Бажаєте прикріпити це зображення до поточної розмови?"
 
 #. translators: The title of the attach image yes/no dialog.
-#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:264
+#: addon/globalPlugins/AIContentDescriber/multimodal_input.py:269
 msgid "Attach Image"
 msgstr "Прикріпити зображення"
+
+#. Translators: error reported when OpenRouter accepts the sign-in but does
+#. not
+#. return an API key
+#: addon/globalPlugins/AIContentDescriber/openrouter_auth.py:66
+msgid "OpenRouter did not return an API key."
+msgstr "OpenRouter не повернув ключ API."
+
+#. Translators: shown in the web browser after the user authorizes the add-on
+#. on the OpenRouter website
+#: addon/globalPlugins/AIContentDescriber/openrouter_auth.py:80
+msgid "You can close this tab and return to NVDA."
+msgstr "Можете закрити цю вкладку й повернутися до NVDA."
+
+#. Translators: shown in the web browser when the user does not authorize the
+#. add-on on the OpenRouter website
+#: addon/globalPlugins/AIContentDescriber/openrouter_auth.py:83
+msgid "Sign-in was not completed. You can close this tab and return to NVDA."
+msgstr "Вхід не завершено. Можете закрити цю вкладку й повернутися до NVDA."
 
 #. Translators: message spoken when fetching a UI description
 #: addon/globalPlugins/AIContentDescriber/ui_viewer.py:77
@@ -1821,11 +2217,24 @@ msgstr "Опис інтерфейсу не отримано"
 msgid "Error describing UI"
 msgstr "Помилка опису інтерфейсу"
 
+#. Translators: error from the NVDACN sign-in service used by vivo.
+#. {error} is the message from the service and {code} is its error code.
+#: addon/globalPlugins/AIContentDescriber/vivo_auth.py:71
+#, python-brace-format
+msgid "NVDACN API Error: {error} (Code: {code})"
+msgstr "Помилка API NVDACN: {error} (код: {code})"
+
+#. If all attempts fail, raise the last captured network exception.
+#. Translators: error when the add-on cannot reach the NVDACN sign-in service
+#. used by vivo.
+#: addon/globalPlugins/AIContentDescriber/vivo_auth.py:86
+msgid "NVDACN API connection failed after 3 attempts"
+msgstr "Не вдалося під'єднатися до API NVDACN після 3 спроб"
+
 #. Add-on description
 #. Translators: Long description to be shown for this add-on on add-on
 #. information from add-ons manager
 #: buildVars.py:26
-#, fuzzy
 msgid ""
 "This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.\n"
 "Content descriptions may not always be completely accurate or reflect real-world information.\n"
@@ -1835,315 +2244,4 @@ msgstr ""
 "Цей додаток дозволяє описувати елемент у фокусі, об'єкт навігатора або весь екран за допомогою популярних моделей штучного інтелекту для обробки зображень, зокрема OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, локальних варіантів, таких як Ollama/llama.cpp/LiteLLM, та інших. Він також підтримує додаткові питання щодо будь-якого опису, знімки з камери, зображення з буфера обміну та визначення положення обличчя за допомогою підключеної камери.\n"
 "Описи вмісту не завжди можуть бути абсолютно точними або відображати реальну інформацію.\n"
 "Натисніть NVDA+shift+i, щоб викликати меню вибору того, що описати, NVDA+shift+u, щоб описати об'єкт навігатора, NVDA+shift+y для зображення в буфері обміну або NVDA+alt+c, щоб поставити додаткові питання про останній опис. Інші комбінації клавіш доступні в діалозі жестів вводу.\n"
-"Щоб використовувати інші моделі, отримайте ключ API на сайті постачальника, а потім введіть його в категорії \"Описувач вмісту за допомогою ШІ\" в діалозі налаштувань NVDA. Докладніше дивіться в документації додатка."
-
-#~ msgid ""
-#~ "The GPT4 model from OpenAI, previewed with vision capabilities. As of April "
-#~ "2024,  this model has been superseded by GPT4 turbo which has consistently "
-#~ "achieved better metrics in tasks involving visual understanding."
-#~ msgstr ""
-#~ "Модель GPT4 від OpenAI, представлена з можливостями сприйняття образів. "
-#~ "Станом на квітень 2024 року, цю модель замінила модель GPT4 Turbo, яка "
-#~ "показала кращі результати у завданнях, що вимагають розуміння візуальної "
-#~ "інформації."
-
-#~ msgid "Anthropic's most powerful model for highly complex tasks."
-#~ msgstr "Потужна модель Anthropic для надскладних завдань."
-
-#~ msgid ""
-#~ "Anthropic's fastest and most compact model for near-instant responsiveness"
-#~ msgstr ""
-#~ "Найшвидша та найкомпактніша модель Anthropic для майже миттєвої реакції"
-
-#~ msgid ""
-#~ "Anthropic's improvement over Claude 3 sonnet, this model features enhanced "
-#~ "reasoning capabilities relative to its predecessor."
-#~ msgstr ""
-#~ "Удосконалення Antropic над Claude 3 Sonnet, ця модель має покращені "
-#~ "можливості міркувань відносно свого попередника."
-
-#~ msgid ""
-#~ "Anthropic's next generation fastest model with improved reasoning across "
-#~ "every skill set. Surpasses Claude 3 Opus on many benchmarks while "
-#~ "maintaining speed and cost-effectiveness."
-#~ msgstr ""
-#~ "Найшвидша модель нового покоління від Anthropic із вдосконаленими "
-#~ "можливостями міркування в усіх сферах. Перевершує Claude 3 Opus за багатьма "
-#~ "тестами, зберігаючи при цьому швидкість і економічну ефективність."
-
-#~ msgid ""
-#~ "Anthropic's upgraded Claude 3.5 Sonnet with significant improvements in "
-#~ "coding and computer use capabilities. Features enhanced reasoning and the "
-#~ "ability to interact with computer interfaces."
-#~ msgstr ""
-#~ "Оновлена версія Claude 3.5 Sonnet від Anthropic, що відрізняється значним "
-#~ "вдосконаленням у сфері програмування та роботи з комп’ютером. "
-#~ "Характеризується покращеними можливостями міркування та здатністю "
-#~ "взаємодіяти з комп’ютерними інтерфейсами."
-
-#~ msgid ""
-#~ "Anthropic's most intelligent model to date and the first hybrid reasoning "
-#~ "model. Features extended thinking capabilities for complex problem-solving "
-#~ "with step-by-step reasoning."
-#~ msgstr ""
-#~ "Найрозумніша на сьогодні модель компанії Anthropic і перша гібридна модель "
-#~ "міркування. Має розширені можливості мислення для вирішення складних завдань"
-#~ " із покроковим міркуванням."
-
-#~ msgid "Google's Gemini 1.5 flash model with vision capabilities."
-#~ msgstr ""
-#~ "Google's Gemini 1.5 – модель штучного інтелекту з можливостями аналізу "
-#~ "зображень."
-
-#~ msgid ""
-#~ "Gemini 1.5 Flash-8B is a small model designed for high volume and lower "
-#~ "intelligence tasks."
-#~ msgstr ""
-#~ "Gemini 1.5 Flash-8B - невелика модель, призначена для великих обсягів даних "
-#~ "і завдань з низьким рівнем інтелекту."
-
-#~ msgid ""
-#~ "Gemini 1.5 Pro is a mid-size multimodal model that is optimized for a wide-"
-#~ "range of complex reasoning tasks requiring more intelligence. 1.5 Pro can "
-#~ "process large amounts of data at once."
-#~ msgstr ""
-#~ "Gemini 1.5 Pro - це середня мультимодальна модель, оптимізована для широкого"
-#~ " спектру складних завдань, що потребують вищого рівня інтелекту. 1.5 Pro "
-#~ "може обробляти великі обсяги даних одночасно."
-
-#~ msgid ""
-#~ "Gemini 2.0 Flash delivers next-gen features and improved capabilities, "
-#~ "including superior speed, native tool use, multimodal generation, and a 1M "
-#~ "token context window."
-#~ msgstr ""
-#~ "Gemini 2.0 Flash надає функції нового покоління та покращені можливості, "
-#~ "включаючи чудову швидкість, використання власних інструментів, "
-#~ "мультимодальну генерацію та контекстне вікно на 1 мільйон токенів."
-
-#~ msgid ""
-#~ "Gemini 2.0 Flash lite preview is a Gemini 2.0 Flash model optimized for cost"
-#~ " efficiency and low latency. Outperforms 1.5 Flash on the majority of "
-#~ "benchmarks, at the same speed and cost."
-#~ msgstr ""
-#~ "Gemini 2.0 Flash lite preview - це модель Gemini 2.0 Flash, оптимізована для"
-#~ " економічної ефективності та низької затримки. Показує кращі результати, ніж"
-#~ " 1.5 Flash, за більшістю тестів при тій самій швидкості та вартості."
-
-#~ msgid ""
-#~ "The next generation of the original GPT4 vision preview, with enhanced "
-#~ "quality and understanding. This model will soon be deprecated so we "
-#~ "recommend switching to GPT-4o."
-#~ msgstr ""
-#~ "Нове покоління попередньої версії GPT-4 Vision з покращеною якістю та "
-#~ "розумінням. Ця модель незабаром буде виведена з експлуатації, тому ми "
-#~ "рекомендуємо перейти на GPT-4o."
-
-#~ msgid ""
-#~ "OpenAI's first fully multimodal model, released in May 2024. This model has "
-#~ "the same high intelligence as GPT4 and GPT4 turbo, but is much more "
-#~ "efficient, able to generate text at twice the speed and at half the cost."
-#~ msgstr ""
-#~ "Перша повністю мультимодальна модель OpenAI, випущена в травні 2024 року. Ця"
-#~ " модель має такий самий високий інтелект, як GPT4 і GPT4 turbo, але набагато"
-#~ " ефективніша, здатна генерувати текст удвічі швидше і вдвічі дешевше."
-
-#~ msgid ""
-#~ "GPT-4.1 excels at instruction following and tool calling, with broad "
-#~ "knowledge across domains. It features a 1M token context window, and low "
-#~ "latency without a reasoning step."
-#~ msgstr ""
-#~ "GPT-4.1 чудово справляється з виконанням інструкцій та запуском "
-#~ "інструментів, володіючи широкими знаннями в різних галузях. Він має "
-#~ "контекстне вікно розміром 1 млн токенів та низьку затримку без етапу "
-#~ "міркування."
-
-#~ msgid ""
-#~ "A smaller, faster variant of GPT-4.1 with strong instruction following and a"
-#~ " 1M token context window at reduced cost."
-#~ msgstr ""
-#~ "Менший та швидший варіант GPT-4.1, що відрізняється високою здатністю до "
-#~ "виконання інструкцій та контекстним вікном розміром 1 млн токенів за "
-#~ "зниженою ціною."
-
-#~ msgid ""
-#~ "The smallest and most affordable GPT-4.1 variant, optimized for fast "
-#~ "responses with a 1M token context window."
-#~ msgstr ""
-#~ "Найменший і найдоступніший варіант GPT-4.1, оптимізований для швидких "
-#~ "відповідей із контекстним вікном розміром 1 млн токенів."
-
-#~ msgid ""
-#~ "A fast, cost-efficient variant of GPT-5 with vision support and a 400k token"
-#~ " context window."
-#~ msgstr ""
-#~ "Швидкий та економічно вигідний варіант GPT-5 із підтримкою обробки зображень"
-#~ " та контекстним вікном розміром 400 тис. токенів."
-
-#~ msgid ""
-#~ "The smallest GPT-5 variant, offering vision capabilities at the lowest cost."
-#~ msgstr ""
-#~ "Найменший варіант GPT-5, що забезпечує функції обробки зображень за "
-#~ "найнижчою ціною."
-
-#~ msgid "GPT-5 model used in ChatGPT"
-#~ msgstr "Модель GPT-5 використовується в ChatGPT"
-
-#~ msgid ""
-#~ "The smallest and cheapest GPT-5.4 variant with vision capabilities and a "
-#~ "400k token context window."
-#~ msgstr ""
-#~ "Найменший і найдешевший варіант GPT-5.4 з функціями обробки зображень та "
-#~ "контекстним вікном розміром 400 тис. токенів."
-
-#~ msgid ""
-#~ "Released in April 2025, o3 is a well-rounded and powerful model across "
-#~ "domains. It sets a new standard for math, science, coding, and visual "
-#~ "reasoning tasks. It also excels at technical writing and instruction-"
-#~ "following. Use it to think through multi-step problems that involve analysis"
-#~ " across text, code, and images."
-#~ msgstr ""
-#~ "Випущена у квітні 2025 року, o3 — це універсальна та потужна модель, яка "
-#~ "ефективно працює в різних сферах. Вона встановлює нові стандарти у вирішенні"
-#~ " завдань з математики, природничих наук, програмування та візуального "
-#~ "мислення. Вона також чудово справляється з технічним письмом та виконанням "
-#~ "інструкцій. Використовуйте її для вирішення багатоетапних завдань, що "
-#~ "вимагають аналізу тексту, коду та зображень."
-
-#~ msgid ""
-#~ "Released in June 2025, O3 pro is an upgraded version of O3. It is designed "
-#~ "to think longer and provide the most reliable responses. Because o3-pro has "
-#~ "access to tools, responses typically take longer than o1-pro to complete. We"
-#~ " recommend using it for challenging questions where reliability matters more"
-#~ " than speed, and waiting a few minutes is worth the tradeoff. Do not forget "
-#~ "to tweak the timeout setting."
-#~ msgstr ""
-#~ "Випущений у червні 2025 року, O3 pro є вдосконаленою версією O3. Він "
-#~ "розроблений для більш тривалого аналізу та надання найнадійніших відповідей."
-#~ " Оскільки O3 pro має доступ до додаткових інструментів, формування "
-#~ "відповідей зазвичай займає більше часу, ніж у O1 pro. Ми рекомендуємо "
-#~ "використовувати його для складних запитань, де надійність важливіша за "
-#~ "швидкість, і кілька хвилин очікування є виправданим компромісом. Не забудьте"
-#~ " налаштувати параметри часу очікування."
-
-#~ msgid ""
-#~ "Released in January 2025, this powerful and fast model advances the "
-#~ "boundaries of what small models can achieve, delivering exceptional STEM "
-#~ "capabilities with particular strength in science, math, and coding all while"
-#~ " maintaining the low cost and reduced latency of OpenAI o1-mini."
-#~ msgstr ""
-#~ "Ця потужна та швидка модель, випущена в січні 2025 року, розширює межі "
-#~ "можливостей невеликих моделей, забезпечуючи виняткові можливості в галузі "
-#~ "STEM, зокрема в науці, математиці та програмуванні, при цьому зберігаючи "
-#~ "низьку вартість та низьку затримку, характерні для OpenAI o1-mini."
-
-#~ msgid ""
-#~ "Released in April 2025, o4-mini is a smaller model optimized for fast, cost-"
-#~ "efficient reasoning. It achieves remarkable performance for its size and "
-#~ "cost, particularly in math, coding, and visual tasks. It has been shown to "
-#~ "outperform O3 mini and supports significantly higher usage limits than o3, "
-#~ "making it a strong high-volume, high-throughput option for questions that "
-#~ "benefit from reasoning. Do not forget to tweak the timeout setting."
-#~ msgstr ""
-#~ "Випущена у квітні 2025 року, o4-mini — це компактніша модель, оптимізована "
-#~ "для швидкого та економічно ефективного логічного міркування. Вона демонструє"
-#~ " вражаючу продуктивність з огляду на свої розміри та вартість, особливо у "
-#~ "математичних, програмістських та візуальних завданнях. Доведено, що вона "
-#~ "перевершує O3 mini та підтримує значно вищі ліміти використання, ніж o3, що "
-#~ "робить її потужним рішенням для обробки великих обсягів запитів із високою "
-#~ "пропускною здатністю, де логічне міркування є перевагою. Не забудьте "
-#~ "налаштувати параметр часу очікування."
-
-#~ msgid ""
-#~ "Gemini 3 Flash is Google's latest multimodal model with strong vision and "
-#~ "agentic capabilities. Supports text, image, video, audio, and PDF input with"
-#~ " a 1M token context window."
-#~ msgstr ""
-#~ "Gemini 3 Flash — це найновіша мультимодальна модель від Google, що "
-#~ "відрізняється потужними можливостями в галузі обробки зображень та агентних "
-#~ "функцій. Модель підтримує введення тексту, зображень, відео, аудіо та PDF-"
-#~ "файлів із контекстним вікном розміром 1 млн токенів."
-
-#~ msgid ""
-#~ "Gemini 3.1 Flash-Lite is the most cost-efficient model in the Gemini 3 "
-#~ "series, designed for high volume tasks."
-#~ msgstr ""
-#~ "Gemini 3.1 Flash-Lite — це найекономніша модель у серії Gemini 3, призначена"
-#~ " для виконання великих завдань."
-
-#~ msgid ""
-#~ "Anthropic's high-performance model with exceptional reasoning and "
-#~ "efficiency. Significant upgrade to Claude Sonnet 3.7 with superior coding "
-#~ "and enhanced instruction following."
-#~ msgstr ""
-#~ "Високопродуктивна модель від Anthropic, що відрізняється винятковими "
-#~ "можливостями міркування та високою ефективністю. Значне оновлення моделі "
-#~ "Claude Sonnet 3.7, що забезпечує вищу якість кодування та покращене "
-#~ "виконання інструкцій."
-
-#~ msgid ""
-#~ "Anthropic's most capable and intelligent model yet. Sets new standards in "
-#~ "complex reasoning and advanced coding with sustained performance on long-"
-#~ "running tasks requiring focused effort."
-#~ msgstr ""
-#~ "Найпотужніша та найрозумніша модель компанії Anthropic на сьогодні. Вона "
-#~ "встановлює нові стандарти у сфері складного міркування та просунутого "
-#~ "програмування, демонструючи стабільну продуктивність під час виконання "
-#~ "тривалих завдань, що вимагають зосереджених зусиль."
-
-#~ msgid ""
-#~ "Anthropic's fastest model with near-frontier intelligence and extended "
-#~ "thinking support."
-#~ msgstr ""
-#~ "Найшвидша модель компанії Anthropic, що володіє інтелектом, близьким до межі"
-#~ " можливостей, та розширеною підтримкою мислення."
-
-#~ msgid ""
-#~ "Anthropic's most intelligent model for building agents and coding. Features "
-#~ "a 1M token context window, extended thinking, and exceptional reasoning."
-#~ msgstr ""
-#~ "Найрозумніша модель компанії Anthropic для створення агентів та "
-#~ "програмування. Має контекстне вікно розміром 1 млн токенів, розширені "
-#~ "можливості мислення та виняткову здатність до міркування."
-
-#~ msgid ""
-#~ "MistralAI's multimodal image LLM, achieving state-of-the-art results on "
-#~ "MathVista, DocVQA, VQAv2 and other benchmarks."
-#~ msgstr ""
-#~ "MistralAI - мультимодальний LLM для роботи з зображеннями, що досягає "
-#~ "найсучасніших результатів на MathVista, DocVQA, VQAv2 та інших бенчмарках."
-
-#~ msgid ""
-#~ "xAI's flagship multimodal model with advanced reasoning capabilities. Excels"
-#~ " at enterprise tasks like data extraction, programming, and text "
-#~ "summarization with superior domain knowledge in finance, healthcare, law, "
-#~ "and science."
-#~ msgstr ""
-#~ "Флагманська мультимодальна модель xAI з розширеними можливостями логічного "
-#~ "мислення. Відрізняється високою ефективністю у виконанні корпоративних "
-#~ "завдань, таких як вилучення даних, програмування та узагальнення текстів, "
-#~ "завдяки глибоким галузевим знанням у сферах фінансів, охорони здоров’я, "
-#~ "права та науки."
-
-#~ msgid ""
-#~ "xAI's flagship multimodal reasoning model. Supports image input and excels "
-#~ "at complex reasoning, math, science, and visual tasks."
-#~ msgstr ""
-#~ "Флагманська мультимодальна модель xAI для логічного міркування. Підтримує "
-#~ "введення зображень і демонструє високу ефективність у вирішенні складних "
-#~ "логічних задач, а також у математиці, науці та візуальних завданнях."
-
-#~ msgid ""
-#~ "xAI's cost-efficient multimodal reasoning model with a 2M token context "
-#~ "window. Achieves performance comparable to Grok 4 with 40% fewer thinking "
-#~ "tokens on average."
-#~ msgstr ""
-#~ "Економічно ефективна мультимодальна модель міркування від xAI з контекстним "
-#~ "вікном розміром 2 млн токенів. Забезпечує продуктивність, порівнянну з Grok "
-#~ "4, при цьому в середньому використовуючи на 40 % менше токенів міркування."
-
-#~ msgid ""
-#~ "A Kimi multimodal model with image and text understanding, well suited to "
-#~ "describing pictures and reading text within them."
-#~ msgstr ""
-#~ "Мультимодальна модель Kimi з розпізнаванням зображень і тексту, добре "
-#~ "підходить для опису зображень і читання тексту на них."
+"Щоб отримувати описи безкоштовно, увійдіть в OpenRouter у налаштуваннях додатка. Щоб використовувати інші хмарні моделі, отримайте ключ API на сайті постачальника, а потім введіть його в категорії \"Описувач вмісту за допомогою ШІ\" в діалозі налаштувань NVDA. Докладніше дивіться в документації додатка."
