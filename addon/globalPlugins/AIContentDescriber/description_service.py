@@ -2990,6 +2990,8 @@ class DatalabChandra2(BaseDescriptionService):
 
 
 models = [
+	# Free
+	OpenRouter(),
 	# OpenAI
 	GPT54(),
 	GPT54Mini(),
@@ -3044,8 +3046,6 @@ models = [
 	VivoBlueLMVision(),
 	# Datalab
 	DatalabChandra2(),
-	# Free
-	OpenRouter(),
 	# Local / self-hosted
 	Ollama(),
 	Seer(),
