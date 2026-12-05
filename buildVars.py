@@ -23,10 +23,10 @@ addon_info = {
 	"addon_summary": _("AI Content Describer"),
 	# Add-on description
 	# Translators: Long description to be shown for this add-on on add-on information from add-ons manager
-	"addon_description": _("""This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. It also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.
+	"addon_description": _("""This add-on makes it possible to describe the focused control, navigator object, or entire screen using popular AI vision models including OpenAI GPT, Google Gemini, Anthropic Claude, xAI Grok, Mistral, local options like Ollama/llama.cpp/LiteLLM, and more. Supported models can also control the active application with the mouse and keyboard to complete a task that you describe. The add-on also supports follow-up questions on any description, camera snapshots, clipboard images, and face positioning via a connected camera.
 Content descriptions may not always be completely accurate or reflect real-world information.
-Press NVDA+shift+i to pop up a menu for choosing what to describe, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.
-For free descriptions, sign in to OpenRouter from the add-on's settings. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."""),
+Press NVDA+shift+i to pop up a menu for choosing what to describe or to start computer control, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.
+For free descriptions, sign in to OpenRouter from the add-on's settings. If Claude Code is installed, you can use your Claude login instead of an API key. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."""),
 	# version
 	"addon_version": "2026.11.17",
 	# Author(s)
