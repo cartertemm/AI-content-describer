@@ -2992,6 +2992,8 @@ class DatalabChandra2(BaseDescriptionService):
 models = [
 	# Free
 	OpenRouter(),
+	# Claude Code login
+	ClaudeCodeCLI(),
 	# OpenAI
 	GPT54(),
 	GPT54Mini(),
@@ -3016,7 +3018,6 @@ models = [
 	Claude5Fable(),
 	Claude5_1Fable(),
 	Claude5_2Fable(),
-	ClaudeCodeCLI(),
 	# Google
 	Gemini2_5Flash(),
 	Gemini2_5FlashLite(),
