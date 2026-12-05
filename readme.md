@@ -1,18 +1,20 @@
 # AI Content Describer for NVDA
 
-This add-on makes it possible to obtain detailed descriptions for images, user interface controls, and other visually inaccessible content.
+This add-on makes it possible to obtain detailed descriptions for images, user interface controls, and other visually inaccessible content. It can also control the active application for you, using the mouse and keyboard to complete tasks that are hard or impossible to do with a screen reader.
 
 Leveraging the multimodal capabilities of advanced AI models and computer vision algorithms, we aim to deliver best-in-class content descriptions and increase independence overall. For more information about the underlying models, refer to the corresponding section of this document.
 
 ## Features
 
 * Describe the focus object, navigator object, entire screen, or snap a photo from the onboard camera
+* Control the computer: describe a task, and a supported model operates the active application with the mouse and keyboard while you follow along. See [Computer use](#computer-use)
 * Describe any image that has been copied to the clipboard, be it a picture from an email or a path in windows explorer
 * Copy an image of the focus object, navigator object, or entire screen to the clipboard, to paste into other apps
 * Indicate whether the user's face is positioned at the center of the frame using computer vision algorithms (does not require paid API access)
-* Use supported models to control the active application with mouse and keyboard actions for potentially inaccessible tasks
-* Free image descriptions after you sign in to OpenRouter, with no API key to copy. You can also use your own API keys for more models
-* Supports multiple providers (OpenRouter with free models, OpenAI's GPT, Google's Gemini, Mistral Large 4, Anthropic's Claude, xAI's Grok, Moonshot AI's Kimi, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy, and Seer)
+* Free image descriptions after you sign in to OpenRouter, with no API key to copy
+* If Claude Code is installed, use the Claude login you already have for descriptions and computer control, no API key required
+* Use your own API keys for more models
+* Supports multiple providers (OpenRouter with free models, Claude Code with your Claude login, OpenAI's GPT, Google's Gemini, Mistral Large 4, Anthropic's Claude, xAI's Grok, Moonshot AI's Kimi, vivo BlueLM Vision via NVDA-CN, Datalab Chandra 2, Ollama, llama.cpp, LiteLLM Proxy, and Seer)
 * Supports a wide variety of formats including PNG (.png), JPEG (.jpeg and .jpg), WEBP (.webp), and non-animated GIF (.gif)
 * Optionally caches responses to preserve API quota
 * For advanced use, customize the prompt and token count to tailor information to your needs
