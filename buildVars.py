@@ -28,7 +28,7 @@ Content descriptions may not always be completely accurate or reflect real-world
 Press NVDA+shift+i to pop up a menu for choosing what to describe or to start computer control, NVDA+shift+u to describe the navigator object, NVDA+shift+y for an image on the clipboard, or NVDA+alt+c to ask follow-up questions about the last description. Other keystrokes are available from the input gestures dialog.
 For free descriptions, sign in to OpenRouter from the add-on's settings. If Claude Code is installed, you can use your Claude login instead of an API key. To use other cloud models, visit the provider's website to obtain an API key, then enter it under the AI Content Describer category in NVDA's settings dialog. See the add-on documentation for more information."""),
 	# version
-	"addon_version": "2026.11.17",
+	"addon_version": "2026.12.05",
 	# Author(s)
 	"addon_author": "Carter Temm <carter@ctemm.me> and various translators",
 	# URL for the add-on documentation support
