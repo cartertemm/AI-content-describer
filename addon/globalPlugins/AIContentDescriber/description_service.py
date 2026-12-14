@@ -2452,7 +2452,7 @@ class VivoBlueLMVision(BaseDescriptionService):
 		"A multimodal model from vivo, accessed via NVDA-CN account. This service is provided by the NVDA Chinese community and requires your nvdacn.com credentials."
 	)
 	about_url = "https://nvdacn.com/"
-	internal_model_name = "vivo-BlueLM-Vision-Aid"
+	internal_model_name = "BlueLM-Vision-Aid"
 	needs_api_key = False
 	supported_formats = [".jpeg", ".jpg", ".png", ".webp"]
 
@@ -2487,10 +2487,11 @@ class VivoBlueLMVision(BaseDescriptionService):
 		for msg in messages:
 			if msg["role"] == "user":
 				if msg.get("image"):
+					media_type = detect_image_media_type(msg["image"])
 					vivo_messages.append(
 						{
 							"role": "user",
-							"content": f"data:image/jpeg;base64,{msg['image']}",
+							"content": f"data:{media_type};base64,{msg['image']}",
 							"contentType": "image",
 						}
 					)
@@ -2505,11 +2506,16 @@ class VivoBlueLMVision(BaseDescriptionService):
 						"contentType": "text",
 					}
 				)
+		extra = {"enable_thinking": False}
+		effective_max = kw.get("max_tokens", self.max_tokens)
+		if effective_max is not None:
+			extra["max_tokens"] = effective_max
 		return {
 			"model": self.internal_model_name,
 			"sessionId": str(uuid.uuid4()),
 			"messages": vivo_messages,
 			"provider": "vivo",
+			"extra": extra,
 		}
 
 	def _extract_conversation_response(self, response_json):
@@ -2519,6 +2525,10 @@ class VivoBlueLMVision(BaseDescriptionService):
 		"""
 		import ui
 
+		if not isinstance(response_json, dict):
+			raise ValueError(
+				_("The response appears to be malformed. {response}").format(response=repr(response_json))
+			)
 		if response_json.get("code") != 0:
 			error_msg = response_json.get("msg", "Unknown error from vivo API")
 			log.warning(
@@ -2528,23 +2538,38 @@ class VivoBlueLMVision(BaseDescriptionService):
 			ui.message(formatted_error)
 			raise IOError(formatted_error)
 		data_obj = response_json.get("data", {})
-		content_str = data_obj.get("content")
-		if not content_str:
-			log.info("VIVO API returned a successful response with empty content.")
-			return _("The model returned an empty response.")
-		try:
-			inner_data = json.loads(content_str)
-			if (
-				isinstance(inner_data, list)
-				and len(inner_data) > 0
-				and "text" in inner_data[0]
-			):
-				return inner_data[0]["text"]
-			return content_str
-		except (json.JSONDecodeError, TypeError):
-			return content_str
+		if not isinstance(data_obj, dict):
+			data_obj = {}
+		content = (
+			data_obj.get("content")
+			or data_obj.get("message")
+			or data_obj.get("reply")
+			or response_json.get("content")
+			or response_json.get("message")
+			or response_json.get("reply")
+			or ""
+		)
+		inner_data = content
+		if isinstance(content, str):
+			try:
+				inner_data = json.loads(content)
+			except json.JSONDecodeError:
+				pass
+			if isinstance(inner_data, str):
+				content = inner_data
+		# Unwrap only text-only blocks so structured model output keeps all its fields.
+		if isinstance(inner_data, list) and all(
+			isinstance(item, dict) and set(item) == {"text"} and isinstance(item["text"], str)
+			for item in inner_data
+		):
+			content = "".join(item["text"] for item in inner_data)
+		if not isinstance(content, str):
+			content = json.dumps(content, ensure_ascii=False)
+		if not content.strip():
+			raise ValueError(_("The model returned an empty response."))
+		return content
 
-	def _perform_vivo_request(self, messages):
+	def _perform_vivo_request(self, messages, **kw):
 		"""
 		A centralized helper to handle the VIVO request lifecycle.
 		It catches specific, un-messaged errors to provide feedback,
@@ -2560,7 +2585,7 @@ class VivoBlueLMVision(BaseDescriptionService):
 				self.nvdacn_user, self.nvdacn_pass, "POST", uri, params
 			)
 			headers["Content-Type"] = "application/json"
-			payload = self.build_conversation_payload(messages)
+			payload = self.build_conversation_payload(messages, **kw)
 			full_url = (
 				f"https://api-ai.vivo.com.cn{uri}?{urllib.parse.urlencode(params)}"
 			)
@@ -2603,7 +2628,9 @@ class VivoBlueLMVision(BaseDescriptionService):
 		messages = [
 			{"role": "user", "content": prompt, "image": encode_image(image_path)}
 		]
-		content = self._perform_vivo_request(messages)
+		content = self._perform_vivo_request(
+			messages, max_tokens=kw.get("max_tokens", self.max_tokens)
+		)
 		self.start_conversation(image_path, prompt, content)
 		return content
 
