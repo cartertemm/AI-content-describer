@@ -367,6 +367,7 @@ timeout = integer(default=30, min=1)
 nvdacn_user = string(default="")
 nvdacn_pass = string(default="")
 prompt = string(default="")
+max_tokens = integer(default=2048)
 cache_descriptions = boolean(default=False)
 timeout = integer(default=30, min=1)
 

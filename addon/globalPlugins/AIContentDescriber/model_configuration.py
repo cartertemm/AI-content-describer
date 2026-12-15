@@ -484,6 +484,7 @@ class VivoBlueLMVisionConfigurationPanel(BaseModelSettingsPanel):
 		# Translators: The label for the NVDA-CN password field.
 		self.nvdacn_pass = sHelper.addLabeledControl(_("NVDA-CN Password"), wx.TextCtrl, style=wx.TE_PASSWORD)
 		self.add_prompt_field(sHelper)
+		self.add_max_tokens_field(sHelper)
 		self.add_timeout_field(sHelper)
 		super().makeSettings(settingsSizer)
 
