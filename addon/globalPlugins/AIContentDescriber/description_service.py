@@ -2545,8 +2545,6 @@ class VivoBlueLMVision(BaseDescriptionService):
 			or data_obj.get("message")
 			or data_obj.get("reply")
 			or response_json.get("content")
-			or response_json.get("message")
-			or response_json.get("reply")
 			or ""
 		)
 		inner_data = content
