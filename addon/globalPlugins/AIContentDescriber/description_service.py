@@ -2527,6 +2527,8 @@ class VivoBlueLMVision(BaseDescriptionService):
 
 		if not isinstance(response_json, dict):
 			raise ValueError(
+				# Translators: spoken when the vivo API sends back a response that cannot be read.
+				# {response} is the raw response.
 				_("The response appears to be malformed. {response}").format(response=repr(response_json))
 			)
 		if response_json.get("code") != 0:
@@ -2563,6 +2565,7 @@ class VivoBlueLMVision(BaseDescriptionService):
 		if not isinstance(content, str):
 			content = json.dumps(content, ensure_ascii=False)
 		if not content.strip():
+			# Translators: spoken when the model sends back an empty description.
 			raise ValueError(_("The model returned an empty response."))
 		return content
 
