@@ -2557,9 +2557,8 @@ class VivoBlueLMVision(BaseDescriptionService):
 				pass
 			if isinstance(inner_data, str):
 				content = inner_data
-		# Unwrap only text-only blocks so structured model output keeps all its fields.
 		if isinstance(inner_data, list) and all(
-			isinstance(item, dict) and set(item) == {"text"} and isinstance(item["text"], str)
+			isinstance(item, dict) and isinstance(item.get("text"), str)
 			for item in inner_data
 		):
 			content = "".join(item["text"] for item in inner_data)
