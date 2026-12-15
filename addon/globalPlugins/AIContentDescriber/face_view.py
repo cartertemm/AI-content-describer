@@ -11,12 +11,37 @@ try:
 except addonHandler.AddonError:
 	log.warning("Couldn't initialise translations. Is this addon running from NVDA's scratchpad directory?")
 
+import os
 import wx
 import cv2
 from pygrabber import dshow_graph
+import dependency_checker
 
 
 LAPLACIAN_THRESHOLD = 2
+FACE_CASCADE_FILE = "haarcascade_frontalface_default.xml"
+
+
+def load_face_cascade():
+	"""Loads the frontal face model, preferring the copy in our own dependencies.
+
+	Another add-on can put its own OpenCV ahead of ours on sys.path, and that copy may
+	ship without the Haar cascade files, so cv2.data is only a fallback.
+	Returns an empty classifier if no copy could be loaded.
+	"""
+	candidates = [os.path.join(dependency_checker.get_dependencies_path(), "cv2", "data", FACE_CASCADE_FILE)]
+	cv2_data = getattr(getattr(cv2, "data", None), "haarcascades", None)
+	if cv2_data:
+		candidates.append(os.path.join(cv2_data, FACE_CASCADE_FILE))
+	for path in candidates:
+		if not os.path.isfile(path):
+			continue
+		cascade = cv2.CascadeClassifier(path)
+		if not cascade.empty():
+			return cascade
+		log.warning(f"Could not load the face detection model from {path}")
+	log.error(f"Face detection model not found. Tried: {candidates}. OpenCV {cv2.__version__} from {getattr(cv2, '__file__', '?')}")
+	return cv2.CascadeClassifier()
 
 
 class DeviceChooser(settingsDialogs.SettingsDialog):
@@ -52,7 +77,7 @@ class FaceDetectionInterface:
 		self.video_capture = None
 		self.devices = []
 		self.chosen_camera = None
-		self.face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+		self.face_cascade = load_face_cascade()
 
 	def update_device_list(self):
 		self.devices = get_device_list()
@@ -126,6 +151,12 @@ class FaceDetectionInterface:
 			# translators: message spoken when the face detection fails because the camera encountered a blurry image
 			wx.CallAfter(ui.message, _("The footage from the camera is too blurry. Please ensure that it is not covered up and that your surroundings have proper lighting. {}").format(int(laplacian_variance)))
 			return
+		if self.face_cascade.empty():
+			self.face_cascade = load_face_cascade()
+			if self.face_cascade.empty():
+				# translators: message spoken when the face detection model could not be loaded, for example because another add-on provides an incompatible copy of OpenCV
+				wx.CallAfter(ui.message, _("The face detection model could not be loaded. Another add-on may be using an incompatible version of OpenCV. See the NVDA log for details."))
+				return
 		faces = self.face_cascade.detectMultiScale(gray, 1.1, 6, minSize=(60, 60))
 		if len(faces) == 0:
 			# translators: the message spoken when there was no face found in the frame
