@@ -2044,6 +2044,16 @@ class MistralLarge4(MistralAI):
 	about_url = "https://docs.mistral.ai/models/mistral-large-4-0"
 
 
+class MistralSmall4(MistralAI):
+	name = "Mistral Small 4"
+	description = _(
+		# translators: the description for MistralAI's Mistral Small 4 model, as shown in the configuration dialog.
+		"Mistral's fast, low-cost open-weight multimodal model, with a 256K token context window."
+	)
+	internal_model_name = "mistral-small-2603"
+	about_url = "https://docs.mistral.ai/models/mistral-small-4-0-26-03"
+
+
 class Grok4Base(BaseGPT):
 	openai_url = "https://api.x.ai/v1/chat/completions"
 	supported_formats = [
@@ -3040,6 +3050,7 @@ models = [
 	Grok4_7(),
 	# Mistral
 	MistralLarge4(),
+	MistralSmall4(),
 	# Moonshot AI (Kimi)
 	KimiK2_6(),
 	KimiK3(),
