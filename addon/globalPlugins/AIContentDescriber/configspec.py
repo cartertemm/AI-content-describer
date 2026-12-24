@@ -229,6 +229,13 @@ max_tokens = integer(default=8192)
 cache_descriptions = boolean(default=False)
 timeout = integer(default=30, min=1)
 
+[Mistral Small 4]
+api_key = string(default="")
+prompt = string(default="")
+max_tokens = integer(default=8192)
+cache_descriptions = boolean(default=False)
+timeout = integer(default=30, min=1)
+
 [Local Claude CLI (uses your own login)]
 chosen_model = option("haiku", "sonnet", "opus", default="sonnet")
 executable_path = string(default="")
